@@ -19,10 +19,10 @@ function SideBar(props) {
     <div className="sideBar" style={{ display: props.showNav ? 'flex' : 'none' }}>
       <h1>Users</h1>
       <ul>
-        <li><a href="https://github.com/Maxhu787" target="_blank">g4o2</a></li>
-        <li><a href="#">user</a></li>
-        <li><a href="#">user</a></li>
-        <li><a href="#">test</a></li>
+        <li><a href="https://github.com/Maxhu787/" target="_blank" rel="noopener noreferrer">g4o2</a></li>
+        <li>user</li>
+        <li>user</li>
+        <li>test</li>
       </ul>
       <button className="signIn">Sign in</button>
       <button className="hideNav" onClick={() => props.setShowNav(false)}>Hide Navigation</button>

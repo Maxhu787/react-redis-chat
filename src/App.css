@@ -40,8 +40,8 @@ body {
 }
 
 .sideBar ul li a {
-  /* color: rgb(53, 178, 255); */
-  color: #fff;
+  color: rgb(53, 178, 255);
+  /* color: #fff; */
   text-decoration: none;
   font-family: system-ui;
   font-weight: 400;
