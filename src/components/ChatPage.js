@@ -1,0 +1,156 @@
+import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import '../styles/Chat.css';
+
+export default function ChatPage({socket}) {
+  const [showNav, setShowNav] = useState(true);
+  
+  return (
+    <>
+    {localStorage.getItem("userName") ?  
+    <div className="app">
+      <SideBar showNav={showNav} setShowNav={setShowNav} socket={socket} />
+      <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
+        onClick={() => setShowNav(true)}>&gt;</button>
+      <Chat socket={socket} />
+    </div>
+        : <Navigate to="/" replace />}
+    </>
+  )
+}
+
+function SideBar(props) {
+  const [users, setUsers] = useState([])
+
+  const navigate = useNavigate()
+  const handleLeaveChat = () => {
+    localStorage.removeItem("userName")
+    navigate("/")
+    window.location.reload()
+  }
+  useEffect(() => {
+    props.socket.on("newUserResponse", data => setUsers(data))
+    console.log(users);
+  }, [props.socket, users])
+
+  return (
+    <div className="sideBar" style={{ display: props.showNav ? 'flex' : 'none' }}>
+      <h1>Online Users</h1>
+      <ul>
+        {users.map(user => <li key={user.socketID}>{user.userName}</li>)}
+      </ul>
+      <button className="signOut" onClick={handleLeaveChat}>Sign out</button>
+      <button className="hideNav" onClick={() => props.setShowNav(false)}>Hide Navigation</button>
+    </div>
+  )
+}
+
+function Chat(props) {
+  const [messages, setMessages] = useState([]);
+  const [typingStatus, setTypingStatus] = useState("")
+
+  useEffect(() => {
+    props.socket.on("messageResponse", data => setMessages([...messages, data]))
+  }, [props.socket, messages])
+
+  useEffect(() => {
+    props.socket.on("typingResponse", data => setTypingStatus(data))
+  }, [props.socket])
+
+  return (
+    <div className="chat">
+      <Messages messages={messages} typingStatus={typingStatus} />
+      <MessageForm socket={props.socket} />
+    </div>
+  )
+}
+
+function Messages({ messages, typingStatus }) {
+  const messagesContainerRef = useRef(null);
+
+  useEffect(() => {
+    scrollMessagesToBottom();
+  }, [messages]);
+
+  const scrollMessagesToBottom = () => {
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
+  };
+
+  return (
+    <div className="messages" ref={messagesContainerRef}>
+      <ul>
+        {messages.map((message, index) => (
+          <li key={index}>
+            <span style={{fontSize: 14, color: '#ffa500'}}>{message.name}</span> {message.text}
+            <span>{message.timestamp}</span>
+          </li>
+        ))}
+      </ul>
+      {typingStatus}
+    </div>
+  )
+}
+
+function MessageForm(props) {
+  const inputRef = useRef(null);
+  const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("userName")} is typing`)
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const input = e.target.elements.name;
+    if (input.value && localStorage.getItem("userName")) {
+      let timestamp = new Date().toLocaleString();
+      let message = input.value;
+      props.socket.emit("message",
+        {
+          text: message,
+          timestamp: timestamp,
+          name: localStorage.getItem("userName"),
+          id: `${props.socket.id}${Math.random()}`,
+          socketID: props.socket.id
+        }
+      )
+    }
+    input.value = '';
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      const input = inputRef.current;
+      if (event.keyCode === 191) {
+        if (input === document.activeElement) {
+          return;
+        } else {
+          input.focus();
+          input.select();
+          event.preventDefault();
+        }
+      }
+      if (event.keyCode === 27) {
+        if (input === document.activeElement) {
+          input.blur();
+          window.focus();
+          event.preventDefault();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  return (
+    <div className="messageForm">
+      <form onSubmit={handleSubmit}>
+        <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} />
+        <input type="submit" value="Send" />
+      </form>
+    </div>
+  )
+}

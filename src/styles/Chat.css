@@ -51,7 +51,7 @@ body {
   text-decoration: underline;
 }
 
-.signIn {
+.signOut {
   background-color: rgb(42, 42, 45);
   border: none;
   color: #fff;
@@ -64,7 +64,7 @@ body {
   transition: all .15s ease-in-out;
 }
 
-.signIn:hover {
+.signOut:hover {
   background-color: #363739;
 }
 
