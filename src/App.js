@@ -116,7 +116,7 @@ function MessageForm({ onMessageSubmit }) {
   return (
     <div className="messageForm">
       <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Enter a message..." name="name" ref={inputRef} />
+        <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} />
         <input type="submit" value="Send" />
       </form>
     </div>
