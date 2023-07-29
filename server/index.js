@@ -14,7 +14,8 @@ let users = []
 
 socketIO.on('connection', (socket) => {
   console.log(`${socket.id} user just connected`)
-  
+  console.log(users)
+
   socket.on("message", data => {
     socketIO.emit("messageResponse", data)
   })
@@ -26,6 +27,7 @@ socketIO.on('connection', (socket) => {
   socket.on("newUser", data => {
     users.push(data)
     socketIO.emit("newUserResponse", users)
+    console.log(users)
   })
 
   socket.on('disconnect', () => {

@@ -3,17 +3,21 @@ import { useNavigate } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import '../styles/Chat.css';
 
-export default function ChatPage({socket}) {
+export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
-  
+
+  useEffect(() => {
+    console.log('i fire once');
+  }, [])
+
   return (
     <>
     {localStorage.getItem("userName") ?  
     <div className="app">
-      <SideBar showNav={showNav} setShowNav={setShowNav} socket={socket} />
+      <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
       <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
         onClick={() => setShowNav(true)}>&gt;</button>
-      <Chat socket={socket} />
+          <Chat socket={props.socket} />
     </div>
         : <Navigate to="/" replace />}
     </>

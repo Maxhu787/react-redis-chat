@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 import { Navigate } from "react-router-dom";
 
@@ -12,6 +12,7 @@ const Home = ({ socket }) => {
     socket.emit("newUser", { userName, socketID: socket.id })
     navigate("/chat")
   }
+
   return (
     <>{!localStorage.getItem("userName") ?   
     
@@ -26,7 +27,7 @@ const Home = ({ socket }) => {
         value={userName}
         onChange={e => setUserName(e.target.value)}
       />
-      <button className='home__cta'>SIGN IN</button>
+      <button className='home__cta'>sign in</button>
     </form>
       : <Navigate to="/chat" replace />}
     </>
