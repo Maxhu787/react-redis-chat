@@ -188,3 +188,7 @@ textarea:focus,
 input:focus {
   outline: none;
 }
+
+input[type="text"]{
+ caret-color: #ffa500;
+}

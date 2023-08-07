@@ -7,12 +7,12 @@ export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
 
   useEffect(() => {
-    console.log('i fire once');
+    // console.log('i fire once');
   }, [])
 
   return (
     <>
-    {localStorage.getItem("userName") ?  
+      {localStorage.getItem("username") ?  
     <div className="app">
       <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
       <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
@@ -29,7 +29,7 @@ function SideBar(props) {
 
   const navigate = useNavigate()
   const handleLeaveChat = () => {
-    localStorage.removeItem("userName")
+    localStorage.removeItem("username")
     navigate("/")
     window.location.reload()
   }
@@ -100,19 +100,19 @@ function Messages({ messages, typingStatus }) {
 
 function MessageForm(props) {
   const inputRef = useRef(null);
-  const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("userName")} is typing`)
+  const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("username")} is typing`)
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const input = e.target.elements.name;
-    if (input.value && localStorage.getItem("userName")) {
+    if (input.value && localStorage.getItem("username")) {
       let timestamp = new Date().toLocaleString();
       let message = input.value;
       props.socket.emit("message",
         {
           text: message,
           timestamp: timestamp,
-          name: localStorage.getItem("userName"),
+          name: localStorage.getItem("username"),
           id: `${props.socket.id}${Math.random()}`,
           socketID: props.socket.id
         }
