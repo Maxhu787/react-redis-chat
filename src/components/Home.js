@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
-import { Navigate } from "react-router-dom";
+// import { Navigate } from "react-router-dom";
 import '../styles/LoginForm.css';
 
 
@@ -56,9 +56,9 @@ const Home = ({ socket }) => {
           <button>Log in</button>
         </form>
       </div>
-      : <div>
-          Logged in
-          <button onClick={routeChange}>Chat</button>
+      : <div style={{"padding": "20px"}}>
+          Logged in<br/>
+          <button onClick={routeChange}>Chat</button>/
           <button onClick={logout}>Log out</button>
         </div>}
     </>

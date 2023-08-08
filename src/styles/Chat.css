@@ -142,8 +142,8 @@ body {
   padding: 14px 14px 0px 14px;
   width: 70%;
   margin: 0 auto;
-  border-top: solid 2px #363739;
-  /*   margin-bottom: 20px; */
+  border-top: solid 2px #ffa500;
+  /* border-top: solid 2px #363739; */
 }
 
 .messageForm form {

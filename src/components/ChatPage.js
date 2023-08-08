@@ -24,7 +24,7 @@ export default function ChatPage(props) {
       <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
       <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
         onClick={() => setShowNav(true)}>&gt;</button>
-      <button onClick={connect}></button>
+          <button style={{ "writingMode": "vertical-rl", "transform": "scale(-1)", "color": "white", "backgroundColor": "rgb(31, 31, 34)"}} onClick={connect}>user connect (for testing)</button>
       <Chat socket={props.socket} />
     </div>
         : <Navigate to="/" replace />}
@@ -39,7 +39,7 @@ function SideBar(props) {
   const handleLeaveChat = () => {
     localStorage.removeItem("username")
     navigate("/")
-    window.location.reload()
+    // window.location.reload()
   }
   useEffect(() => {
     props.socket.on("newUser", data => setUsers(data))
