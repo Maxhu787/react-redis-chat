@@ -9,7 +9,7 @@ body {
 .header {
   position: absolute;
   top: calc(50% - 35px);
-  left: calc(50% - 425px);
+  left: calc(50% - 435px);
 }
 
 .header div {
@@ -21,7 +21,8 @@ body {
 }
 
 .header div span {
-  color: #5379fa !important;
+  /* color: #5379fa !important; */
+  color: #ffa500 !important;
 }
 
 .login {

@@ -27,7 +27,7 @@ const Home = ({ socket }) => {
   return (
     <>{!localStorage.getItem("username") ?
       <div className='login'>
-        <div class="header">
+        <div className="header">
           <div>G4o2<span>Chat</span></div>
         </div>
         <br/>

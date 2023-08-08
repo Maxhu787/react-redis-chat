@@ -5,10 +5,17 @@ import '../styles/Chat.css';
 
 export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
-
-  useEffect(() => {
+  const username = localStorage.getItem("username");
+  
+  // useEffect(() => {
     // console.log('i fire once');
-  }, [])
+    // props.socket.emit("newUser", { username, socketID: props.socket.id })
+  // }, [])
+
+  const connect = () => {
+    props.socket.emit("newUser", { username, socketID: props.socket.id })
+  }
+
 
   return (
     <>
@@ -17,7 +24,8 @@ export default function ChatPage(props) {
       <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
       <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
         onClick={() => setShowNav(true)}>&gt;</button>
-          <Chat socket={props.socket} />
+      <button onClick={connect}></button>
+      <Chat socket={props.socket} />
     </div>
         : <Navigate to="/" replace />}
     </>
@@ -34,7 +42,7 @@ function SideBar(props) {
     window.location.reload()
   }
   useEffect(() => {
-    props.socket.on("newUserResponse", data => setUsers(data))
+    props.socket.on("newUser", data => setUsers(data))
     console.log(users);
   }, [props.socket, users])
 
@@ -42,7 +50,7 @@ function SideBar(props) {
     <div className="sideBar" style={{ display: props.showNav ? 'flex' : 'none' }}>
       <h1>Online Users</h1>
       <ul>
-        {users.map(user => <li key={user.socketID}>{user.userName}</li>)}
+        {users.map(user => <li key={user.socketID}>{user.username}</li>)}
       </ul>
       <button className="signOut" onClick={handleLeaveChat}>Sign out</button>
       <button className="hideNav" onClick={() => props.setShowNav(false)}>Hide Navigation</button>
@@ -88,7 +96,7 @@ function Messages({ messages, typingStatus }) {
       <ul>
         {messages.map((message, index) => (
           <li key={index}>
-            <span style={{fontSize: 14, color: '#ffa500'}}>{message.name}</span> {message.text}
+            <span style={{fontSize: 24, color: '#ffa500'}}>{message.name}</span> {message.text}
             <span>{message.timestamp}</span>
           </li>
         ))}

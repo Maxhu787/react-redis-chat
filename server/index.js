@@ -25,7 +25,7 @@ socketIO.on('connection', (socket) => {
 
   socket.on("newUser", data => {
     users.push(data)
-    socketIO.emit("newUserResponse", users)
+    socketIO.emit("newUser", users)
     console.log(users)
   })
 
