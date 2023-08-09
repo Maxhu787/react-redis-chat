@@ -114,7 +114,7 @@ body {
   flex: 8;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 15px 40px 3px 0px;
+  padding: 15px 40px 0px 0px;
   text-overflow: wrap;
   word-break: break-word;
   font-weight: 400;
@@ -133,6 +133,12 @@ body {
   color: rgba(255, 255, 255, 0.5);
   font-size: 12px;
   margin-left: 8px;
+}
+
+.typing-status {
+  color: #ddd;
+  margin-left: 40px; 
+  margin-bottom: 20px;
 }
 
 .messageForm {

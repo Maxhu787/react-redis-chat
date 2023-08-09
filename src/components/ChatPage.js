@@ -8,7 +8,7 @@ export default function ChatPage(props) {
   const username = localStorage.getItem("username");
   useEffect(() => {
     props.socket.emit("newUser", { username, socketID: props.socket.id })
-  }, [])
+  })
 
   return (
     <>
@@ -34,8 +34,7 @@ function SideBar(props) {
     // window.location.reload()
   }
   useEffect(() => {
-    props.socket.on("newUser", data => setUsers(data))
-    // console.log(users);
+    props.socket.on("newUserResponse", data => setUsers(data))
   }, [props.socket, users])
 
   return (
@@ -52,7 +51,7 @@ function SideBar(props) {
 
 function Chat(props) {
   const [messages, setMessages] = useState([]);
-  const [typingStatus, setTypingStatus] = useState("")
+  const [typingStatus, setTypingStatus] = useState("g4o2 is typing")
 
   useEffect(() => {
     props.socket.on("messageResponse", data => setMessages([...messages, data]))
@@ -81,13 +80,13 @@ function Chat(props) {
 
   return (
     <div className="chat">
-      <Messages messages={messages} typingStatus={typingStatus} />
-      <MessageForm socket={props.socket} />
+      <Messages messages={messages} />
+      <MessageForm socket={props.socket} typingStatus={typingStatus} />
     </div>
   )
 }
 
-function Messages({ messages, typingStatus }) {
+function Messages({ messages }) {
   const messagesContainerRef = useRef(null);
 
   useEffect(() => {
@@ -110,7 +109,6 @@ function Messages({ messages, typingStatus }) {
           </li>
         ))}
       </ul>
-      {typingStatus}
     </div>
   )
 }
@@ -165,11 +163,16 @@ function MessageForm(props) {
   }, []);
 
   return (
+    <div>
+      <div className='typing-status'>
+        {props.typingStatus}
+      </div>
     <div className="messageForm">
       <form onSubmit={handleSubmit}>
         <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
         <input type="submit" value="Send" />
       </form>
+    </div>
     </div>
   )
 }
