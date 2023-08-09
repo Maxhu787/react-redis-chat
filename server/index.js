@@ -11,12 +11,15 @@ const socketIO = require('socket.io')(http, {
 
 app.use(cors())
 let users = []
+let chatlog = []
 
 socketIO.on('connection', (socket) => {
   console.log(`${socket.id} user just connected`)
-  
+
   socket.on("message", data => {
     socketIO.emit("messageResponse", data)
+    console.log(data)
+    chatlog.push(data)
   })
 
   socket.on("typing", data => (
@@ -39,9 +42,16 @@ socketIO.on('connection', (socket) => {
 });
 
 app.get("/api", (req, res) => {
-  res.json({ message: "Hello" })
+  data = { message: "/chatlog" };
+  res.setHeader('Content-Type', 'application/json');
+  res.send(JSON.stringify(data, null, 3));
 });
 
+app.get("/api/chatlog", (req, res) => {
+  data = chatlog;
+  res.setHeader('Content-Type', 'application/json');
+  res.send(JSON.stringify(data, null, 3));
+})
 
 http.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);

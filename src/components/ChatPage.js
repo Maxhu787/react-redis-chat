@@ -6,16 +6,9 @@ import '../styles/Chat.css';
 export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
   const username = localStorage.getItem("username");
-  
-  // useEffect(() => {
-    // console.log('i fire once');
-    // props.socket.emit("newUser", { username, socketID: props.socket.id })
-  // }, [])
-
-  const connect = () => {
+  useEffect(() => {
     props.socket.emit("newUser", { username, socketID: props.socket.id })
-  }
-
+  }, [])
 
   return (
     <>
@@ -24,7 +17,6 @@ export default function ChatPage(props) {
       <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
       <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
         onClick={() => setShowNav(true)}>&gt;</button>
-          <button style={{ "writingMode": "vertical-rl", "transform": "scale(-1)", "color": "white", "backgroundColor": "rgb(31, 31, 34)"}} onClick={connect}>user connect (for testing)</button>
       <Chat socket={props.socket} />
     </div>
         : <Navigate to="/" replace />}
@@ -33,7 +25,7 @@ export default function ChatPage(props) {
 }
 
 function SideBar(props) {
-  const [users, setUsers] = useState([])
+  const [users, setUsers] = useState([]);
 
   const navigate = useNavigate()
   const handleLeaveChat = () => {
@@ -43,7 +35,7 @@ function SideBar(props) {
   }
   useEffect(() => {
     props.socket.on("newUser", data => setUsers(data))
-    console.log(users);
+    // console.log(users);
   }, [props.socket, users])
 
   return (
@@ -149,9 +141,7 @@ function MessageForm(props) {
         }
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
