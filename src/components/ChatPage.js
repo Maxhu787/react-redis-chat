@@ -58,9 +58,26 @@ function Chat(props) {
     props.socket.on("messageResponse", data => setMessages([...messages, data]))
   }, [props.socket, messages])
 
+  // useEffect(() => {
+  //   props.socket.on("typingResponse", data => setTypingStatus(data))
+  // }, [props.socket])
+
   useEffect(() => {
-    props.socket.on("typingResponse", data => setTypingStatus(data))
-  }, [props.socket])
+    let typingTimeout;
+
+    props.socket.on("typingResponse", data => {
+      setTypingStatus(data);
+
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        setTypingStatus("");
+      }, 5000);
+    });
+
+    return () => {
+      clearTimeout(typingTimeout);
+    };
+  }, [props.socket]);
 
   return (
     <div className="chat">
@@ -150,7 +167,7 @@ function MessageForm(props) {
   return (
     <div className="messageForm">
       <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} />
+        <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
         <input type="submit" value="Send" />
       </form>
     </div>
