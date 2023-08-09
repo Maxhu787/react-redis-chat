@@ -51,15 +51,11 @@ function SideBar(props) {
 
 function Chat(props) {
   const [messages, setMessages] = useState([]);
-  const [typingStatus, setTypingStatus] = useState("g4o2 is typing")
+  const [typingStatus, setTypingStatus] = useState("")
 
   useEffect(() => {
     props.socket.on("messageResponse", data => setMessages([...messages, data]))
   }, [props.socket, messages])
-
-  // useEffect(() => {
-  //   props.socket.on("typingResponse", data => setTypingStatus(data))
-  // }, [props.socket])
 
   useEffect(() => {
     let typingTimeout;

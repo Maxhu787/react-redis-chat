@@ -198,3 +198,7 @@ input:focus {
 input[type="text"]{
  caret-color: #ffa500;
 }
+
+input[type="password"] {
+  caret-color: #ffa500;
+}
