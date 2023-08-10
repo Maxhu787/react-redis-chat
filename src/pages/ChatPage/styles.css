@@ -3,8 +3,12 @@ body {
   margin: 0;
   color: #fff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: rgb(19, 19, 22);
   /* 	overflow-x: hidden; */
+  /* background-image: url(http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg); */
+  background-color: rgb(19, 19, 22);
+  background-image: url(/public/images/2.jpg); 
+  background-size: cover;
+  /* backdrop-filter: blur(8px); */
 }
 
 .app {
@@ -15,9 +19,10 @@ body {
 
 .sideBar {
   background-color: rgb(31, 31, 34);
+  /* background-color: rgba(255, 255, 255, 0.5); */
   padding: 20px;
   font-size: 20px;
-  min-width: 200px;
+  min-width: 240px;
   text-overflow: wrap;
   word-break: break-word;
   overflow-y: auto;
@@ -104,7 +109,8 @@ body {
 }
 
 .chat {
-  background-color: rgb(19, 19, 22);
+  /* background-color: rgb(19, 19, 22); */
+
   display: flex;
   flex-direction: column;
   flex-grow: 6;
@@ -121,35 +127,55 @@ body {
 }
 
 .messages ul li {
-  margin-top: 18px;
-  font-size: 24px;
+  margin-top: 8px;
   list-style: none;
-  background-color: #363739;
   padding: 12px;
   border-radius: 4px;
+  
+  /* background-color: #363739; */
+  background-color: rgba(255, 255, 255, 0.5);
+  /* color: #fff; */
+  color: #000;
 }
 
-.messages ul li span {
-  color: rgba(255, 255, 255, 0.5);
+.messages ul li .profile-image {
+  height: 42px;
+  border-radius: 100%;
+  float: left;
+}
+
+.messages ul li .message-name {
+  font-size: 16px;
+  display: block;
+  margin-left: 54px;
+  font-weight: 500;
+}
+
+.messages ul li .message-text {
+  font-size: 16px;
+  margin-left: 12px;
+  font-weight: 400;
+}
+.messages ul li .message-timestamp {
   font-size: 12px;
-  margin-left: 8px;
+  /* color: rgba(255, 255, 255, 0.5); */
+  color: #444;
 }
 
 .typing-status {
-  color: #ddd;
+  /* color: #ddd; */
+  color: #000;
   margin-left: 40px; 
   margin-bottom: 20px;
 }
 
 .messageForm {
-  /* 	flex: 1; */
   background-color: rgb(31, 31, 34);
   min-height: 70px;
   padding: 14px 14px 0px 14px;
   width: 70%;
   margin: 0 auto;
   border-top: solid 2px #ffa500;
-  /* border-top: solid 2px #363739; */
 }
 
 .messageForm form {
@@ -160,34 +186,40 @@ body {
 
 .messageForm input[type='text'] {
   flex: 7;
-  height: 50px;
-  font-size: 18px;
+  height: 45px;
+  font-size: 16px;
   padding-left: 12px;
   border-radius: 5px;
   border: none;
   color: #fff;
-  background-color: rgb(34, 34, 38);
+  background-color: rgb(42, 42, 45);
   transition: all .2s ease-in-out;
 }
 
+.messageForm input[type='text']::placeholder {
+  user-select: none;
+}
+
 .messageForm input[type='submit'] {
-  height: 50px;
+  height: 45px;
   width: 100px;
   border: none;
   border-radius: 5px;
-  margin-left: 4px;
+  margin-left: 8px;
   cursor: pointer;
-  color: #fff;
-  background-color: rgb(34, 34, 38);
+  color: #000;
+  background-color: #ffa500;
   transition: all .15s ease-in-out;
 }
 
 .messageForm input[type='submit']:hover {
   background-color: #363739;
+  color: #fff;
 }
 
 .messageForm input[type='submit']:active {
-  background-color: #363739;
+  background-color: transparent;
+  color: #fff;
 }
 
 textarea:focus,

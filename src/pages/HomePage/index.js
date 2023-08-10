@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom";
-import '../styles/LoginForm.css';
+import './styles.css';
 
 
-const Home = ({ socket }) => {
+const HomePage = ({ socket }) => {
   const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
@@ -30,8 +30,8 @@ const Home = ({ socket }) => {
         <div className="header">
           <div>G4o2<span>Chat</span></div>
         </div>
-        <br/>
-        <form onSubmit={handleSubmit}> 
+        <br />
+        <form onSubmit={handleSubmit}>
           <div className='input-field'>
             <input type="text"
               minLength={2}
@@ -56,13 +56,13 @@ const Home = ({ socket }) => {
           <button>Log in</button>
         </form>
       </div>
-      : <div style={{"padding": "20px"}}>
-          Logged in<br/>
-          <button onClick={routeChange}>Chat</button>/
-          <button onClick={logout}>Log out</button>
-        </div>}
+      : <div style={{ "padding": "20px" }}>
+        Logged in<br />
+        <button onClick={routeChange}>Chat</button>/
+        <button onClick={logout}>Log out</button>
+      </div>}
     </>
   )
 }
 
-export default Home;
+export default HomePage;

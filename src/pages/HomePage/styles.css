@@ -1,5 +1,6 @@
 @import url(https://fonts.googleapis.com/css?family=Exo:100,200,400);
 @import url(https://fonts.googleapis.com/css?family=Source+Sans+Pro:700,400,300);
+
 body {
   /* background-image: url(http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg); */
   /* background-size: cover; */
@@ -47,7 +48,7 @@ body {
   font-size: 16px;
   font-weight: 400;
   padding: 4px 4px 4px 10px;
-    border: 1px solid #ffa500;
+  border: 1px solid #ffa500;
 }
 
 .login input[type=password] {

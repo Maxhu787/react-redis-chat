@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import { Navigate } from "react-router-dom";
-import '../styles/Chat.css';
+import './styles.css';
+import profileImage from '../../images/user3.png'
 
 export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
@@ -100,8 +101,9 @@ function Messages({ messages }) {
       <ul>
         {messages.map((message, index) => (
           <li key={index}>
-            <span style={{fontSize: 24, color: '#ffa500'}}>{message.name}</span> {message.text}
-            <span>{message.timestamp}</span>
+            <img src={profileImage} alt='alt' className='profile-image'/>
+            <span className='message-name'>{message.name} <span className='message-timestamp'>{message.timestamp}</span></span>
+            <span className='message-text'>{message.text}</span>
           </li>
         ))}
       </ul>
