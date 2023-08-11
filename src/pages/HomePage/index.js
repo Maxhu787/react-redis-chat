@@ -55,6 +55,7 @@ const HomePage = ({ socket }) => {
           </div>
           <button>Log in</button>
         </form>
+        <a>Sign up</a>
       </div>
       : <div style={{ "padding": "20px" }}>
         Logged in<br />
