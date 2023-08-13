@@ -117,3 +117,31 @@ body {
 ::-moz-input-placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
+
+.home-button {
+  width: 266px;
+  height: 38px;
+  background: #fff;
+  border: 1px solid #fff;
+  cursor: pointer;
+  border-radius: 2px;
+  color: #000;
+  font-family: 'Exo', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 6px;
+  margin-top: 10px;
+  transition: all .2s ease-in;
+  user-select: none;
+}
+
+.home-button:hover {
+  /* opacity: 0.8; */
+  background-color: #ffa500;
+  border: 1px solid #ffa500;
+  color: #000;
+}
+
+.home-button:active {
+  opacity: 0.6;
+}

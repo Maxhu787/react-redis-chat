@@ -55,12 +55,13 @@ const HomePage = ({ socket }) => {
           </div>
           <button>Log in</button>
         </form>
-        <a>Sign up</a>
+        {/* <a>Sign up</a> */}
       </div>
       : <div style={{ "padding": "20px" }}>
         Logged in<br />
-        <button onClick={routeChange}>Chat</button>/
-        <button onClick={logout}>Log out</button>
+        <button className='home-button' onClick={routeChange}>Chat</button>
+        <br/>
+        <button className='home-button' onClick={logout}>Log out</button>
       </div>}
     </>
   )
