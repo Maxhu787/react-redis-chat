@@ -3,7 +3,7 @@ body {
   margin: 0;
   color: #fff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  /* 	overflow-x: hidden; */
+  /* overflow-y: hidden; */
   /* background-image: url(http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg); */
   background-color: rgb(19, 19, 22);
   background-image: url(/public/images/2.jpg); 
@@ -18,8 +18,8 @@ body {
 }
 
 .sideBar {
-  /* background-color: rgb(31, 31, 34); */
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgb(31, 31, 34);
+  /* background-color: rgba(255, 255, 255, 0.5); */
   padding: 20px;
   font-size: 20px;
   min-width: 240px;
@@ -32,16 +32,34 @@ body {
   flex-direction: column;
 }
 
+@media only screen and (max-width: 700px) {
+  .sideBar {
+    /* position: fixed; */
+    /* height: 100vh; */
+    /* width: 100%; */
+    display: none !important;
+  }
+}
+
 .sideBar h1 {
   font-weight: 300;
   text-align: center;
   margin-top: 35px;
 }
 
+.sideBar ul {
+  height: 400px;
+  max-width: 200px;
+  overflow-y: auto;
+  padding: 30px;
+}
+
 .sideBar ul li {
   margin-top: 5px;
   font-size: 24px;
-  list-style: none;
+  list-style: square;
+  /* word-break: break-all; */
+  /* overflow-wrap: break-word; */
 }
 
 .sideBar ul li a {
@@ -57,11 +75,11 @@ body {
 }
 
 .signOut {
-  /* background-color: rgb(42, 42, 45); */
-  background-color: #fff;
+  background-color: rgb(42, 42, 45);
+  /* background-color: #fff; */
+  color: #fff;
+  /* color: #000; */
   border: none;
-  /* color: #fff; */
-  color: #000;
   user-select: none;
   font-size: 20px;
   padding: 12px 14px 12px 14px;
@@ -72,23 +90,24 @@ body {
 }
 
 .signOut:hover {
-  /* background-color: #363739; */
-  background-color: #ffffffce;
+  background-color: #363739;
+  /* background-color: #ffffffce; */
 }
 
 .signOut:active {
-  background-color: #ffffff56;
+  background-color: rgb(42, 42, 45);
+  /* background-color: #ffffff56; */
 }
 
 .hideNav {
-  margin-top: 10px;
-  /* background-color: rgb(42, 42, 45); */
-  background-color: #fff;
+  margin-top: 12px;
+  background-color: rgb(42, 42, 45);
+  /* background-color: #fff; */
+  color: #fff;
+  /* color: #000; */
   user-select: none;
   border: none;
-  /* color: #fff; */
-  color: #000;
-  height: 200px;
+  /* height: 200px; */
   font-size: 20px;
   padding: 12px 14px 12px 14px;
   border-radius: 4px;
@@ -98,12 +117,13 @@ body {
 }
 
 .hideNav:hover {
-  /* background-color: #363739; */
-  background-color: #ffffffce;
+  background-color: #363739;
+  /* background-color: #ffffffce; */
 }
 
 .hideNav:active {
-  background-color: #ffffff56;
+  background-color: rgb(42, 42, 45);
+  /* background-color: #ffffff56; */
 }
 
 .showNav {
@@ -120,6 +140,10 @@ body {
 
 .showNav:hover {
   background-color: #363739 !important;
+}
+
+.showNav:active {
+  background-color: rgb(42, 42, 45) !important;
 }
 
 .chat {
@@ -144,8 +168,8 @@ body {
   padding: 12px;
   border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.5);
-  color: #fff;
-  /* color: #000; */
+  /* color: #fff; */
+  color: #000;
 }
 
 .messages ul li .profile-image {
@@ -168,8 +192,8 @@ body {
 }
 .messages ul li .message-timestamp {
   font-size: 12px;
-  color: #ffa500;
-  /* color: #444; */
+  /* color: #ffa500; */
+  color: #444;
 }
 
 .typing-status {
@@ -180,9 +204,9 @@ body {
 }
 
 .messageForm {
-  /* background-color: rgb(31, 31, 34); */
-  background-color: rgba(255, 255, 255, 0.5);
-  min-height: 70px;
+  background-color: rgb(31, 31, 34);
+  /* background-color: rgba(255, 255, 255, 0.5); */
+  min-height: 60px;
   padding: 14px 14px 0px 14px;
   width: 70%;
   margin: 0 auto;
@@ -202,10 +226,10 @@ body {
   padding-left: 12px;
   border-radius: 5px;
   border: none;
-  /* color: #fff; */
-  color: #000;
-  /* background-color: rgb(42, 42, 45); */
-  background-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  /* color: #000; */
+  background-color: rgb(42, 42, 45);
+  /* background-color: rgba(255, 255, 255, 0.5); */
   transition: all .2s ease-in-out;
 }
 

@@ -119,7 +119,7 @@ function MessageForm(props) {
     e.preventDefault();
     const input = e.target.elements.name;
     if (input.value && localStorage.getItem("username")) {
-      let timestamp = new Date().toLocaleString();
+      let timestamp = new Date().toUTCString();
       let message = input.value;
       props.socket.emit("message",
         {
