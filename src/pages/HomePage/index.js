@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom";
-import './styles.css';
-
+import './styles.scss';
 
 const HomePage = ({ socket }) => {
   const navigate = useNavigate();
@@ -25,7 +24,7 @@ const HomePage = ({ socket }) => {
   }
 
   return (
-    <>{!localStorage.getItem("username") ?
+    <div className='home-page'>{!localStorage.getItem("username") ?
       <div className='login'>
         <div className="header">
           <div>G4o2<span>Chat</span></div>
@@ -63,7 +62,7 @@ const HomePage = ({ socket }) => {
         <br/>
         <button className='home-button' onClick={logout}>Log out</button>
       </div>}
-    </>
+    </div>
   )
 }
 

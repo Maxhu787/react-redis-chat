@@ -10,7 +10,7 @@ function App() {
     <BrowserRouter>
       <div>
         <Routes>
-          <Route path="/" element={<HomePage socket={socket} />}></Route>
+          <Route path="/" exact element={<HomePage socket={socket} />}></Route>
           <Route path="/chat" element={<ChatPage socket={socket} />}></Route>
         </Routes>
       </div>

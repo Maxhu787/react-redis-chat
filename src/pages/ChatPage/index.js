@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import { Navigate } from "react-router-dom";
-import './styles.css';
+import './styles.scss';
 import profileImage from '../../images/user3.png'
 
 export default function ChatPage(props) {
@@ -12,7 +12,7 @@ export default function ChatPage(props) {
   })
 
   return (
-    <>
+    <div className='chat-page'>
       {localStorage.getItem("username") ?  
     <div className="app">
       <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
@@ -21,7 +21,7 @@ export default function ChatPage(props) {
       <Chat socket={props.socket} />
     </div>
         : <Navigate to="/" replace />}
-    </>
+    </div>
   )
 }
 
