@@ -98,6 +98,32 @@
     /* background-color: #ffffff56; */
   }
 
+  .exitChat {
+    margin-top: 12px;
+    background-color: rgb(42, 42, 45);
+    /* background-color: #fff; */
+    color: #fff;
+    /* color: #000; */
+    border: none;
+    user-select: none;
+    font-size: 20px;
+    padding: 12px 14px 12px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: system-ui;
+    transition: all .15s ease-in-out;
+  }
+
+  .exitChat:hover {
+    background-color: #363739;
+    /* background-color: #ffffffce; */
+  }
+
+  .exitChat:active {
+    background-color: rgb(42, 42, 45);
+    /* background-color: #ffffff56; */
+  }
+
   .hideNav {
     margin-top: 12px;
     background-color: rgb(42, 42, 45);

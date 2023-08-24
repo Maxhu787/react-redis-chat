@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
-// import { Navigate } from "react-router-dom";
+// import { Navigate } from "react-router-dom"
+import Navbar from "../../components/Navbar"
 import './styles.scss';
 
 const HomePage = ({ socket }) => {
@@ -56,12 +57,15 @@ const HomePage = ({ socket }) => {
         </form>
         {/* <a>Sign up</a> */}
       </div>
-      : <div style={{ "padding": "20px" }}>
-        Logged in<br />
-        <button className='home-button' onClick={routeChange}>Chat</button>
-        <br/>
-        <button className='home-button' onClick={logout}>Log out</button>
-      </div>}
+      : <div className='home'>
+          <Navbar/>
+          <div className='main'>
+            Logged in<br />
+            <button className='button' onClick={routeChange}>Chat</button>
+            <br/>
+            <button className='button' onClick={logout}>Log out</button>
+          </div>
+        </div>}
     </div>
   )
 }

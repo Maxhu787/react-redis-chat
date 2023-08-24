@@ -45,6 +45,7 @@ function SideBar(props) {
         {users.map(user => <li key={user.socketID}>{user.username}</li>)}
       </ul>
       <button className="signOut" onClick={handleLeaveChat}>Sign out</button>
+      <button className="exitChat" onClick={() => navigate("/")}>Exit chat</button>
       <button className="hideNav" onClick={() => props.setShowNav(false)}>Hide Navigation</button>
     </div>
   )
