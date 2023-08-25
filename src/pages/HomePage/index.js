@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom"
-import Navbar from "../../components/Navbar"
+import CustomNavbar from "../../components/CustomNavbar"
+import { Button } from 'rsuite';
 import './styles.scss';
 
 const HomePage = ({ socket }) => {
   const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+  const [activeKey, setActiveKey] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -58,10 +60,10 @@ const HomePage = ({ socket }) => {
         {/* <a>Sign up</a> */}
       </div>
       : <div className='home'>
-          <Navbar/>
+          <CustomNavbar appearance="inverse" activeKey={activeKey} onSelect={setActiveKey} />
           <div className='main'>
             Logged in<br />
-            <button className='button' onClick={routeChange}>Chat</button>
+          <Button appearance='primary' onClick={routeChange}>Chat</Button>
             <br/>
             <button className='button' onClick={logout}>Log out</button>
           </div>
