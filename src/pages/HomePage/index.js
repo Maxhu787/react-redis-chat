@@ -2,14 +2,21 @@ import React, { useState } from 'react'
 import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
-import { Button } from 'rsuite';
+import CustomSidebar from "../../components/CustomSidebar"
+import { Button, Container, Header, Content, Footer, Sidebar } from 'rsuite';
 import './styles.scss';
 
 const HomePage = ({ socket }) => {
   const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+
   const [activeKey, setActiveKey] = useState(null);
+
+  const [activeSidenavKey, setActiveSidenavKey] = useState('1');
+  const [openKeys, setOpenKeys] = React.useState(['3', '4']);
+  const [expanded, setExpand] = React.useState(true);
+
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -59,14 +66,38 @@ const HomePage = ({ socket }) => {
         </form>
         {/* <a>Sign up</a> */}
       </div>
-      : <div className='home'>
-          <CustomNavbar appearance="inverse" activeKey={activeKey} onSelect={setActiveKey} />
-          <div className='main'>
-            Logged in<br />
-          <Button appearance='primary' onClick={routeChange}>Chat</Button>
-            <br/>
-            <button className='button' onClick={logout}>Log out</button>
-          </div>
+      : <div className='home show-container'>
+        <Container>
+          <Header>
+            <CustomNavbar activeKey={activeKey} onSelect={setActiveKey} />
+          </Header>
+          <Container>
+            <Sidebar>
+              <CustomSidebar
+                activeKey={activeSidenavKey}
+                openKeys={openKeys}
+                onSelect={setActiveSidenavKey}
+                onOpenChange={setOpenKeys}
+                expanded={expanded}
+                onExpand={setExpand}
+              />
+            </Sidebar>
+            <Content>
+              <div className='main'>
+                <br/>
+                Logged in<br />
+                <Button appearance='primary' onClick={routeChange}>Chat</Button>
+                <br />
+                <button className='button' onClick={logout}>Log out</button>
+              </div>
+            </Content>
+          </Container>
+          <Footer>
+            <div className='footer'>
+              Footer
+            </div>
+          </Footer>
+        </Container>
         </div>}
     </div>
   )

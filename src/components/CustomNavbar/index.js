@@ -3,14 +3,14 @@ import { useEffect } from 'react';
 import { Navbar, Nav } from 'rsuite';
 import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
-import './styles.scss';
 import profileImage from '../../images/user3.png'
+import './styles.scss';
 
 const CustomNavbar = ({ onSelect, activeKey, ...props }) => {
   const navigate = useNavigate();
   
   useEffect(() => {
-    document.title = activeKey;
+    // document.title = activeKey;
     switch(activeKey) {
       case "1":
         navigate("/")

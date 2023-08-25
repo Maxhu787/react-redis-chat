@@ -8,7 +8,8 @@ module.exports = override(
       lessOptions: {
         javascriptEnabled: true,
         modifyVars: {
-          '@primary-color': '#ffa500' }
+          '@primary-color': '#ffa500' 
+        }
       }
     }
   })
