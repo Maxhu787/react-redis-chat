@@ -1,22 +1,15 @@
 import React, { useState } from 'react'
-import { useNavigate } from "react-router-dom"
+// import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
-import CustomSidebar from "../../components/CustomSidebar"
-import { Button, Container, Header, Content, Footer, Sidebar } from 'rsuite';
+import { Container, Header, Content, Footer, Panel } from 'rsuite';
 import './styles.scss';
 
 const HomePage = ({ socket }) => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
-
   const [activeKey, setActiveKey] = useState(null);
-
-  const [activeSidenavKey, setActiveSidenavKey] = useState('1');
-  const [openKeys, setOpenKeys] = React.useState(['3', '4']);
-  const [expanded, setExpand] = React.useState(true);
-
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -28,9 +21,6 @@ const HomePage = ({ socket }) => {
   const logout = () => {
     localStorage.removeItem("username");
     window.location.reload()
-  }
-  const routeChange = () => {
-    navigate('chat');
   }
 
   return (
@@ -68,27 +58,45 @@ const HomePage = ({ socket }) => {
       </div>
       : <div className='home show-container'>
         <Container>
-          <Header>
-            <CustomNavbar activeKey={activeKey} onSelect={setActiveKey} />
+          <Header style={{"position": "fixed", "width": "100%", "zIndex": "2"}}>
+            <CustomNavbar activeKey={activeKey} onSelect={setActiveKey} logout={logout} />
           </Header>
-          <Container>
-            <Sidebar>
-              <CustomSidebar
-                activeKey={activeSidenavKey}
-                openKeys={openKeys}
-                onSelect={setActiveSidenavKey}
-                onOpenChange={setOpenKeys}
-                expanded={expanded}
-                onExpand={setExpand}
-              />
-            </Sidebar>
+          <Container style={{"marginTop": "50px"}}>
             <Content>
               <div className='main'>
-                <br/>
-                Logged in<br />
-                <Button appearance='primary' onClick={routeChange}>Chat</Button>
-                <br />
-                <button className='button' onClick={logout}>Log out</button>
+                <div className="header">
+                  <div>G4o2<span>Chat</span></div>
+                </div>
+                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
+                  <img src="https://via.placeholder.com/240x240" height="240" alt="img"/>
+                  <Panel header="RSUITE">
+                    <p>
+                      <small>
+                        A suite of React components, sensible UI design, and a friendly development experience.
+                      </small>
+                    </p>
+                  </Panel>
+                </Panel>
+                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
+                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
+                  <Panel header="RSUITE">
+                    <p>
+                      <small>
+                        A suite of React components, sensible UI design, and a friendly development experience.
+                      </small>
+                    </p>
+                  </Panel>
+                </Panel>
+                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
+                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
+                  <Panel header="RSUITE">
+                    <p>
+                      <small>
+                        A suite of React components, sensible UI design, and a friendly development experience.
+                      </small>
+                    </p>
+                  </Panel>
+                </Panel>
               </div>
             </Content>
           </Container>

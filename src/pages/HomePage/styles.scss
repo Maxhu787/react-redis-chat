@@ -15,7 +15,8 @@
   sans-serif;
   /* overflow-y: hidden; */
   /* background-image: url(http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg); */
-  background-color: rgb(19, 19, 22);
+  // background-color: rgb(19, 19, 22);
+  background-color: #fff;
   background-image: url(../../../public/images/2.jpg);
   background-size: cover;
   // backdrop-filter: blur(8px);
@@ -126,6 +127,26 @@
   .home {
     font-size: 16px;
     .main {
+      .header {
+        margin: 0 auto;
+        // position: absolute;
+        // top: calc(50% - 25px);
+        // left: calc(50% - 435px);
+      }
+    
+      .header div {
+        float: left;
+        color: #fff;
+        font-family: 'Exo', sans-serif;
+        font-size: 50px;
+        font-weight: 200;
+      }
+    
+      .header div span {
+        /* color: #5379fa !important; */
+        color: #ffa500 !important;
+      }
+      
       .button {
         width: 266px;
         height: 38px;
