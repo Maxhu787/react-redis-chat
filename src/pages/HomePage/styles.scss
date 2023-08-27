@@ -22,6 +22,7 @@
   // backdrop-filter: blur(8px);
   
   .login {
+    user-select: none;
     position: absolute;
     top: calc(50% - 75px);
     left: calc(50% - 50px);
