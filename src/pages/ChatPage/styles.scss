@@ -7,7 +7,7 @@
   /* background-image: url(http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg); */
   // background-color: rgb(19, 19, 22);
   background-color: #363739;
-  // background-image: url(../../../public/images/2.jpg); 
+  background-image: url(../../../public/images/2.jpg); 
   background-size: cover;
   /* backdrop-filter: blur(8px); */
 
@@ -18,7 +18,8 @@
   }
 
   .sideBar {
-    background-color: rgb(31, 31, 34);
+    background-color: rgb(31, 31, 34, .5);
+    backdrop-filter: blur(8px);
     /* background-color: rgba(255, 255, 255, 0.5); */
     padding: 20px;
     font-size: 20px;
@@ -182,26 +183,27 @@
     flex: 8;
     overflow-y: auto;
     overflow-x: hidden;
-    // padding: 15px 40px 0px 0px make message seperate blocks;
+    padding: 15px 40px 0px 0px; //make message seperate blocks;
     text-overflow: wrap;
     word-break: break-word;
     font-weight: 400;
   }
 
   .messages ul {
-    padding: 0 // make message seperate blocks;
+    // padding: 0; make message seperate blocks;
   }
 
   .messages ul li {
-    // margin-top: 8px make message seperate blocks;
+    margin-top: 8px; //make message seperate blocks;
     list-style: none;
     // padding: 12px;
     padding: 8px;
-    // border-radius: 4px; make message seperate blocks
-    background-color: #363739;
+    border-radius: 4px; //make message seperate blocks
+    background-color: #36373977;
     // background-color: rgba(255, 255, 255, 0.5);
     color: #fff;
     // color: #000;
+    backdrop-filter: blur(8px);
   }
 
   .messages ul li .profile-image {
@@ -237,7 +239,8 @@
   }
 
   .messageForm {
-    background-color: rgb(31, 31, 34);
+    background-color: rgb(31, 31, 34, 0.5);
+    backdrop-filter: blur(8px);
     /* background-color: rgba(255, 255, 255, 0.5); */
     min-height: 60px;
     padding: 14px 14px 14px 14px;
