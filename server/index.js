@@ -27,9 +27,14 @@ socketIO.on('connection', (socket) => {
   ))
 
   socket.on("newUser", data => {
-    users.push(data)
-    socketIO.emit("newUserResponse", users)
-    console.log(users)
+    const usernameExists =  users.some(user => user.username === data.username)
+    if(!usernameExists) {  
+      users.push(data)
+      socketIO.emit("newUserResponse", users)
+      console.log(users)
+    } else {
+      socketIO.emit("newUserResponse", users)
+    }
   })
 
   socket.on('disconnect', () => {
