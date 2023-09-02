@@ -8,6 +8,10 @@ const socketIO = require('socket.io')(http, {
     origin: "http://localhost:3000"
   }
 });
+const multer = require('multer');
+const rateLimit = require('express-rate-limit');
+const path = require('path');
+
 
 app.use(cors())
 let users = []
@@ -44,6 +48,53 @@ socketIO.on('connection', (socket) => {
     socket.disconnect()
   });
 
+});
+
+const limiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minute window
+  max: 20, // limit each IP to 20 requests per windowMs (10 minutes),
+  expire: 1000 * 60 * 60, // 60 miuntes
+  message: 'Rate limit exceeded (20 images per 10 minutes)'
+});
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './server/image-upload');
+  },
+  filename: (req, file, cb) => {
+    // const fileName = file.fieldname + '-' + Date.now() + path.extname(file.originalname);
+    const fileName = Date.now() + path.extname(file.originalname);
+    cb(null, fileName);
+    return fileName;
+  }
+});
+
+const upload = multer({
+  storage: storage,
+  // limits: { fileSize: 1024 * 1024 * 5 }
+});
+
+app.get('/image/:filename', (req, res) => {
+  const filename = req.params.filename;
+  res.sendFile(filename, { root: './server/image-upload' }, (err) => {
+    if (err) {
+      console.error(err);
+      res.status(404).send('File not found');
+      // res.redirect("https://http.cat/404");
+    }
+  });
+});
+
+app.post('/image', limiter, upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).send('No image uploaded');
+  }
+  const filename = req.file.filename;
+  data = {
+    filename
+  }
+  res.setHeader('Content-Type', 'application/json');
+  res.send(JSON.stringify(data, null, 3));
 });
 
 app.get("/api", (req, res) => {

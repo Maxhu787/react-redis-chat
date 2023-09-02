@@ -114,23 +114,59 @@ function Messages({ messages }) {
 
 function MessageForm(props) {
   const inputRef = useRef(null);
+  const [selectedImage, setSelectedImage] = useState(null);
   const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("username")} is typing`)
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const input = e.target.elements.name;
-    if (input.value && localStorage.getItem("username")) {
-      let timestamp = new Date().toUTCString();
-      let message = input.value;
-      props.socket.emit("message",
-        {
-          text: message,
-          timestamp: timestamp,
-          name: localStorage.getItem("username"),
-          id: `${props.socket.id}${Math.random()}`,
-          socketID: props.socket.id
-        }
-      )
+    if ((input.value || selectedImage) && localStorage.getItem("username")) {
+      if(selectedImage) {
+        console.log(selectedImage)
+        const formData = new FormData();
+        formData.append('image', selectedImage);
+        
+        fetch(("http://localhost:4000/image"), {
+          method: 'POST',
+          body: formData
+        })
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
+          .then(data => {
+            console.log('Image upload successful:', data);
+            let timestamp = new Date().toUTCString();
+            let message = input.value;
+            props.socket.emit("message",
+              {
+                text: message.concat(data['filename']),
+                timestamp: timestamp,
+                name: localStorage.getItem("username"),
+                id: `${props.socket.id}${Math.random()}`,
+                socketID: props.socket.id
+              }
+            )
+          })
+          .catch(error => {
+            console.error('Error uploading image:', error);
+          });
+        setSelectedImage(null)
+      } else {
+        let timestamp = new Date().toUTCString();
+        let message = input.value;
+        props.socket.emit("message",
+          {
+            text: message,
+            timestamp: timestamp,
+            name: localStorage.getItem("username"),
+            id: `${props.socket.id}${Math.random()}`,
+            socketID: props.socket.id
+          }
+        )
+      }
     }
     input.value = '';
   };
@@ -168,7 +204,26 @@ function MessageForm(props) {
       </div>
     <div className="messageForm">
       <form onSubmit={handleSubmit}>
+        {selectedImage && (
+          <div>
+            <img
+              alt="not found"
+              width={"250px"}
+              src={URL.createObjectURL(selectedImage)}
+            />
+            <br />
+            <button onClick={() => setSelectedImage(null)}>Remove</button>
+          </div>
+        )}
         <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
+        <input
+          type="file"
+          name="myImage"
+          onChange={(event) => {
+            console.log(event.target.files[0]);
+            setSelectedImage(event.target.files[0]);
+          }}
+        />
         <input type="submit" value="Send" />
       </form>
     </div>
