@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import './styles.scss';
 import profileImage from '../../images/user3.png'
+import ImageIcon from '@rsuite/icons/legacy/Image';
 
 export default function ChatPage(props) {
   const [showNav, setShowNav] = useState(true);
@@ -224,27 +225,31 @@ function MessageForm(props) {
         {props.typingStatus}
       </div>
     <div className="messageForm">
+      {selectedImage && (
+        <div className='image-preview'>
+          <img
+            alt="not found"
+            width={"250px"}
+            src={URL.createObjectURL(selectedImage)}
+            // src={"http://ginva.com/wp-content/uploads/2012/07/city-skyline-wallpapers-008.jpg"}
+          />
+          <button onClick={() => setSelectedImage(null)}>Remove</button>
+        </div>
+      )}
       <form onSubmit={handleSubmit}>
-        {selectedImage && (
-          <div>
-            <img
-              alt="not found"
-              width={"250px"}
-              src={URL.createObjectURL(selectedImage)}
-            />
-            <br />
-            <button onClick={() => setSelectedImage(null)}>Remove</button>
-          </div>
-        )}
         <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
-        <input
-          type="file"
-          name="myImage"
-          onChange={(event) => {
-            console.log(event.target.files[0]);
-            setSelectedImage(event.target.files[0]);
-          }}
-        />
+          <label for="file-upload" class="file-upload-button">
+            <input
+              id="file-upload"
+              type="file"
+              name="image"
+              onChange={(event) => {
+                // console.log(event.target.files[0]);
+                setSelectedImage(event.target.files[0]);
+              }}
+            />
+            <ImageIcon/>
+          </label>
         <input type="submit" value="Send" />
       </form>
     </div>

@@ -303,6 +303,37 @@
     color: #fff;
   }
 
+  .messageForm input[type="file"] {
+    display: none;
+  }
+
+  .file-upload-button {
+    margin-left: 8px;
+    margin-right: 3px;
+    border: 2px solid #ccc;
+    display: inline-block;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all .15s ease-in-out;
+  }
+
+  .file-upload-button:hover {
+    border: 2px solid #ffa500;
+    color: #ffa500;
+  }
+
+  .file-upload-button:active {
+    border: 2px solid transparent;
+    color: #fff;
+  }
+
+  .messageForm .image-preview button {
+    padding: 12px;
+    margin-left: 20px;
+    background-color: rgb(42, 42, 45);
+  }
+
   textarea:focus,
   input:focus {
     outline: none;
