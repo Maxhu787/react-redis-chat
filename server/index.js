@@ -12,7 +12,6 @@ const multer = require('multer');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 
-
 app.use(cors())
 let users = []
 let chatlog = []
@@ -37,6 +36,7 @@ socketIO.on('connection', (socket) => {
       socketIO.emit("newUserResponse", users)
       console.log(users)
     } else {
+      console.log('hi')
       socketIO.emit("newUserResponse", users)
     }
   })
@@ -105,6 +105,12 @@ app.get("/api", (req, res) => {
 
 app.get("/api/chatlog", (req, res) => {
   data = chatlog;
+  res.setHeader('Content-Type', 'application/json');
+  res.send(JSON.stringify(data, null, 3));
+})
+
+app.get("/api/online", (req, res) => {
+  data = users;
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 })

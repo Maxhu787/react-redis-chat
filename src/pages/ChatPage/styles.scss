@@ -154,7 +154,9 @@
   }
 
   .showNav {
-    background-color: rgb(42, 42, 45) !important;
+    background-color: rgb(31, 31, 34, 0.5) !important;
+    backdrop-filter: blur(8px) !important;
+    // background-color: rgb(42, 42, 45) !important;
     user-select: none;
     border: none;
     color: #fff;
@@ -232,10 +234,16 @@
   }
 
   .typing-status {
-    color: #ddd;
+    // color: #ddd;
+    color: #ffa500;
     // color: #000;
     margin-left: 40px; 
     margin-bottom: 20px;
+    width: 100px;
+    border-radius: 8px;
+    padding: 8px;
+    background-color: rgb(31, 31, 34, 0.5);
+    backdrop-filter: blur(8px);
   }
 
   .messageForm {
