@@ -121,38 +121,59 @@ function MessageForm(props) {
     e.preventDefault();
     const input = e.target.elements.name;
     if ((input.value || selectedImage) && localStorage.getItem("username")) {
+      let message = input.value;
       if(selectedImage) {
-        console.log(selectedImage)
+        /*async function getImageURL() {
+          const formData = new FormData();
+          formData.append('image', selectedImage);
+          const responce = await fetch(("http://localhost:4000/image"), {
+            method: 'POST',
+            body: formData
+          })
+          const data = await responce.json();
+          let imageURL = data['filename']
+
+          let timestamp = new Date().toUTCString();
+          props.socket.emit("message",
+            {
+              text: message.concat(" ", imageURL),
+              timestamp: timestamp,
+              name: localStorage.getItem("username"),
+              id: `${props.socket.id}${Math.random()}`,
+              socketID: props.socket.id
+            }
+          )
+        }
+        getImageURL()
+        */
         const formData = new FormData();
         formData.append('image', selectedImage);
-        
         fetch(("http://localhost:4000/image"), {
           method: 'POST',
           body: formData
         })
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('Image upload successful:', data['filename']);
+          let timestamp = new Date().toUTCString();
+          props.socket.emit("message",
+            {
+              text: message.concat(" ", data['filename']),
+              timestamp: timestamp,
+              name: localStorage.getItem("username"),
+              id: `${props.socket.id}${Math.random()}`,
+              socketID: props.socket.id
             }
-            return response.json();
-          })
-          .then(data => {
-            console.log('Image upload successful:', data);
-            let timestamp = new Date().toUTCString();
-            let message = input.value;
-            props.socket.emit("message",
-              {
-                text: message.concat(data['filename']),
-                timestamp: timestamp,
-                name: localStorage.getItem("username"),
-                id: `${props.socket.id}${Math.random()}`,
-                socketID: props.socket.id
-              }
-            )
-          })
-          .catch(error => {
-            console.error('Error uploading image:', error);
-          });
+          )
+        })
+        .catch(error => {
+          console.error('Error uploading image:', error);
+        });
         setSelectedImage(null)
       } else {
         let timestamp = new Date().toUTCString();
