@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import CustomNavbar from "../../components/CustomNavbar"
 import { Container, Header, Content, Footer, Panel } from 'rsuite';
 import './styles.scss';
+import profileImage from '../../images/user3.png'
 
 const HomePage = ({ socket }) => {
   // const navigate = useNavigate();
@@ -38,6 +39,8 @@ const HomePage = ({ socket }) => {
               id='username'
               value={username}
               placeholder="username"
+              autoComplete='off'
+              autoCapitalize='off'
               onChange={e => setUsername(e.target.value)}
             />
             {/* <label htmlFor="username">username</label> */}
@@ -48,6 +51,8 @@ const HomePage = ({ socket }) => {
               id='password'
               value={password}
               placeholder="password"
+              autoComplete='off' 
+              autoCapitalize='off'
               onChange={e => setPassword(e.target.value)}
             />
             {/* <label htmlFor="password">password</label> */}
@@ -67,92 +72,14 @@ const HomePage = ({ socket }) => {
                 <div className="header">
                   <div>G4o2<span>Chat</span></div>
                 </div>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img"/>
-                  <Panel header="RSUITE">
+                <br/>
+                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240, backgroundColor: "#ccc", color: "#000" }}>
+                  <img src={profileImage} height="240" alt="img"/>
+                  <hr/>
+                  <Panel header="User">
                     <p>
                       <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240 }}>
-                  <img src="https://via.placeholder.com/240x240" height="240" alt="img" />
-                  <Panel header="RSUITE">
-                    <p>
-                      <small>
-                        A suite of React components, sensible UI design, and a friendly development experience.
+                        A random user of TCSN chat
                       </small>
                     </p>
                   </Panel>
@@ -162,7 +89,7 @@ const HomePage = ({ socket }) => {
           </Container>
           <Footer>
             <div className='footer'>
-              Footer
+              {/* Footer */}
             </div>
           </Footer>
         </Container>

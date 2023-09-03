@@ -89,7 +89,10 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   if (!req.file) {
     return res.status(400).send('No image uploaded');
   }
-  const filename = req.file.filename;
+  let filename = req.file.filename;
+  const url = "http://localhost:4000/image/"
+  filename = url.concat(filename)
+
   data = {
     filename
   }

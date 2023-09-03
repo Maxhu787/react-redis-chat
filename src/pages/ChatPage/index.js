@@ -87,16 +87,34 @@ function Chat(props) {
 
 function Messages({ messages }) {
   const messagesContainerRef = useRef(null);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
 
   useEffect(() => {
     scrollMessagesToBottom();
-  }, [messages]);
+  }, [imagesLoaded, messages]);
 
   const scrollMessagesToBottom = () => {
     if (messagesContainerRef.current) {
       messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
     }
   };
+
+  const handleImageLoad = () => {
+    setImagesLoaded(true);
+  };
+
+  const renderMessageTextWithImages = (text) => {
+    const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/g;
+    const textParts = text.split(imageUrlRegex);
+
+    return textParts.map((part, index) => {
+      if (part.match(imageUrlRegex)) {
+        return <img key={index} src={part} alt="Uploaded" onLoad={handleImageLoad} />;
+      } else {
+        return <span key={index}>{part}</span>;
+      }
+    });
+  }
 
   return (
     <div className="messages" ref={messagesContainerRef}>
@@ -105,7 +123,7 @@ function Messages({ messages }) {
           <li key={index}>
             <img src={profileImage} alt='alt' className='profile-image'/>
             <span className='message-name'>{message.name} <span className='message-timestamp'>{message.timestamp}</span></span>
-            <span className='message-text'>{message.text}</span>
+            <div className='message-text'>{renderMessageTextWithImages(message.text)}</div>
           </li>
         ))}
       </ul>
@@ -124,29 +142,6 @@ function MessageForm(props) {
     if ((input.value || selectedImage) && localStorage.getItem("username")) {
       let message = input.value;
       if(selectedImage) {
-        /*async function getImageURL() {
-          const formData = new FormData();
-          formData.append('image', selectedImage);
-          const responce = await fetch(("http://localhost:4000/image"), {
-            method: 'POST',
-            body: formData
-          })
-          const data = await responce.json();
-          let imageURL = data['filename']
-
-          let timestamp = new Date().toUTCString();
-          props.socket.emit("message",
-            {
-              text: message.concat(" ", imageURL),
-              timestamp: timestamp,
-              name: localStorage.getItem("username"),
-              id: `${props.socket.id}${Math.random()}`,
-              socketID: props.socket.id
-            }
-          )
-        }
-        getImageURL()
-        */
         const formData = new FormData();
         formData.append('image', selectedImage);
         fetch(("http://localhost:4000/image"), {
@@ -160,7 +155,7 @@ function MessageForm(props) {
           return response.json();
         })
         .then(data => {
-          console.log('Image upload successful:', data['filename']);
+          // console.log('Image upload successful:', data['filename']);
           let timestamp = new Date().toUTCString();
           props.socket.emit("message",
             {
@@ -237,7 +232,7 @@ function MessageForm(props) {
         </div>
       )}
       <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Type [/] to select" name="name" ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
+        <input type="text" placeholder="Type [/] to select" name="name" autoComplete='off' autoCapitalize='off' ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
           <label for="file-upload" class="file-upload-button">
             <input
               id="file-upload"
