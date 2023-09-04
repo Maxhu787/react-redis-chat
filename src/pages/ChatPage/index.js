@@ -54,7 +54,7 @@ function SideBar(props) {
 
 function Chat(props) {
   const [messages, setMessages] = useState([]);
-  const [typingStatus, setTypingStatus] = useState("")
+  const [typingStatus, setTypingStatus] = useState([])
 
   useEffect(() => {
     props.socket.on("messageResponse", data => setMessages([...messages, data]))
@@ -64,18 +64,18 @@ function Chat(props) {
     let typingTimeout;
 
     props.socket.on("typingResponse", data => {
-      setTypingStatus(data);
+      setTypingStatus([...typingStatus, data]);
 
       clearTimeout(typingTimeout);
       typingTimeout = setTimeout(() => {
-        setTypingStatus("");
+        setTypingStatus([]);
       }, 5000);
     });
 
     return () => {
       clearTimeout(typingTimeout);
     };
-  }, [props.socket]);
+  }, [props.socket, typingStatus]);
 
   return (
     <div className="chat">
@@ -109,7 +109,7 @@ function Messages({ messages }) {
 
     return textParts.map((part, index) => {
       if (part.match(imageUrlRegex)) {
-        return <img key={index} src={part} alt="Uploaded" onLoad={handleImageLoad} />;
+        return <a href={part} target="_blank" rel="noreferrer noopener"><img key={index} src={part} alt="Uploaded" onLoad={handleImageLoad} /></a>;
       } else {
         return <span key={index}>{part}</span>;
       }
@@ -132,9 +132,10 @@ function Messages({ messages }) {
 }
 
 function MessageForm(props) {
+  const { typingStatus } = props;
   const inputRef = useRef(null);
   const [selectedImage, setSelectedImage] = useState(null);
-  const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("username")} is typing`)
+  const handleTyping = () => props.socket.emit("typing", `${localStorage.getItem("username")}`)
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -217,7 +218,10 @@ function MessageForm(props) {
   return (
     <div>
       <div className='typing-status'>
-        {props.typingStatus}
+        {/* {Array.isArray(typingStatus) && typingStatus.map((status, index) => (
+          <div key={index}>{status}</div>
+        ))} */}
+        {typingStatus.length >= 1 ? typingStatus.slice(-1) : "No one"} is typing
       </div>
     <div className="messageForm">
       {selectedImage && (
@@ -232,19 +236,19 @@ function MessageForm(props) {
         </div>
       )}
       <form onSubmit={handleSubmit}>
+        <label for="file-upload" class="file-upload-button">
+          <input
+            id="file-upload"
+            type="file"
+            name="image"
+            onChange={(event) => {
+              // console.log(event.target.files[0]);
+              setSelectedImage(event.target.files[0]);
+            }}
+          />
+          <ImageIcon/>
+        </label>
         <input type="text" placeholder="Type [/] to select" name="name" autoComplete='off' autoCapitalize='off' ref={inputRef} onKeyDown={handleTyping} onFocus={handleTyping} />
-          <label for="file-upload" class="file-upload-button">
-            <input
-              id="file-upload"
-              type="file"
-              name="image"
-              onChange={(event) => {
-                // console.log(event.target.files[0]);
-                setSelectedImage(event.target.files[0]);
-              }}
-            />
-            <ImageIcon/>
-          </label>
         <input type="submit" value="Send" />
       </form>
     </div>

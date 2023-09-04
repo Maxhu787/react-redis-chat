@@ -34,7 +34,6 @@ const HomePage = ({ socket }) => {
         <form onSubmit={handleSubmit}>
           <div className='input-field'>
             <input type="text"
-              minLength={2}
               name="username"
               id='username'
               value={username}
@@ -42,6 +41,8 @@ const HomePage = ({ socket }) => {
               autoComplete='off'
               autoCapitalize='off'
               onChange={e => setUsername(e.target.value)}
+              minLength={2}
+              maxLength={32}
             />
             {/* <label htmlFor="username">username</label> */}
           </div>
@@ -54,6 +55,8 @@ const HomePage = ({ socket }) => {
               autoComplete='off' 
               autoCapitalize='off'
               onChange={e => setPassword(e.target.value)}
+              minLength={6}
+              maxLength={128}
             />
             {/* <label htmlFor="password">password</label> */}
           </div>
