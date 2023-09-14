@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import './styles.scss';
 import profileImage from '../../images/user3.png'
 import ImageIcon from '@rsuite/icons/legacy/Image';

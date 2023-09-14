@@ -33,36 +33,33 @@ const HomePage = ({ socket }) => {
         <br />
         <form onSubmit={handleSubmit}>
           <div className='input-field'>
-            <input type="text"
-              name="username"
-              id='username'
+            <input name="username"
+              type="text"
+              id="username"
               value={username}
               placeholder="username"
+              minLength={2}
+              maxLength={32}
               autoComplete='off'
               autoCapitalize='off'
               onChange={e => setUsername(e.target.value)}
-              minLength={2}
-              maxLength={32}
             />
-            {/* <label htmlFor="username">username</label> */}
           </div>
           <div className='input-field'>
-            <input type="password"
-              name="password"
+            <input name="password"
+              type="password"
               id='password'
               value={password}
               placeholder="password"
-              autoComplete='off' 
-              autoCapitalize='off'
-              onChange={e => setPassword(e.target.value)}
               minLength={6}
               maxLength={128}
+              autoComplete='off'
+              autoCapitalize='off'
+              onChange={e => setPassword(e.target.value)}
             />
-            {/* <label htmlFor="password">password</label> */}
           </div>
           <button>Log in</button>
         </form>
-        {/* <a>Sign up</a> */}
       </div>
       : <div className='home show-container'>
         <Container>
@@ -82,7 +79,7 @@ const HomePage = ({ socket }) => {
                   <Panel header="User">
                     <p>
                       <small>
-                        A random user of TCSN chat
+                        A random user of TCSN
                       </small>
                     </p>
                   </Panel>

@@ -1,0 +1,23 @@
+.signup-page {
+    height: 100vh;
+    margin: 0;
+    color: #fff;
+    font-family: -apple-system,
+      system-ui,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      'Open Sans',
+      'Helvetica Neue',
+      sans-serif;
+    background-color: #fff;
+    background-image: url(../../../public/images/2.jpg);
+    background-size: cover;
+    .form {
+      backdrop-filter: blur(4px);
+      // background-color: #fff;
+    }
+}
