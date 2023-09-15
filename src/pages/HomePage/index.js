@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-// import { useNavigate } from "react-router-dom"
+import React, { useState, useEffect } from 'react'
+import { useNavigate } from "react-router-dom"
 // import { Navigate } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
 import { Container, Header, Content, Footer, Panel } from 'rsuite';
@@ -7,7 +7,10 @@ import './styles.scss';
 import profileImage from '../../images/user3.png'
 
 const HomePage = ({ socket }) => {
-  // const navigate = useNavigate();
+  useEffect(() => {
+    document.title = 'The Communication Station';
+  }, []);
+  const navigate = useNavigate();
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [activeKey, setActiveKey] = useState(null);
@@ -58,7 +61,8 @@ const HomePage = ({ socket }) => {
               onChange={e => setPassword(e.target.value)}
             />
           </div>
-          <button>Log in</button>
+          <button type="submit">Log in</button>
+          <button id="signup" onClick={() => navigate("/signup")}>Sign up</button>
         </form>
       </div>
       : <div className='home show-container'>

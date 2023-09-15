@@ -106,6 +106,20 @@
       opacity: 0.6;
     }
 
+    #signup {
+      opacity: 1;
+      color: #fff;
+      background-color: transparent;
+      border: 1px solid #fff;
+    }
+
+    #signup:hover {
+      opacity: 0.8;
+      background-color: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
     input[type=text]:focus {
       outline: none;
       border: 1px solid #ffa500;

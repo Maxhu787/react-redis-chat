@@ -5,6 +5,9 @@ import profileImage from '../../images/user3.png'
 import ImageIcon from '@rsuite/icons/legacy/Image';
 
 export default function ChatPage(props) {
+  useEffect(() => {
+    document.title = 'Chat';
+  }, []);
   const [showNav, setShowNav] = useState(true);
   const username = localStorage.getItem("username");
   useEffect(() => {
