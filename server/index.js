@@ -5,14 +5,19 @@ const http = require('http').Server(app);
 const PORT = 4000;
 const socketIO = require('socket.io')(http, {
   cors: {
-    origin: "http://localhost:3000"
+    origin: "http://localhost:3000",
+    credentials: "true",
   }
 });
 const multer = require('multer');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
+const helmet = require("helmet")
 
-app.use(cors())
+app.use(cors());
+app.use(helmet());
+app.use(express.json());
+
 let users = []
 let chatlog = []
 
@@ -99,6 +104,10 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 });
+
+app.get("/", (req, res) => {
+  res.json("hi");
+})
 
 app.get("/api", (req, res) => {
   data = { message: "/chatlog" };

@@ -20,6 +20,7 @@
     "express-rate-limit": "^6.10.0",
     "formik": "^2.4.4",
     "framer-motion": "^10.16.4",
+    "helmet": "^7.0.0",
     "less": "^4.2.0",
     "less-loader": "^7.3.0",
     "multer": "^1.4.5-lts.1",
