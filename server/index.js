@@ -12,11 +12,16 @@ const socketIO = require('socket.io')(http, {
 const multer = require('multer');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
-const helmet = require("helmet")
+const helmet = require("helmet");
+const authRouter = require("./routers/authRouter");
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:3000",
+  credentials: true,
+}));
 app.use(helmet());
 app.use(express.json());
+app.use("/auth", authRouter);
 
 let users = []
 let chatlog = []
