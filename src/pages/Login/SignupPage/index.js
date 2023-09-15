@@ -8,8 +8,8 @@ import {
   ButtonGroup,
   Button,
 } from '@chakra-ui/react'
-import TextField from './TextField'
-import ToggleColorMode from '../../components/ToggleColorMode'
+import TextField from '../../../components/TextField'
+import ToggleColorMode from '../../../components/ToggleColorMode'
 import { Navigate, useNavigate } from "react-router-dom";
 
 const SignupPage = () => {
