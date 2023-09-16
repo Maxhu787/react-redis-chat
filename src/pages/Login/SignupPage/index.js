@@ -36,9 +36,9 @@ const SignupPage = () => {
           })}
           onSubmit={(values, actions) => {
             const vals = { ...values }
-            localStorage.setItem("username", values["username"])
+            // localStorage.setItem("username", values["username"])
             actions.resetForm();
-            fetch("http://localhost:4000/auth/register", {
+            fetch("http://localhost:4000/auth/signup", {
               method: "POST",
               credentials: "include",
               headers: {
@@ -57,6 +57,7 @@ const SignupPage = () => {
               if (!data) return;
               console.log(data);
             })
+            alert(JSON.stringify(vals, null, 2));
           }}
         >
           <VStack as={Form}
