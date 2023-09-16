@@ -76,7 +76,8 @@ const SignupPage = () => {
               minLength={2}
               maxLength={32}
               autoComplete='off'
-              autoCapitalize='off' />
+              autoCapitalize='off' 
+            />
             <TextField 
               name="password"
               type="password"
@@ -86,6 +87,7 @@ const SignupPage = () => {
               maxLength={128}
               autoComplete='off'
               autoCapitalize='off'
+              // helper="We dont store your password"
             />
             <ButtonGroup pt="1rem">
               <Button colorScheme='messenger' type='submit'>

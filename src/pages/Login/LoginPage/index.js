@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import './styles.scss';
-import { Formik, Form } from 'formik'
+import { Formik } from 'formik'
 import * as Yup from 'yup'
-import {
-  VStack,
-  Heading,
-  ButtonGroup,
-  Button,
-} from '@chakra-ui/react'
-import TextField from '../../../components/TextField'
-import ToggleColorMode from '../../../components/ToggleColorMode'
+// import TextField from '../../../components/TextField'
+// import ToggleColorMode from '../../../components/ToggleColorMode'
 import { Navigate, useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
@@ -34,7 +28,7 @@ const LoginPage = () => {
           })}
           onSubmit={(values, actions) => {
             const vals = {...values}
-            // localStorage.setItem("username", values["username"])
+            localStorage.setItem("username", values["username"])
             actions.resetForm();
             fetch("http://localhost:4000/auth/login", {
               method: "POST",
@@ -58,7 +52,7 @@ const LoginPage = () => {
             // socket.emit("newUser", { username, socketID: socket.id })
             // window.location.reload()
             // alert(JSON.stringify(values, null, 2));
-            // navigate("/")
+            navigate("/")
           }}
         >
           {formik => (

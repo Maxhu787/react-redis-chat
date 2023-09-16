@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react'
-import { Navigate, useNavigate } from "react-router-dom"
+import { Navigate, /*useNavigate*/ } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
-import { Container, Header, Content, Footer, Panel } from 'rsuite';
+import { Container, Header, Content, Footer, /*Panel*/ } from 'rsuite';
 import './styles.scss';
-import profileImage from '../../images/user3.png'
 
-const HomePage = ({ socket }) => {
+// const HomePage = ({ socket }) => {
+const HomePage = () => {
   useEffect(() => {
     document.title = 'The Communication Station';
   }, []);
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [activeKey, setActiveKey] = useState(null);
 
   const logout = () => {

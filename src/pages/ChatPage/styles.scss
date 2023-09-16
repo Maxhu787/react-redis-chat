@@ -168,7 +168,8 @@
   }
 
   .showNav:hover {
-    background-color: #363739 !important;
+    background-color: rgb(31, 31, 34, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
   }
 
   .showNav:active {
@@ -185,7 +186,7 @@
     flex: 8;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 15px 40px 0px 0px; //make message seperate blocks;
+    padding: 15px 40px 0px 40px; //make message seperate blocks;
     text-overflow: wrap;
     word-break: break-word;
     font-weight: 400;

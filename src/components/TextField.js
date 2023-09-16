@@ -13,7 +13,7 @@ const TextField = ({label, ...props}) => {
     <FormControl isInvalid={meta.touched && meta.error}>
       <FormLabel>{label}</FormLabel>
       <Input as={Field} {...field} {...props} />
-      {/* <FormHelperText></FormHelperText> */}
+      <FormHelperText>{props.helper ? props.helper : null}</FormHelperText>
       <FormErrorMessage>{meta.error}</FormErrorMessage>
     </FormControl>
   )
