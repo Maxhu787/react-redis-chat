@@ -106,7 +106,7 @@ function Messages({ messages }) {
   };
 
   const renderMessageTextWithImages = (text) => {
-    const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/g;
+    const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
 
     return textParts.map((part, index) => {
