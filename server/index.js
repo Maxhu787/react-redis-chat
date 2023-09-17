@@ -14,6 +14,8 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
+const session = require("express-session");
+require("dotenv").config();
 
 app.use(cors({
   origin: "http://localhost:3000",
@@ -24,6 +26,18 @@ app.use(helmet({
 }));
 app.use(express.json());
 app.use("/auth", authRouter);
+app.use(session({
+  scret: process.env.COOKIE_SECRET,
+  credentials: true,
+  name: "sid",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: process.env.ENVIRONMENT === "production",
+    httpOnly: true,
+    sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
+  }
+}))
 
 let users = []
 let chatlog = []

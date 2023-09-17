@@ -4,8 +4,31 @@ const router = express.Router();
 const pool = require("../db");
 const bcrypt = require("bcrypt");
 
-router.post("/login", (req, res) => {
+router.post("/login", async (req, res) => {
   validateForm(req, res);
+  
+  const potentialLogin = await pool.query("SELECT id, username, passhash FROM users u WHERE u.username=$1", 
+    [req.body.username]
+  );
+  if(potentialLogin.rowCount > 0) {
+    const isSamePass = await bcrypt.compare(
+      req.body.password, 
+      potentialLogin.rows[0].passhash
+    );
+    if (isSamePass) {
+      req.session.user = {
+        username: req.body.username,
+        id: newUserQuery.rows[0].id,
+      }
+      res.json({ loggedIn: true, username })
+    } else {
+      res.json({ loggedIn: false, status: "Wrong username or password!" })
+      console.log("not good")
+    }
+  } else {
+    res.json({ loggedIn: false, status: "Wrong username or password!" })
+    console.log("not good")
+  }
 })
 
 router.post("/signup", async (req, res) => {
@@ -20,10 +43,14 @@ router.post("/signup", async (req, res) => {
     // register
     const passHash = await bcrypt.hash(req.body.password, 10);
     const newUserQuery = await pool.query(
-      "INSERT INTO users(username, passhash) VALUES($1,$2) RETURNING username",
+      "INSERT INTO users(username, passhash) VALUES($1,$2) RETURNING id, username",
       [req.body.username, passHash]
     );
-    res.json({ loggedIn: true, newUserQuery })
+    req.session.user = {
+      username: req.body.username,
+      id: newUserQuery.rows[0].id,
+    }
+    res.json({ loggedIn: true, username })
   } else {
     res.json({ loggedIn: false, status: "Username taken" })
   }

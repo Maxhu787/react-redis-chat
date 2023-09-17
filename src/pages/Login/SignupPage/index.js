@@ -57,7 +57,7 @@ const SignupPage = () => {
               if (!data) return;
               console.log(data);
             })
-            alert(JSON.stringify(vals, null, 2));
+            // alert(JSON.stringify(vals, null, 2));
           }}
         >
           <VStack as={Form}

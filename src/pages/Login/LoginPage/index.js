@@ -28,7 +28,7 @@ const LoginPage = () => {
           })}
           onSubmit={(values, actions) => {
             const vals = {...values}
-            localStorage.setItem("username", values["username"])
+            // localStorage.setItem("username", values["username"])
             actions.resetForm();
             fetch("http://localhost:4000/auth/login", {
               method: "POST",
@@ -52,7 +52,7 @@ const LoginPage = () => {
             // socket.emit("newUser", { username, socketID: socket.id })
             // window.location.reload()
             // alert(JSON.stringify(values, null, 2));
-            navigate("/")
+            // navigate("/")
           }}
         >
           {formik => (
