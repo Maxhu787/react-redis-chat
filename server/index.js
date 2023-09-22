@@ -26,17 +26,18 @@ app.use(helmet({
 }));
 app.use(express.json());
 app.use("/auth", authRouter);
-app.use(session({
-  scret: process.env.COOKIE_SECRET,
-  credentials: true,
-  name: "sid",
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    secure: process.env.ENVIRONMENT === "production",
-    httpOnly: true,
-    sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
-  }
+app.use(
+  session({
+    secret: process.env.COOKIE_SECRET,
+    credentials: true,
+    name: "sid",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.ENVIRONMENT === "production" ? "true" : "auto",
+      httpOnly: true,
+      sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
+    },
 }))
 
 let users = []
@@ -125,7 +126,7 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 });
-
+/*
 app.get("/", (req, res) => {
   res.json("hi");
 })
@@ -146,7 +147,7 @@ app.get("/api/online", (req, res) => {
   data = users;
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
-})
+})*/
 
 http.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);
