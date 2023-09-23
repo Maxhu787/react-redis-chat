@@ -127,7 +127,7 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 });
-
+/*
 app.get("/", (req, res) => {
   res.json("hi");
 })
@@ -148,7 +148,7 @@ app.get("/api/online", (req, res) => {
   data = users;
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
-})
+})*/
 
 http.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);

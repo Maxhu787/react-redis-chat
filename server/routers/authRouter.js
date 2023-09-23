@@ -6,32 +6,32 @@ const bcrypt = require("bcrypt");
 
 router.post("/login", async (req, res) => {
   validateForm(req, res);
-  console.log(req.session)
 
-  const potentialLogin = await pool.query("SELECT id, username, passhash FROM users u WHERE u.username=$1", 
+  const potentialLogin = await pool.query(
+    "SELECT id, username, passhash FROM users u WHERE u.username=$1",
     [req.body.username]
   );
 
-  if(potentialLogin.rowCount > 0) {
+  if (potentialLogin.rowCount > 0) {
     const isSamePass = await bcrypt.compare(
-      req.body.password, 
+      req.body.password,
       potentialLogin.rows[0].passhash
     );
     if (isSamePass) {
       req.session.user = {
         username: req.body.username,
         id: potentialLogin.rows[0].id,
-      }
-      res.json({ loggedIn: true, username: req.body.username })
+      };
+      res.json({ loggedIn: true, username: req.body.username });
     } else {
-      res.json({ loggedIn: false, status: "Wrong username or password!" })
-      console.log("not good")
+      res.json({ loggedIn: false, status: "Wrong username or password!" });
+      // console.log("not good");
     }
   } else {
-    console.log("not good")
-    res.json({ loggedIn: false, status: "Wrong username or password!" })
+    // console.log("not good");
+    res.json({ loggedIn: false, status: "Wrong username or password!" });
   }
-})
+});
 
 router.post("/signup", async (req, res) => {
   validateForm(req, res);
