@@ -28,8 +28,8 @@ router.post("/login", async (req, res) => {
       console.log("not good")
     }
   } else {
-    res.json({ loggedIn: false, status: "Wrong username or password!" })
     console.log("not good")
+    res.json({ loggedIn: false, status: "Wrong username or password!" })
   }
 })
 

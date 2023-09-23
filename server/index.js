@@ -17,18 +17,18 @@ const authRouter = require("./routers/authRouter");
 const session = require("express-session");
 require("dotenv").config();
 
+app.use(helmet({
+  crossOriginResourcePolicy: false,
+}));
 app.use(cors({
   origin: "http://localhost:3000",
   credentials: true,
 }));
-app.use(helmet({
-  crossOriginResourcePolicy: false,
-}));
 app.use(express.json());
-app.use("/auth", authRouter);
 app.use(
   session({
-    secret: process.env.COOKIE_SECRET,
+    // secret: process.env.COOKIE_SECRET,
+    secret: "awidubawodisuhdjkhjahfwkjh",
     credentials: true,
     name: "sid",
     resave: false,
@@ -39,6 +39,7 @@ app.use(
       sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
     },
 }))
+app.use("/auth", authRouter);
 
 let users = []
 let chatlog = []
@@ -126,7 +127,7 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 });
-/*
+
 app.get("/", (req, res) => {
   res.json("hi");
 })
@@ -147,7 +148,7 @@ app.get("/api/online", (req, res) => {
   data = users;
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
-})*/
+})
 
 http.listen(PORT, () => {
   console.log(`Server listening on ${PORT}`);
