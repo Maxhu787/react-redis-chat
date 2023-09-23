@@ -6,7 +6,6 @@ const bcrypt = require("bcrypt");
 
 router.post("/login", async (req, res) => {
   validateForm(req, res);
-
   const potentialLogin = await pool.query(
     "SELECT id, username, passhash FROM users u WHERE u.username=$1",
     [req.body.username]
@@ -25,10 +24,8 @@ router.post("/login", async (req, res) => {
       res.json({ loggedIn: true, username: req.body.username });
     } else {
       res.json({ loggedIn: false, status: "Wrong username or password!" });
-      // console.log("not good");
     }
   } else {
-    // console.log("not good");
     res.json({ loggedIn: false, status: "Wrong username or password!" });
   }
 });

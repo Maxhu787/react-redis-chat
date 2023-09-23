@@ -10,20 +10,27 @@ import "rsuite/styles/index.less";
 import { ColorModeScript } from "@chakra-ui/color-mode"
 import { ChakraProvider } from "@chakra-ui/react"
 import theme from "./theme"
+import PrivateRoutes from "./pages/PrivateRoutes";
+import UserContext from "../src/components/AccountContext"
 const socket = socketIO.connect("http://localhost:4000")
 
 function App() {
   return (
     <ChakraProvider theme={theme}>
       <ColorModeScript initialColorMode={theme.config.initialColorMode}/>
+      <UserContext>
       <BrowserRouter>
           <Routes>
-            <Route path="/" exact element={<HomePage socket={socket} />}></Route>
+            <Route path="/" exact element={<LoginPage socket={socket} />}></Route>
             <Route path="/chat" exact element={<ChatPage socket={socket} />}></Route>
-            <Route path="/login" exact element={<LoginPage socket={socket} />}></Route>
             <Route path="/signup" exact element={<SignupPage socket={socket} />}></Route>
+            <Route element={<PrivateRoutes />}>
+              <Route path="/home" exact element={<HomePage socket={socket} />}></Route>
+            </Route>
+            <Route path="*" exact element={<LoginPage socket={socket} />}></Route>
           </Routes>
       </BrowserRouter>
+      </UserContext>
     </ChakraProvider>
   );
 }

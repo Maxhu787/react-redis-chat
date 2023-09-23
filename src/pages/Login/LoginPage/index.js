@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useContext } from 'react'
 import './styles.scss';
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 // import TextField from '../../../components/TextField'
 // import ToggleColorMode from '../../../components/ToggleColorMode'
 import { Navigate, useNavigate } from "react-router-dom";
+import { AccountContext } from "../../../components/AccountContext";
 
 const LoginPage = () => {
+  const {setUser} = useContext(AccountContext);
   const navigate = useNavigate();
   useEffect(() => {
     document.title = 'Log in • TCSN';
@@ -47,6 +49,8 @@ const LoginPage = () => {
             })
             .then(data => {
               if(!data) return;
+              setUser({ ...data })
+              navigate("/home")
               console.log(data);
             })
             // socket.emit("newUser", { username, socketID: socket.id })
