@@ -1,6 +1,6 @@
-const express = require("express")
-const app = express()
-const cors = require("cors")
+const express = require("express");
+const app = express();
+const cors = require("cors");
 const http = require('http').Server(app);
 const PORT = 4000;
 const socketIO = require('socket.io')(http, {
@@ -17,6 +17,10 @@ const authRouter = require("./routers/authRouter");
 const session = require("express-session");
 require("dotenv").config();
 
+const Redis = require("ioredis");
+const RedisStore = require("connect-redis").default
+const redisClient = new Redis();
+
 app.use(helmet({
   crossOriginResourcePolicy: false,
 }));
@@ -31,6 +35,7 @@ app.use(
     secret: "awidubawodisuhdjkhjahfwkjh",
     credentials: true,
     name: "sid",
+    store: new RedisStore({ client: redisClient }),
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -39,7 +44,7 @@ app.use(
       expires: 1000 * 60 * 60 * 24 * 7,
       sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
     },
-}))
+}));
 app.use("/auth", authRouter);
 
 let users = []
