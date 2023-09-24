@@ -16,10 +16,10 @@ const socket = socketIO.connect("http://localhost:4000")
 
 function App() {
   return (
-    <ChakraProvider theme={theme}>
-      <ColorModeScript initialColorMode={theme.config.initialColorMode}/>
-      <UserContext>
-      <BrowserRouter>
+    <BrowserRouter>
+      <ChakraProvider theme={theme}>
+        <ColorModeScript initialColorMode={theme.config.initialColorMode}/>
+        <UserContext>
           <Routes>
             <Route path="/" exact element={<LoginPage socket={socket} />}></Route>
             <Route path="/chat" exact element={<ChatPage socket={socket} />}></Route>
@@ -29,9 +29,9 @@ function App() {
             </Route>
             <Route path="*" exact element={<LoginPage socket={socket} />}></Route>
           </Routes>
-      </BrowserRouter>
-      </UserContext>
-    </ChakraProvider>
+        </UserContext>
+      </ChakraProvider>
+    </BrowserRouter>
   );
 }
 

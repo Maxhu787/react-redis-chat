@@ -1,7 +1,9 @@
+import { useContext } from 'react';
+import { AccountContext } from "../components/AccountContext";
 import { Outlet, Navigate } from "react-router";
 
 const useAuth = () => {
-  const user = {loggedIn: false}
+  const { user } = useContext(AccountContext)
   return user && user.loggedIn;
 }
 

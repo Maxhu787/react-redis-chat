@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
-import { Navigate, /*useNavigate*/ } from "react-router-dom"
+import React, { useState, useEffect, useContext } from 'react'
+// import { Navigate, useNavigate } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
 import { Container, Header, Content, Footer, /*Panel*/ } from 'rsuite';
 import './styles.scss';
+import { AccountContext } from '../../components/AccountContext';
 
 // const HomePage = ({ socket }) => {
 const HomePage = () => {
@@ -12,18 +13,19 @@ const HomePage = () => {
   // const navigate = useNavigate();
   const [activeKey, setActiveKey] = useState(null);
 
+  const { user } = useContext(AccountContext);
   const logout = () => {
-    localStorage.removeItem("username");
-    window.location.reload()
+    // localStorage.removeItem("username");
+    // window.location.reload()
+    alert("logout")
   }
 
   return (
-    <div className='home-page'>{!localStorage.getItem("username") ?
-      <Navigate to="/login" replace />
-    : <div className='home show-container'>
+    <div className='home-page'>
+      <div className='home show-container'>
         <Container>
           <Header style={{"position": "fixed", "width": "100%", "zIndex": "2"}}>
-            <CustomNavbar username={localStorage.getItem("username")} activeKey={activeKey} onSelect={setActiveKey} logout={logout} />
+            <CustomNavbar username={user.username} activeKey={activeKey} onSelect={setActiveKey} logout={logout} />
           </Header>
           <Container style={{"marginTop": "50px"}}>
             <Content>
@@ -54,7 +56,7 @@ const HomePage = () => {
             </div>
           </Footer>
         </Container>
-      </div>}
+      </div>
     </div>
   )
 }
