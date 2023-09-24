@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from 'react'
+import React, { useEffect, useContext, useState } from 'react'
 import './styles.scss';
 import { Formik } from 'formik'
 import * as Yup from 'yup'
@@ -10,6 +10,7 @@ import { AccountContext } from "../../../components/AccountContext";
 const LoginPage = () => {
   const { setUser } = useContext(AccountContext);
   const navigate = useNavigate();
+  const [error, setError] = useState(null);
   useEffect(() => {
     document.title = 'Log in • TCSN';
   }, []);
@@ -48,9 +49,12 @@ const LoginPage = () => {
           })
           .then(data => {
             if(!data) return;
-            setUser({ ...data })
-            navigate("/home")
-            console.log(data);
+            setUser({ ...data });
+            if(data.status) {
+              setError(data.status);
+            } else if(data.loggedIn) {
+              navigate("/home");
+            }
           })
           // socket.emit("newUser", { username, socketID: socket.id })
           // window.location.reload()
@@ -65,6 +69,7 @@ const LoginPage = () => {
           </div>
           <br />
           <form onSubmit={formik.handleSubmit}>
+            <p style={{color: "red"}}>{error}</p>
             <div className='input-field'>
               <input name="username"
                 type="text"

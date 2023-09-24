@@ -14,7 +14,7 @@ const CustomNavbar = ({ onSelect, activeKey, logout, ...props }) => {
   useEffect(() => {
     switch(activeKey) {
       case "1":
-        navigate("/")
+        navigate("/home")
         break;
       case "2":
         navigate("/chat")

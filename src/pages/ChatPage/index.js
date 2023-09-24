@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import './styles.scss';
 import profileImage from '../../images/user3.png'
 import ImageIcon from '@rsuite/icons/legacy/Image';
@@ -9,21 +9,19 @@ export default function ChatPage(props) {
     document.title = 'Chat';
   }, []);
   const [showNav, setShowNav] = useState(true);
-  const username = localStorage.getItem("username");
+  const username = "test";
   useEffect(() => {
     props.socket.emit("newUser", { username, socketID: props.socket.id })
   })
 
   return (
-    <div className='chat-page'>
-      {localStorage.getItem("username") ?  
-    <div className="app">
-      <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
-      <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
-        onClick={() => setShowNav(true)}>&gt;</button>
-      <Chat socket={props.socket} />
-    </div>
-        : <Navigate to="/" replace />}
+    <div className='chat-page'>  
+      <div className="app">
+        <SideBar showNav={showNav} setShowNav={setShowNav} socket={props.socket} />
+        <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
+          onClick={() => setShowNav(true)}>&gt;</button>
+        <Chat socket={props.socket} />
+      </div>
     </div>
   )
 }
@@ -238,7 +236,7 @@ function MessageForm(props) {
         </div>
       )}
       <form onSubmit={handleSubmit}>
-        <label for="file-upload" class="file-upload-button">
+        <label for="file-upload" className="file-upload-button">
           <input
             id="file-upload"
             type="file"

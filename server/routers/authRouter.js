@@ -4,8 +4,7 @@ const router = express.Router();
 const pool = require("../db");
 const bcrypt = require("bcrypt");
 
-router
-  .route("/login")
+router.route("/login")
   .get(async (req, res) => {
     if(req.session.user && req.session.user.username) {
       res.json({ loggedIn: true, username: req.session.user.username })
@@ -32,10 +31,12 @@ router
       };
       res.json({ loggedIn: true, username: req.body.username });
     } else {
-      res.json({ loggedIn: false, status: "Wrong username or password!" });
+      //wrong password
+      res.json({ loggedIn: false, status: "Wrong username or password" });
     }
   } else {
-    res.json({ loggedIn: false, status: "Wrong username or password!" });
+    //wrong username
+    res.json({ loggedIn: false, status: "Wrong username or password" });
   }
 });
 
@@ -48,7 +49,6 @@ router.post("/signup", async (req, res) => {
   );
 
   if(existingUser.rowCount === 0) {
-    // register
     const passHash = await bcrypt.hash(req.body.password, 10);
     const newUserQuery = await pool.query(
       "INSERT INTO users(username, passhash) VALUES($1,$2) RETURNING id, username",
@@ -60,7 +60,7 @@ router.post("/signup", async (req, res) => {
     }
     res.json({ loggedIn: true, username: req.body.username })
   } else {
-    res.json({ loggedIn: false, status: "Username taken" })
+    res.json({ loggedIn: false, status: "Username exists" })
   }
 })
 
