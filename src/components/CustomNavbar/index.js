@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar, Nav } from 'rsuite';
 import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
@@ -8,9 +8,10 @@ import profileImage from '../../images/user3.png';
 import './styles.scss';
 import UserCircleO from '@rsuite/icons/legacy/UserCircleO';
 
-const CustomNavbar = ({ onSelect, activeKey, logout, ...props }) => {
+const CustomNavbar = ({ logout, ...props }) => {
   const navigate = useNavigate();
-  
+  const [activeKey, setActiveKey] = useState(null);
+
   useEffect(() => {
     switch(activeKey) {
       case "1":
@@ -27,7 +28,7 @@ const CustomNavbar = ({ onSelect, activeKey, logout, ...props }) => {
   return (
     <Navbar {...props} className="nav-bar">
       <Navbar.Brand href="https://maxhu787.github.io" target="_blank">TCSN</Navbar.Brand>
-      <Nav onSelect={onSelect} activeKey={activeKey}>
+      <Nav onSelect={setActiveKey} activeKey={activeKey}>
         <Nav.Item eventKey="1" icon={<HomeIcon />}>
           Home
         </Nav.Item>

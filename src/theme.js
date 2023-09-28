@@ -14,11 +14,6 @@ const theme = {
         WebKitFontSmoothing: "antialiased",
         MozOsxFontSmoothing: "grayscale",
       },
-
-      code: {
-        fontFamily:
-          "source-code-pro, Menlo, Monaco, Consolas, 'Courier New',monospace",
-      },
     },
   },
 };

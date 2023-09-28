@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useContext } from 'react'
-// import { Navigate, useNavigate } from "react-router-dom"
+import React, { useContext, useEffect } from 'react'
+// import { useNavigate } from "react-router-dom"
 import CustomNavbar from "../../components/CustomNavbar"
-import { Container, Header, Content, Footer, /*Panel*/ } from 'rsuite';
+import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
 import './styles.scss';
 import { AccountContext } from '../../components/AccountContext';
 
@@ -11,12 +11,9 @@ const HomePage = () => {
     document.title = 'The Communication Station';
   }, []);
   // const navigate = useNavigate();
-  const [activeKey, setActiveKey] = useState(null);
 
   const { user } = useContext(AccountContext);
   const logout = () => {
-    // localStorage.removeItem("username");
-    // window.location.reload()
     alert("logout")
   }
 
@@ -25,7 +22,7 @@ const HomePage = () => {
       <div className='home show-container'>
         <Container>
           <Header style={{"position": "fixed", "width": "100%", "zIndex": "2"}}>
-            <CustomNavbar username={user.username} activeKey={activeKey} onSelect={setActiveKey} logout={logout} />
+            <CustomNavbar username={user.username} logout={logout} />
           </Header>
           <Container style={{"marginTop": "50px"}}>
             <Content>
@@ -50,11 +47,11 @@ const HomePage = () => {
               </div>
             </Content>
           </Container>
-          <Footer>
+          {/* <Footer>
             <div className='footer'>
-              {/* Footer */}
+              Footer
             </div>
-          </Footer>
+          </Footer> */}
         </Container>
       </div>
     </div>

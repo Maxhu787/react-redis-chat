@@ -11,6 +11,7 @@ const ToggleColorMode = () => {
       top="0"
       right="0"
       m="1rem"
+      zIndex={100}
     >
       {colorMode === "dark" ? (
         <SunIcon color="orange.200" />
