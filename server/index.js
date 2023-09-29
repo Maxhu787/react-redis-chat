@@ -17,9 +17,8 @@ const authRouter = require("./routers/authRouter");
 const session = require("express-session");
 require("dotenv").config();
 
-const Redis = require("ioredis");
 const RedisStore = require("connect-redis").default
-const redisClient = new Redis();
+const redisClient = require('./redis');
 
 app.use(helmet({
   crossOriginResourcePolicy: false,
