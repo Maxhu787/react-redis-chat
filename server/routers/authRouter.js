@@ -2,7 +2,7 @@ const express = require("express");
 const validateForm = require("../controllers/validateForm");
 const router = express.Router();
 const { handleLogin, attemptLogin, attemptSignup } = require("../controllers/authController");
-const rateLimiter = require('../controllers/rateLimiter');
+const { rateLimiter } = require('../controllers/rateLimiter');
 
 router
   .route("/login")
