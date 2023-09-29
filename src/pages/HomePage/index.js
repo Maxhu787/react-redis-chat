@@ -1,10 +1,12 @@
-import React, { useContext, useEffect } from 'react'
+import React, { /*useContext, */useEffect } from 'react'
 // import { useNavigate } from "react-router-dom"
-import CustomNavbar from "../../components/CustomNavbar"
-import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
+// import CustomNavbar from "../../components/CustomNavbar"
+// import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
 import './styles.scss';
-import { AccountContext } from '../../components/AccountContext';
-
+// import { AccountContext } from '../../components/AccountContext';
+import { Grid, GridItem, Tabs } from '@chakra-ui/react'
+import Sidebar from '../../components/Sidebar'
+import Chat from '../../components/Chat'
 // const HomePage = ({ socket }) => {
 const HomePage = () => {
   useEffect(() => {
@@ -12,49 +14,20 @@ const HomePage = () => {
   }, []);
   // const navigate = useNavigate();
 
-  const { user } = useContext(AccountContext);
-  const logout = () => {
-    alert("logout")
-  }
+  // const { user } = useContext(AccountContext);
+  // const logout = () => {
+    // alert("logout")
+  // }
 
   return (
-    <div className='home-page'>
-      <div className='home show-container'>
-        <Container>
-          <Header style={{"position": "fixed", "width": "100%", "zIndex": "2"}}>
-            <CustomNavbar username={user.username} logout={logout} />
-          </Header>
-          <Container style={{"marginTop": "50px"}}>
-            <Content>
-              <div className='main'>
-                <div className="header">
-                  <div>G4o2<span>Chat</span></div>
-                </div>
-                <br/>
-                {/*
-                <Panel shaded bordered bodyFill style={{ display: 'inline-block', width: 240, backgroundColor: "#ccc", color: "#000" }}>
-                  <img src={profileImage} height="240" alt="img"/>
-                  <hr/>
-                  <Panel header="User">
-                    <p>
-                      <small>
-                        A random user of TCSN
-                      </small>
-                    </p>
-                  </Panel>
-                </Panel>
-                */}
-              </div>
-            </Content>
-          </Container>
-          {/* <Footer>
-            <div className='footer'>
-              Footer
-            </div>
-          </Footer> */}
-        </Container>
-      </div>
-    </div>
+    <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs}>
+      <GridItem colSpan="3" borderRight="1px solid gray">
+        <Sidebar />
+      </GridItem>
+      <GridItem colSpan="7">
+        <Chat />
+      </GridItem>
+    </Grid>
   )
 }
 
