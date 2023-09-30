@@ -5,11 +5,13 @@ import ChatPage from "./ChatPage";
 import LoginPage from "./Login/LoginPage";
 import SignupPage from "./Login/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
-import socketIO from "socket.io-client";
+import { io } from "socket.io-client";
 import { Text } from "@chakra-ui/layout";
 import { AccountContext } from "../components/AccountContext" 
 
-const socket = socketIO.connect("http://localhost:4000")
+const socket = io("http://localhost:4000", {
+  withCredentials: true,
+})
 
 const Views = () => {
   const { user } = useContext(AccountContext);

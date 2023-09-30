@@ -6,7 +6,7 @@ const PORT = 4000;
 const socketIO = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:3000",
-    credentials: "true",
+    credentials: true
   }
 });
 const multer = require('multer');
@@ -14,11 +14,9 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
-const session = require("express-session");
+const { sessionMiddleware, wrap } = require("./controllers/serverController");
 require("dotenv").config();
 
-const RedisStore = require("connect-redis").default
-const redisClient = require('./redis');
 
 app.use(helmet({
   crossOriginResourcePolicy: false,
@@ -28,30 +26,16 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
-app.use(
-  session({
-    // secret: process.env.COOKIE_SECRET,
-    secret: "awidubawodisuhdjkhjahfwkjh",
-    credentials: true,
-    name: "sid",
-    store: new RedisStore({ client: redisClient }),
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      secure: process.env.ENVIRONMENT === "production" ? "true" : "auto",
-      httpOnly: true,
-      expires: 1000 * 60 * 60 * 24 * 7,
-      sameSite: process.env.ENVIRONMENT === "production" ? "none" : "lax",
-    },
-}));
+app.use(sessionMiddleware);
 app.use("/auth", authRouter);
 
 let users = []
 let chatlog = []
 
+socketIO.use(wrap(sessionMiddleware))
 socketIO.on('connection', (socket) => {
   console.log(`${socket.id} user just connected`)
-
+  console.log(socket.request.session.user);
   socket.on("message", data => {
     socketIO.emit("messageResponse", data)
     console.log(data)
@@ -63,7 +47,7 @@ socketIO.on('connection', (socket) => {
   ))
 
   socket.on("newUser", data => {
-    const usernameExists =  users.some(user => user.username === data.username)
+    const usernameExists = users.some(user => user.username === data.username)
     if(!usernameExists) {  
       users.push(data)
       socketIO.emit("newUserResponse", users)
