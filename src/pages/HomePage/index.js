@@ -7,6 +7,7 @@ import './styles.scss';
 import { Grid, GridItem, Tabs } from '@chakra-ui/react'
 import Sidebar from '../../components/Sidebar'
 import Chat from '../../components/Chat'
+import useSocketSetup from './useSocketSetup';
 // const HomePage = ({ socket }) => {
 export const FriendContext = createContext();
 const HomePage = () => {
@@ -24,6 +25,7 @@ const HomePage = () => {
     { username: "Hu Kaixiang", connected: false },
     { username: "Hu Kaixiang", connected: true }
   ]);
+  useSocketSetup();
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>

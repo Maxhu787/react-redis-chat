@@ -5,13 +5,8 @@ import ChatPage from "./ChatPage";
 import LoginPage from "./Login/LoginPage";
 import SignupPage from "./Login/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
-import { io } from "socket.io-client";
 import { Text } from "@chakra-ui/layout";
 import { AccountContext } from "../components/AccountContext" 
-
-const socket = io("http://localhost:4000", {
-  withCredentials: true,
-})
 
 const Views = () => {
   const { user } = useContext(AccountContext);
@@ -19,13 +14,13 @@ const Views = () => {
     <Text>Loading...</Text>
   ) : (
     <Routes>
-      <Route path="/" exact element={<LoginPage socket={socket} />}></Route>
-      <Route path="/chat" exact element={<ChatPage socket={socket} />}></Route>
-      <Route path="/signup" exact element={<SignupPage socket={socket} />}></Route>
+      <Route path="/" exact element={<LoginPage />}></Route>
+      <Route path="/chat" exact element={<ChatPage />}></Route>
+      <Route path="/signup" exact element={<SignupPage />}></Route>
       <Route element={<PrivateRoutes />}>
-        <Route path="/home" exact element={<HomePage socket={socket} />}></Route>
+        <Route path="/home" exact element={<HomePage />}></Route>
       </Route>
-      <Route path="*" exact element={<LoginPage socket={socket} />}></Route>
+      <Route path="*" exact element={<LoginPage />}></Route>
     </Routes>
   );
 };

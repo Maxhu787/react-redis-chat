@@ -3,7 +3,7 @@ const app = express();
 const cors = require("cors");
 const http = require('http').Server(app);
 const PORT = 4000;
-const socketIO = require('socket.io')(http, {
+const io = require('socket.io')(http, {
   cors: {
     origin: "http://localhost:3000",
     credentials: true
@@ -15,6 +15,7 @@ const path = require('path');
 const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
+const { authorizeUser } = require("./controllers/socketController");
 require("dotenv").config();
 
 
@@ -32,12 +33,13 @@ app.use("/auth", authRouter);
 let users = []
 let chatlog = []
 
-socketIO.use(wrap(sessionMiddleware))
-socketIO.on('connection', (socket) => {
-  console.log(`${socket.id} user just connected`)
-  console.log(socket.request.session.user);
+io.use(wrap(sessionMiddleware));
+io.use(authorizeUser);
+io.on('connection', (socket) => {
+  // console.log(`${socket.id} user just connected`)
+  console.log("USERID", socket.user.user_id);
   socket.on("message", data => {
-    socketIO.emit("messageResponse", data)
+    io.emit("messageResponse", data)
     console.log(data)
     chatlog.push(data)
   })
@@ -50,18 +52,18 @@ socketIO.on('connection', (socket) => {
     const usernameExists = users.some(user => user.username === data.username)
     if(!usernameExists) {  
       users.push(data)
-      socketIO.emit("newUserResponse", users)
+      io.emit("newUserResponse", users)
       console.log(users)
     } else {
       // console.log('hi')
-      socketIO.emit("newUserResponse", users)
+      io.emit("newUserResponse", users)
     }
   })
 
   socket.on('disconnect', () => {
     console.log('A user disconnected');
     users = users.filter(user => user.socketID !== socket.id)
-    socketIO.emit("newUserResponse", users)
+    io.emit("newUserResponse", users)
     socket.disconnect()
   });
 
