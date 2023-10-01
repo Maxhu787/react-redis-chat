@@ -1,23 +1,25 @@
 const express = require("express");
 const app = express();
-const cors = require("cors");
-const http = require('http').Server(app);
+const { Server } = require("socket.io");
+const http = require('http').createServer(app);
 const PORT = 4000;
-const io = require('socket.io')(http, {
+const multer = require('multer');
+const cors = require("cors");
+const rateLimit = require('express-rate-limit');
+const path = require('path');
+const helmet = require("helmet");
+const authRouter = require("./routers/authRouter");
+const apiRouter = require("./routers/apiRouter");
+const { sessionMiddleware, wrap } = require("./controllers/serverController");
+const { authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
+// const { users, chatlog } = require('./data');
+
+const io = new Server(http, {
   cors: {
     origin: "http://localhost:3000",
     credentials: true
   }
 });
-const multer = require('multer');
-const rateLimit = require('express-rate-limit');
-const path = require('path');
-const helmet = require("helmet");
-const authRouter = require("./routers/authRouter");
-const { sessionMiddleware, wrap } = require("./controllers/serverController");
-const { authorizeUser, initializeUser, addFriend } = require("./controllers/socketController");
-require("dotenv").config();
-
 
 app.use(helmet({
   crossOriginResourcePolicy: false,
@@ -29,20 +31,19 @@ app.use(cors({
 app.use(express.json());
 app.use(sessionMiddleware);
 app.use("/auth", authRouter);
+app.use("/api", apiRouter);
 
-let users = []
-let chatlog = []
 
 io.use(wrap(sessionMiddleware));
 io.use(authorizeUser);
-io.on('connection', (socket) => {
-  // console.log(`${socket.id} just connected`)
+io.on('connect', async (socket) => {
   initializeUser(socket);
+  
+  socket.on("add_friend", (friendName, cb) => {
+    addFriend(socket, friendName, cb)}
+  );
 
-  socket.on("add_friend", (friendName, cb) => {addFriend(socket, friendName, cb)});
-
-
-
+/*
   socket.on("message", data => {
     io.emit("messageResponse", data)
     console.log(data)
@@ -64,11 +65,13 @@ io.on('connection', (socket) => {
       io.emit("newUserResponse", users)
     }
   })
+  */
 
   socket.on('disconnect', () => {
     console.log('A user disconnected');
-    users = users.filter(user => user.socketID !== socket.id)
-    io.emit("newUserResponse", users)
+    onDisconnect(socket);
+    // users = users.filter(user => user.socketID !== socket.id)
+    // io.emit("newUserResponse", users)
     socket.disconnect()
   });
 
@@ -128,24 +131,6 @@ app.get("/", (req, res) => {
   res.json("hi");
 })
 
-app.get("/api", (req, res) => {
-  data = { message: "/chatlog" };
-  res.setHeader('Content-Type', 'application/json');
-  res.send(JSON.stringify(data, null, 3));
-});
-
-app.get("/api/chatlog", (req, res) => {
-  data = chatlog;
-  res.setHeader('Content-Type', 'application/json');
-  res.send(JSON.stringify(data, null, 3));
-})
-
-app.get("/api/online", (req, res) => {
-  data = users;
-  res.setHeader('Content-Type', 'application/json');
-  res.send(JSON.stringify(data, null, 3));
-})
-
 http.listen(PORT, () => {
-  console.log(`Server listening on ${PORT}`);
+  console.log(`Server listening on port ${PORT}`);
 });
