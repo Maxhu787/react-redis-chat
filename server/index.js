@@ -15,7 +15,7 @@ const path = require('path');
 const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
-const { authorizeUser } = require("./controllers/socketController");
+const { authorizeUser, initializeUser, addFriend } = require("./controllers/socketController");
 require("dotenv").config();
 
 
@@ -36,8 +36,13 @@ let chatlog = []
 io.use(wrap(sessionMiddleware));
 io.use(authorizeUser);
 io.on('connection', (socket) => {
-  // console.log(`${socket.id} user just connected`)
-  console.log("USERID", socket.user.user_id);
+  // console.log(`${socket.id} just connected`)
+  initializeUser(socket);
+
+  socket.on("add_friend", (friendName, cb) => {addFriend(socket, friendName, cb)});
+
+
+
   socket.on("message", data => {
     io.emit("messageResponse", data)
     console.log(data)

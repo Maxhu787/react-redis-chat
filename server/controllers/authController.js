@@ -12,7 +12,7 @@ module.exports.handleLogin = (req, res) => {
 
 module.exports.attemptLogin = async (req, res) => {
   const potentialLogin = await pool.query(
-    "SELECT id, username, passhash, user_id FROM users u WHERE u.username=$1",
+    "SELECT id, username, passhash, userid FROM users u WHERE u.username=$1",
     [req.body.username]
   );
 
@@ -25,7 +25,7 @@ module.exports.attemptLogin = async (req, res) => {
       req.session.user = {
         username: req.body.username,
         id: potentialLogin.rows[0].id,
-        user_id: potentialLogin.rows[0].user_id,
+        userid: potentialLogin.rows[0].userid,
       };
       res.json({ loggedIn: true, username: req.body.username });
     } else {
@@ -47,13 +47,13 @@ module.exports.attemptSignup = async (req, res) => {
   if (existingUser.rowCount === 0) {
     const passHash = await bcrypt.hash(req.body.password, 10);
     const newUserQuery = await pool.query(
-      "INSERT INTO users(username, passhash, user_id) VALUES($1,$2,$3) RETURNING id, username, user_id",
+      "INSERT INTO users(username, passhash, userid) VALUES($1,$2,$3) RETURNING id, username, userid",
       [req.body.username, passHash, uuidv4()]
     );
     req.session.user = {
       username: req.body.username,
       id: newUserQuery.rows[0].id,
-      user_id: newUserQuery.rows[0].user_id,
+      userid: newUserQuery.rows[0].userid,
     }
     res.json({ loggedIn: true, username: req.body.username })
   } else {

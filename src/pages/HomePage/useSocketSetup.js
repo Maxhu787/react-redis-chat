@@ -2,17 +2,21 @@ import { useContext, useEffect } from "react"
 import socket from "../../socket"
 import { AccountContext } from "../../components/AccountContext"
 
-const useSocketSetup = () => {
-  const {setUser} = useContext(AccountContext);
+const useSocketSetup = setFriendList => {
+  const { setUser } = useContext(AccountContext);
   useEffect(() => {
     socket.connect();
+    socket.on("friends", friendList => {
+      console.log(friendList)
+      setFriendList(friendList);
+    })
     socket.on("connect_error", () => {
       setUser({ loggedIn: false })
     })
     return () => {
       socket.off("connect_error")
     }
-  }, [setUser])
+  }, [setUser, setFriendList])
 }
 
 export default useSocketSetup;

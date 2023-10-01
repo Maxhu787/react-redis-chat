@@ -21,11 +21,8 @@ const HomePage = () => {
     // alert("logout")
   // }
 
-  const [friendList, setFriendList] = useState([
-    { username: "Hu Kaixiang", connected: false },
-    { username: "Hu Kaixiang", connected: true }
-  ]);
-  useSocketSetup();
+  const [friendList, setFriendList] = useState([]);
+  useSocketSetup(setFriendList);
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>

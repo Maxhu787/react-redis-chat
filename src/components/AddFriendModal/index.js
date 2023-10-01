@@ -1,31 +1,55 @@
-import { Button, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay } from '@chakra-ui/react'
+import { Button, Heading, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay } from '@chakra-ui/react'
 import TextField from '../TextField';
 import { Form, Formik } from 'formik';
+import socket from "../../socket";
+import { useState } from 'react';
+import { useCallback } from 'react';
+import { FriendContext } from '../../pages/HomePage/';
+import { useContext } from 'react';
 const Yup = require("yup");
 
 const AddFriendModal = ({isOpen, onClose}) => {
+  const [error, setError] = useState("");
+  const closeModal = useCallback(
+    () => {
+      setError("");
+      onClose();
+    }, [onClose],
+  )
+  const {setFriendList} = useContext(FriendContext);
   return (
-    <Modal isOpen={isOpen} onClose={onClose} isCentered>
+    <Modal isOpen={isOpen} onClose={closeModal} isCentered>
       <ModalOverlay />
       <ModalContent>
         <ModalHeader>Add a friend</ModalHeader>
         <ModalCloseButton />
-        <Formik initialValues={{ friendname: "" }}
+        <Formik initialValues={{ friendName: "" }}
           validationSchema={Yup.object({
-            friendname: Yup.string()
+            friendName: Yup.string()
               .required('username required')
               .min(2, "invalid username")
               .max(32, "invalid username")
           })}
           onSubmit={(values, actions) => {
-            onClose();
-            const vals = { ...values }
+            socket.emit("add_friend", values.friendName, ({errorMsg, done}) => {
+              if(done) {
+                setFriendList(c => [values.friendName, ...c])
+                closeModal();
+                return;
+              }
+              setError(errorMsg);
+            })
           }}
         >
           <Form>
             <ModalBody>
+              <Heading as="p" 
+                color="red.500"
+                textAlign="center"
+                fontSize="xl"
+              >{error}</Heading>
               <TextField
-                name="friendname"
+                name="friendName"
                 type="text"
                 label="Friend's name"
                 placeholder="Enter friend's username"
