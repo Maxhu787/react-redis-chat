@@ -30,10 +30,13 @@ const AddFriendModal = ({isOpen, onClose}) => {
               .min(2, "invalid username")
               .max(32, "invalid username")
           })}
-          onSubmit={(values, actions) => {
-            socket.emit("add_friend", values.friendName, ({errorMsg, done}) => {
+          onSubmit={values => {
+            socket.emit(
+              "add_friend", 
+              values.friendName, 
+              ({errorMsg, done, newFriend}) => {
               if(done) {
-                setFriendList(c => [values.friendName, ...c])
+                setFriendList(c => [newFriend, ...c])
                 closeModal();
                 return;
               }
