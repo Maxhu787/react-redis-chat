@@ -8,8 +8,8 @@ const useSocketSetup = setFriendList => {
     socket.connect();
     socket.on("friends", friendList => {
       setFriendList(friendList)
-      // setFriendList(friendList);
-    })
+      console.log(friendList)
+    });
     socket.on("connected", (status, username) => {
       setFriendList(prevFriends => {
         return [...prevFriends].map(friend => {
@@ -18,7 +18,7 @@ const useSocketSetup = setFriendList => {
           }
           return friend;
         });
-      })
+      });
     });
     socket.on("connect_error", () => {
       setUser({ loggedIn: false })
