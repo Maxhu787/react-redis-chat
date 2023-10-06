@@ -21,8 +21,14 @@ const Chat = ({ userid }) => {
               )
               .map((message, index) => (
                 <Text
+                  maxW="50%"
                   key={`msg:${friend.username}.${index}`}
                   fontSize='lg'
+                  bg={message.to === friend.userid ? "blue.100" : "gray.100"}
+                  color="gray.800"
+                  borderRadius="10px"
+                  p="0.5rem 1rem"
+                  m={message.to === friend.userid ? "1rem 0 0 auto !important" : "1rem auto 0 0 !important"}
                 >
                   {message.content}
                 </Text>

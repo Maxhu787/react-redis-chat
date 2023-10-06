@@ -11,7 +11,7 @@ const ChatBox = ({ userid }) => {
   return (
     <Formik initialValues={{message: ""}}
       validationSchema={Yup.object({
-        message: Yup.string().min(1).max(255),
+        message: Yup.string().required().min(1).max(255),
       })}
       onSubmit={(values, actions) => {
         const message = { to: userid, from: null, content: values.message}
