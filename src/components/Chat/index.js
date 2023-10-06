@@ -1,16 +1,36 @@
 import { TabPanel, TabPanels, Text, VStack } from "@chakra-ui/react";
 import { useContext } from "react";
-import { FriendContext } from "../../pages/HomePage";
+import { FriendContext, MessagesContext } from "../../pages/HomePage";
+import ChatBox from "../ChatBox";
 
-const Chat = () => {
-  const {friendList} = useContext(FriendContext);
-
+const Chat = ({ userid }) => {
+  const { friendList } = useContext(FriendContext);
+  const { messages } = useContext(MessagesContext);
   return friendList.length > 0 ? (
-    <VStack>
-      <TabPanels>
-        <TabPanel>friend 1</TabPanel>
-        <TabPanel>friend 2</TabPanel>
+    <VStack h="100%" justify="end">
+      <TabPanels overflowY="scroll">
+        {friendList.map(friend => (
+          <VStack flexDir="column-reverse" 
+            as={TabPanel} 
+            key={`chat:${friend.username}`}
+            w="100%"  
+          >
+            {messages
+              .filter(
+                msg => msg.to === friend.userid || msg.from === friend.userid
+              )
+              .map((message, index) => (
+                <Text
+                  key={`msg:${friend.username}.${index}`}
+                  fontSize='lg'
+                >
+                  {message.content}
+                </Text>
+              ))}
+          </VStack>
+        ))}
       </TabPanels>
+      <ChatBox userid={userid} />
     </VStack>
   ) : (
       <VStack justify="center" 
