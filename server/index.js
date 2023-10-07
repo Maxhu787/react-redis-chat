@@ -11,7 +11,7 @@ const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
 const apiRouter = require("./routers/apiRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
-const { authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
+const { dm, authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
 // const { users, chatlog } = require('./data');
 
 const io = new Server(http, {
@@ -42,6 +42,8 @@ io.on('connect', async (socket) => {
   socket.on("add_friend", (friendName, cb) => {
     addFriend(socket, friendName, cb)}
   );
+
+  socket.on("dm", message => dm(socket, message))
 
 /*
   socket.on("message", data => {

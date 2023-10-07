@@ -1,5 +1,6 @@
 const redisClient = require('../redis');
-
+const dm = require('./dm');
+module.exports.dm = dm;
 module.exports.authorizeUser = (socket, next) => {
   if(!socket.request.session || !socket.request.session.user) {
     console.log("bad")
@@ -31,6 +32,23 @@ module.exports.initializeUser = async socket => {
   }
   console.log(`${socket.user.username} friends:`, parsedFriendList);
   socket.emit("friends", parsedFriendList);
+
+  const msgQuery = await redisClient.lrange(
+    `chat:${socket.user.userid}`,
+    0,
+    -1
+  )
+  const messages = msgQuery.map(msgStr => {
+    const parsedStr = msgStr.split(".");
+    return {
+      to: parsedStr[0], 
+      from: parsedStr[1],
+      content: parsedStr[2]
+    }
+  })
+  if(messages && messages.length > 0) {
+    socket.emit("messages", messages);
+  }
 }
 
 module.exports.addFriend = async (socket, friendName, cb) => {
