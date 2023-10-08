@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { rateLimiter } = require('../controllers/rateLimiter');
+const { rateLimiter } = require('../controllers/express/rateLimiter');
 const { users, chatlog } = require('../data');
 
 router.get("/", rateLimiter(60, 1, "fuck off"), (req, res) => {

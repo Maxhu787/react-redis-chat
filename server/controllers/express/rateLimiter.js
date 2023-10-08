@@ -1,4 +1,4 @@
-const redisClient = require('../redis')
+const redisClient = require('../../redis');
 
 module.exports.rateLimiter = 
   (secondsInterval, intervalCount, status) => async (req, res, next) => {
