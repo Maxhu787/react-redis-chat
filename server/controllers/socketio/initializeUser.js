@@ -1,7 +1,7 @@
 const redisClient = require('../../redis');
-const parsedFriendList = require('./parseFriendList');
+const parseFriendList = require('./parseFriendList');
 
-module.exports.initializeUser = async socket => {
+const initializeUser = async socket => {
   socket.user = { ...socket.request.session.user }
   socket.join(socket.user.userid);
   await redisClient.hset(
@@ -40,3 +40,5 @@ module.exports.initializeUser = async socket => {
     socket.emit("messages", messages);
   }
 }
+
+module.exports = initializeUser;

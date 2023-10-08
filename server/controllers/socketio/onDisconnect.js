@@ -1,7 +1,7 @@
 const redisClient = require('../../redis');
-const parsedFriendList = require('./parseFriendList');
+const parseFriendList = require('./parseFriendList');
 
-module.exports.onDisconnect = async (socket) => {
+const onDisconnect = async (socket) => {
   await redisClient.hset(
     `userid:${socket.user.username}`,
     'connected', false

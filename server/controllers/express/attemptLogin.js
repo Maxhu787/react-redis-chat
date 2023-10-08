@@ -1,7 +1,7 @@
 const pool = require("../../db");
 const bcrypt = require("bcrypt");
 
-module.exports.attemptLogin = async (req, res) => {
+const attemptLogin = async (req, res) => {
   const potentialLogin = await pool.query(
     "SELECT id, username, passhash, userid FROM users u WHERE u.username=$1",
     [req.body.username]
@@ -28,3 +28,5 @@ module.exports.attemptLogin = async (req, res) => {
     res.json({ loggedIn: false, status: "Wrong username or password" });
   }
 }
+
+module.exports = attemptLogin;

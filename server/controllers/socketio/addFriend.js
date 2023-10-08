@@ -1,6 +1,6 @@
 const redisClient = require('../../redis');
 
-module.exports.addFriend = async (socket, friendName, cb) => {
+const addFriend = async (socket, friendName, cb) => {
   if (friendName === socket.user.username) {
     cb({ done: false, errorMsg: "Cannot add yourself." });
     return;
@@ -32,3 +32,5 @@ module.exports.addFriend = async (socket, friendName, cb) => {
   }
   cb({ done: true, newFriend });
 }
+
+module.exports = addFriend;

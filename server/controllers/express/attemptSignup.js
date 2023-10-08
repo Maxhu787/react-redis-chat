@@ -2,7 +2,7 @@ const pool = require("../../db");
 const bcrypt = require("bcrypt");
 const { v4: uuidv4 } = require("uuid");
 
-module.exports.attemptSignup = async (req, res) => {
+const attemptSignup = async (req, res) => {
   const existingUser = await pool.query(
     "SELECT username from users WHERE username=$1",
     [req.body.username]
@@ -24,3 +24,5 @@ module.exports.attemptSignup = async (req, res) => {
     res.json({ loggedIn: false, status: "Username exists" })
   }
 }
+
+module.exports = attemptSignup;

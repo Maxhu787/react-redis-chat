@@ -1,6 +1,6 @@
 const redisClient = require('../../redis');
 
-module.exports.rateLimiter = 
+const rateLimiter = 
   (secondsInterval, intervalCount, status) => async (req, res, next) => {
     const ip = req.connection.remoteAddress;
     const [responce] = await redisClient.multi().incr(ip).expire(ip, secondsInterval).exec();
@@ -15,3 +15,5 @@ module.exports.rateLimiter =
       next();
     }
   }
+
+module.exports = rateLimiter;

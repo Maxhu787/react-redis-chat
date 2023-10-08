@@ -1,4 +1,4 @@
-module.exports.authorizeUser = (socket, next) => {
+const authorizeUser = (socket, next) => {
   if (!socket.request.session || !socket.request.session.user) {
     console.log("bad")
     next(new Error("Not authorized"));
@@ -7,3 +7,5 @@ module.exports.authorizeUser = (socket, next) => {
     next();
   }
 }
+
+module.exports = authorizeUser;

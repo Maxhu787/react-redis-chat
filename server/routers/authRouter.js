@@ -4,7 +4,7 @@ const router = express.Router();
 const { 
   handleLogin, 
   attemptLogin, 
-  attemptSignup 
+  attemptSignup, 
 } = require("../controllers/authController");
 const rateLimiter = require('../controllers/express/rateLimiter');
 
