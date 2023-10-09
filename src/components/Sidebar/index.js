@@ -23,9 +23,9 @@ const Sidebar = () => {
           {friendList.length === 0 ? (
             <>
             Having problems loading data?
-              <button onClick={() => {
+              <button style={{padding: "10px 20px"}} onClick={() => {
                 socket.emit("fetch_data");
-              }}>reload</button>
+              }}>refetch data</button>
             </>
           ) : (
             friendList.map(friend => (
