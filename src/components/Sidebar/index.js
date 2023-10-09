@@ -3,6 +3,7 @@ import { HStack, VStack, Heading, Button, Divider, TabList, Tab, Text, Circle, u
 import { useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import AddFriendModal from "../AddFriendModal";
+import socket from "../../socket";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
@@ -19,15 +20,24 @@ const Sidebar = () => {
         </HStack>
         <Divider/>
         <VStack as={TabList}>
-          {friendList.map(friend => (
-            <HStack as={Tab} key={`friend:${friend}`}>
-              <Circle bg={friend.connected ? "green.700" : "red.500"} 
-                w="20px" 
-                h="20px" 
-              />
-              <Text>{friend.username}</Text> 
-            </HStack>
-          ))}
+          {friendList.length === 0 ? (
+            <>
+            Having problems loading data?
+              <button onClick={() => {
+                socket.emit("fetch_data");
+              }}>reload</button>
+            </>
+          ) : (
+            friendList.map(friend => (
+              <HStack as={Tab} key={`friend:${friend}`}>
+                <Circle bg={friend.connected ? "green.700" : "red.500"}
+                  w="20px"
+                  h="20px"
+                />
+                <Text>{friend.username}</Text>
+              </HStack>
+            ))
+          )}
         </VStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />

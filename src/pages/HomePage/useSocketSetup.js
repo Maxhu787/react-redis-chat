@@ -8,6 +8,7 @@ const useSocketSetup = (setFriendList, setMessages) => {
     socket.connect();
     socket.on("friends", friendList => {
       setFriendList(friendList)
+      console.log(friendList);
     });
     socket.on("messages", messages => {
       setMessages(messages);
