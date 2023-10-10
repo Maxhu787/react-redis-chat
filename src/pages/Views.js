@@ -5,13 +5,14 @@ import ChatPage from "./ChatPage";
 import LoginPage from "./Login/LoginPage";
 import SignupPage from "./Login/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
-import { Text } from "@chakra-ui/layout";
 import { AccountContext } from "../components/AccountContext" 
+import LoadingScreen from "../components/LoadingScreen";
 
 const Views = () => {
   const { user } = useContext(AccountContext);
+  
   return user.loggedIn === null ? (
-    <Text>Loading...</Text>
+    <LoadingScreen />
   ) : (
     <Routes>
       <Route path="/" exact element={<LoginPage />}></Route>

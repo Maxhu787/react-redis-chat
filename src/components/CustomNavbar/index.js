@@ -4,7 +4,7 @@ import { Navbar, Nav } from 'rsuite';
 import HomeIcon from '@rsuite/icons/legacy/Home';
 import CogIcon from '@rsuite/icons/legacy/Cog';
 import SignOut from '@rsuite/icons/legacy/SignOut';
-import profileImage from '../../images/user3.png';
+import profileImage from '../../assets/images/user3.png';
 import './styles.scss';
 import UserCircleO from '@rsuite/icons/legacy/UserCircleO';
 
