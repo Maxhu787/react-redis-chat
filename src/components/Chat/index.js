@@ -14,7 +14,7 @@ const Chat = ({ userid }) => {
 
   return friendList.length > 0 ? (
     <VStack h="100%" justify="end">
-      <TabPanels overflowY="scroll">
+      <TabPanels overflowY="scroll" marginTop="55px">
         {friendList.map(friend => (
           <VStack flexDir="column-reverse" 
             as={TabPanel} 
@@ -33,7 +33,9 @@ const Chat = ({ userid }) => {
                   fontSize='lg'
                   bg={message.to === friend.userid ? "blue.100" : "gray.100"}
                   color="gray.800"
-                  borderRadius="10px"
+                  borderBottomLeftRadius={message.to === friend.userid ? "20px !important" : "0px !important"}
+                  borderBottomRightRadius={message.to === friend.userid ? "0px !important" : "20px !important"}
+                  borderRadius="20px"
                   p="0.5rem 1rem"
                   m={message.to === friend.userid ? "1rem 0 0 auto !important" : "1rem auto 0 0 !important"}
                 >

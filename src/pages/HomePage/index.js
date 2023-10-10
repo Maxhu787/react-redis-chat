@@ -1,4 +1,4 @@
-import React, { /*useContext, useEffect,*/ createContext, useState } from 'react'
+import React, { /*useContext,*/ useEffect, createContext, useState } from 'react'
 // import { useNavigate } from "react-router-dom"
 // import CustomNavbar from "../../components/CustomNavbar"
 // import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
@@ -16,9 +16,9 @@ const HomePage = () => {
   const [messages, setMessages] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
   useSocketSetup(setFriendList, setMessages);
-  // useEffect(() => {
-  //   document.title = 'The Communication Station';
-  // }, []);
+  useEffect(() => {
+    document.title = 'TCSN';
+  }, []);
   // const { user } = useContext(AccountContext);
 
   return (
