@@ -7,10 +7,23 @@ const Chat = ({ userid }) => {
   const { friendList } = useContext(FriendContext);
   const { messages } = useContext(MessagesContext);
   const bottomDiv = useRef(null);
-  
+
   useEffect(() => {
     bottomDiv.current?.scrollIntoView();
   })
+
+  const renderMessageTextWithImages = (text) => {
+    const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
+    const textParts = text.split(imageUrlRegex);
+
+    return textParts.map((part, index) => {
+      if (part.match(imageUrlRegex)) {
+        return <a href={part} target="_blank" rel="noreferrer noopener"><img key={index} src={part} alt="Uploaded" /></a>;
+      } else {
+        return <span key={index}>{part}</span>;
+      }
+    });
+  }
 
   return friendList.length > 0 ? (
     <VStack h="100%" justify="end">
@@ -39,7 +52,7 @@ const Chat = ({ userid }) => {
                   p="0.5rem 1rem"
                   m={message.to === friend.userid ? "1rem 0 0 auto !important" : "1rem auto 0 0 !important"}
                 >
-                  {message.content}
+                  {renderMessageTextWithImages(message.content)}
                 </Text>
               ))}
           </VStack>

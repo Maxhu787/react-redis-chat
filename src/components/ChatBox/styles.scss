@@ -1,0 +1,41 @@
+.chat-box {
+  input[type="file"] {
+    display: none;
+  }
+
+  .image-icon {
+    margin-left: 6px;
+    margin-right: 6px;
+    cursor: pointer;
+    transition: all .15s ease-in-out;
+  }
+
+  .image-icon:hover {
+    color: #ffa500;
+  }
+
+  .image-icon:active {
+    color: #fff;
+  }
+
+  .image-icon {
+    height: 45px;
+    width: 45px;
+  }
+
+  .image-preview button {
+    padding: 12px;
+    margin-left: 28px;
+    background-color: rgb(42, 42, 45);
+    transition: all .15s ease-in-out;
+    border-radius: 8px;
+  }
+
+  .image-preview button:hover {
+    background-color: #ffa500;
+  }
+  
+  .image-preview button:focus {
+    background-color: rgb(42, 42, 45);
+  }
+}

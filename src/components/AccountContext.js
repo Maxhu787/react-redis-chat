@@ -4,7 +4,7 @@ import { createContext, useEffect, useState } from "react";
 export const AccountContext = createContext();
 
 const UserContext = ({ children }) => {
-  const [user, setUser] = useState({ loggedIn: null });
+  const [user, setUser] = useState({ loggedIn: false });
   const navigate = useNavigate()
   useEffect(() => {
     fetch("http://localhost:4000/auth/login", {
