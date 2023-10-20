@@ -28,7 +28,7 @@ const fetchData = async (socket) => {
     return {
       to: parsedStr[0],
       from: parsedStr[1],
-      content: parsedStr[2]
+      content: parsedStr[3] ? parsedStr[2].concat(".", parsedStr[3]) : parsedStr[2]
     }
   })
   if (messages && messages.length > 0) {

@@ -2,5 +2,5 @@ https://www.youtube.com/playlist?list=PLBieMfwfePY-PPxTYmYZteqYpC_D7W1JT
 
 rafce
 
-image upload not working 
-once refresh it does not appear with the image extension
+image upload working
+gota fix seperating chat history with . dots resulting in messages with . dots not rendering properly
