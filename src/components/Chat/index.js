@@ -1,4 +1,4 @@
-import { TabPanel, TabPanels, Text, VStack } from "@chakra-ui/react";
+import { TabPanel, TabPanels, Text, VStack, useColorModeValue } from "@chakra-ui/react";
 import { useContext, useEffect, useRef } from "react";
 import { FriendContext, MessagesContext } from "../../pages/HomePage";
 import ChatBox from "../ChatBox";
@@ -7,6 +7,11 @@ const Chat = ({ userid }) => {
   const { friendList } = useContext(FriendContext);
   const { messages } = useContext(MessagesContext);
   const bottomDiv = useRef(null);
+  const messageSentBg = useColorModeValue('rgb(55, 151, 240)', 'rgb(55, 151, 240)')
+  const messageSentColor = useColorModeValue('#fff', '#fff')
+  const messageReceiveBg = useColorModeValue('rgb(239, 239, 239)', 'rgb(38, 38, 38)')
+  const messageReceiveColor = useColorModeValue('#000', '#fff')
+
 
   useEffect(() => {
     bottomDiv.current?.scrollIntoView();
@@ -27,12 +32,12 @@ const Chat = ({ userid }) => {
 
   return friendList.length > 0 ? (
     <VStack h="100%" justify="end">
-      <TabPanels overflowY="scroll" marginTop="55px">
+      <TabPanels overflowY="scroll" marginTop="60px">
         {friendList.map(friend => (
           <VStack flexDir="column-reverse" 
             as={TabPanel} 
             key={`chat:${friend.username}`}
-            w="100%"  
+            w="100%"
           >
             <div ref={bottomDiv}/>
             {messages
@@ -43,14 +48,15 @@ const Chat = ({ userid }) => {
                 <Text
                   maxW="50%"
                   key={`msg:${friend.username}.${index}`}
-                  fontSize='lg'
-                  bg={message.to === friend.userid ? "blue.100" : "gray.100"}
-                  color="gray.800"
-                  borderTopLeftRadius={message.to === friend.userid ? "20px !important" : "4px !important"}
-                  borderBottomRightRadius={message.to === friend.userid ? "4px !important" : "20px !important"}
-                  borderRadius="20px"
-                  p="0.5rem 1rem"
-                  m={message.to === friend.userid ? "1rem 0 0 auto !important" : "1rem auto 0 0 !important"}
+                  fontSize="15px"
+                  bg={message.to === friend.userid ? messageSentBg : messageReceiveBg}
+                  color={message.to === friend.userid ? messageSentColor : messageReceiveColor}
+                  // borderTopLeftRadius={message.to === friend.userid ? "20px !important" : "4px !important"}
+                  // borderBottomRightRadius={message.to === friend.userid ? "4px !important" : "20px !important"}
+                  borderRadius="18px"
+                  p="7px 12px"
+                  margin="0 !important"
+                  m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
                 >
                   {renderMessageTextWithImages(message.content)}
                 </Text>

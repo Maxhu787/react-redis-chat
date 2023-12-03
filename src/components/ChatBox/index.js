@@ -10,7 +10,7 @@ import { useState } from 'react';
 import './styles.scss';
 
 const ChatBox = ({ userid }) => {
-  const {messages, setMessages} = useContext(MessagesContext);
+  const {setMessages} = useContext(MessagesContext);
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
@@ -64,7 +64,8 @@ const ChatBox = ({ userid }) => {
       <Input as={Field} 
         name="message" 
         placeholder="Type in your message"
-        size="lg"
+        // size="lg"
+        fontSize="15px"
         autoComplete="off"
       />
       <label for="image-upload" className="image-upload-button">
@@ -78,7 +79,7 @@ const ChatBox = ({ userid }) => {
         />
         <Icon className="image-icon" as={ImageIcon} />
       </label>
-      <Button type="submit" size="lg" colorScheme="teal">
+      <Button type="submit" size="sm" colorScheme="teal">
         Send
       </Button>
     </HStack>
