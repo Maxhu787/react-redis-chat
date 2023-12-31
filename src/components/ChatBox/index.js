@@ -35,7 +35,10 @@ const ChatBox = ({ userid }) => {
             .then(data => {      
               const message = { to: userid, from: null, content: values.message.concat(" ", data['filename']) }
               socket.emit("dm", message);
-              setMessages(messages => [message, ...messages]);
+              if (message.content == null || message.content.trim() === '') {
+              } else {
+                setMessages(messages => [message, ...messages]);
+              }
               actions.resetForm();
             })
             .catch(error => {
@@ -45,7 +48,10 @@ const ChatBox = ({ userid }) => {
         } else {
           const message = { to: userid, from: null, content: values.message}
           socket.emit("dm", message);
-          setMessages(messages => [message, ...messages]);
+          if (message.content == null || message.content.trim() === '') {
+          } else {
+            setMessages(messages => [message, ...messages]);
+          }
           actions.resetForm();
         }
       }}

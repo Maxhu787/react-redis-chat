@@ -2,7 +2,7 @@ const redisClient = require("../../redis");
 
 const dm = async (socket, message) => {
   if (message.content == null || message.content.trim() === ''){  
-    console.log("bad")
+    // console.log("bad")
   } else {
     message.from = socket.user.userid;
     const messageString = [
