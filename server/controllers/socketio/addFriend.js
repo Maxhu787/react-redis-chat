@@ -21,16 +21,18 @@ const addFriend = async (socket, friendName, cb) => {
     cb({ done: false, errorMsg: "Friend already added." });
     return;
   }
-  await redisClient.lpush(
-    `friends:${socket.user.username}`,
-    [friendName, friend.userid].join(".")
-  );
-  const newFriend = {
-    username: friendName,
-    userid: friend.userid,
-    connected: friend.connected,
+  else {
+    await redisClient.lpush(
+      `friends:${socket.user.username}`,
+      [friendName, friend.userid].join(".")
+    );
+    const newFriend = {
+      username: friendName,
+      userid: friend.userid,
+      connected: friend.connected,
+    }
+    cb({ done: true, newFriend });
   }
-  cb({ done: true, newFriend });
 }
 
 module.exports = addFriend;

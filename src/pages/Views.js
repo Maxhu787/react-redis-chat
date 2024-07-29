@@ -16,7 +16,7 @@ const Views = () => {
     if (user.loggedIn !== null) {
       const timer = setTimeout(() => {
         setIsLoading(false);
-      }, 5000);
+      }, 3000);
       return () => clearTimeout(timer); // Cleanup timer on unmount
     }
   }, [user.loggedIn]);
