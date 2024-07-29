@@ -49,7 +49,7 @@ const AddFriendModal = ({isOpen, onClose}) => {
               <Heading as="p" 
                 color="red.500"
                 textAlign="center"
-                fontSize="xl"
+                fontSize="sm"
               >{error}</Heading>
               <TextField
                 name="friendName"
