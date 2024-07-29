@@ -47,7 +47,7 @@ const AddFriendModal = ({isOpen, onClose}) => {
           <Form>
             <ModalBody>
               <Heading as="p" 
-                color="red.500"
+                color="red.300"
                 textAlign="center"
                 fontSize="sm"
               >{error}</Heading>

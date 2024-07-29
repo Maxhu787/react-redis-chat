@@ -83,7 +83,7 @@ const ChatBox = ({ userid }) => {
             setSelectedImage(event.target.files[0]);
           }} 
         />
-        <Icon className="image-icon" as={ImageIcon} />
+        {/* <Icon className="image-icon" as={ImageIcon} /> */}
       </label>
       <Button type="submit" size="sm" colorScheme="teal">
         Send

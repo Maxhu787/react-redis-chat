@@ -1,5 +1,5 @@
 let users = [];
-let chatlog = [];
+let chatlog = ["test", "test", "test"];
 
 module.exports = {
   users,

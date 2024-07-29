@@ -17,7 +17,7 @@ const Sidebar = () => {
     <>
       <VStack py="1.4rem">
         <HStack justify="space-evenly" w="100%">
-          <Heading size="md">Add Friend</Heading>
+          <Heading size="sm">TCSN • infdev</Heading>
           <Button onClick={onOpen}>
             <ChatIcon/>
           </Button>
@@ -35,8 +35,8 @@ const Sidebar = () => {
             friendList.map(friend => (
               <HStack as={Tab} key={`friend:${friend}`}>
                 <Circle bg={friend.connected ? "green.700" : "red.500"}
-                  w="20px"
-                  h="20px"
+                  w="14px"
+                  h="14px"
                 />
                 <Text>{friend.username}</Text>
               </HStack>
