@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom"
 import HomePage from "./HomePage";
 import ChatPage from "./ChatPage";
@@ -10,8 +10,18 @@ import LoadingScreen from "../components/LoadingScreen";
 
 const Views = () => {
   const { user } = useContext(AccountContext);
-  
-  return user.loggedIn === null ? (
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (user.loggedIn !== null) {
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 5000);
+      return () => clearTimeout(timer); // Cleanup timer on unmount
+    }
+  }, [user.loggedIn]);
+
+  return isLoading ? (
     <LoadingScreen />
   ) : (
     <Routes>

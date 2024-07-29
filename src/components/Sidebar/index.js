@@ -1,6 +1,6 @@
 import { ChatIcon } from "@chakra-ui/icons";
 import { HStack, VStack, Heading, Button, Divider, TabList, Tab, Text, Circle, useDisclosure } from "@chakra-ui/react";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
@@ -8,6 +8,10 @@ import socket from "../../socket";
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
+
+  useEffect(() => {
+    socket.emit("fetch_data");
+  }, []);
 
   return (
     <>
@@ -25,7 +29,7 @@ const Sidebar = () => {
             Having problems loading data?
               <button style={{padding: "10px 20px"}} onClick={() => {
                 socket.emit("fetch_data");
-              }}>refetch data</button>
+              }}>refetch data!</button>
             </>
           ) : (
             friendList.map(friend => (
