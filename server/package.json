@@ -5,7 +5,8 @@
   "description": "backend server for tcsn",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon index.js"
+    "start": "nodemon index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [],
   "author": "Hu Kaixiang",
