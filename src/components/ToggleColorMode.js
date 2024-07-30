@@ -8,7 +8,7 @@ const ToggleColorMode = () => {
     <Button
       onClick={() => toggleColorMode()}
       pos="absolute"
-      top="0"
+      top="-10px"
       right="0"
       m="1rem"
       zIndex={100}

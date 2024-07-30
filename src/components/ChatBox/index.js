@@ -56,7 +56,7 @@ const ChatBox = ({ userid }) => {
         }
       }}
     >
-      <HStack className="chat-box" as={Form} w="100%" pb="1.4rem" px="1.4rem">
+      <HStack className="chat-box" as={Form} w="100%" px="1.4rem">
         {selectedImage && (
         <div className='image-preview'>
           <img

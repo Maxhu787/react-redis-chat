@@ -8,6 +8,8 @@ import PrivateRoutes from "./PrivateRoutes";
 import { AccountContext } from "../components/AccountContext" 
 import LoadingScreen from "../components/LoadingScreen";
 
+// import Test from "../pages/Test";
+
 const Views = () => {
   const { user } = useContext(AccountContext);
   const [isLoading, setIsLoading] = useState(true);
