@@ -4,3 +4,7 @@ rafce
 
 image upload working
 gota fix seperating chat history with . dots resulting in messages with . dots not rendering properlybjhb
+
+docker build -t g4o2/testapp:1.5 .
+
+docker run -p 4000:8080 b92216523488

@@ -5,8 +5,8 @@
   "description": "backend server for tcsn",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon index.js",
-    "dev": "nodemon index.js"
+    "start": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon index.js",
+    "dev": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon index.js"
   },
   "keywords": [],
   "author": "Hu Kaixiang",
