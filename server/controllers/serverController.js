@@ -1,5 +1,5 @@
 const session = require("express-session");
-const redisClient = require('../redis');
+const redisClient = require('../config/redis');
 const RedisStore = require("connect-redis").default
 require("dotenv").config();
 

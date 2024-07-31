@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const rateLimiter = require('../controllers/express/rateLimiter');
-const redisClient = require('../redis');
+const redisClient = require('../config/redis')
 
 router.get("/", rateLimiter(60, 100, "fuck off"), (req, res) => {
   data = { 

@@ -1,4 +1,4 @@
-const redisClient = require("../../redis");
+const redisClient = require("../../config/redis");
 
 const dm = async (socket, message) => {
   if (message.content == null || message.content.trim() === ''){  
