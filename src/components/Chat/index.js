@@ -13,24 +13,18 @@ const Chat = ({ userid }) => {
   const messageReceiveColor = useColorModeValue('#000', '#fff')
   const bg = useColorModeValue('#fff', 'rgb(20, 20, 20)')
   const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
+  
+  useEffect(() => {
+    const ele = document.querySelector("#test");
+    if (ele) ele.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   useEffect(() => {
     // bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
-
     if (bottomDiv.current) {
       bottomDiv.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, friendList]);
-  /*
-  useEffect(() => {
-    scrollMessagesToBottom()
-  }, [messages])
-  const scrollMessagesToBottom = () => {
-    if (bottomDiv.current) {
-      bottomDiv.current.scrollTop = bottomDiv.current.scrollHeight;
-    }
-  };*/
-
 /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
@@ -60,15 +54,12 @@ const Chat = ({ userid }) => {
             as={TabPanel}
             key={`chat:${friend.username}`}
           >
-            <div ref={bottomDiv}>test</div>
+            <div id="test" ref={bottomDiv} />
             {messages
               .filter(
                 msg => msg.to === friend.userid || msg.from === friend.userid
               )
               .map((message, index, arr) => {
-                // const previousMessage = index > 0 ? arr[index - 1] : null;
-                // const nextMessage = index < arr.length - 1 ? arr[index + 1] : null;
-
                 const previousMessage = arr[index + 1];
                 const nextMessage = arr[index - 1];
 
@@ -100,7 +91,7 @@ const Chat = ({ userid }) => {
                     borderBottomRightRadius={messageStyle === "messageSentFirst" || messageStyle === "messageSent" ? "4px" : ""}
                     m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
                   >
-                    {message.content} {messageStyle}
+                    {message.content}
                   </Text>
                 );
               })}

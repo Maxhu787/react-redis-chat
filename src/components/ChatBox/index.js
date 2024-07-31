@@ -6,12 +6,41 @@ import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
 // import ImageIcon from '@rsuite/icons/legacy/Image';
 // import { Icon } from '@chakra-ui/react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './styles.scss';
 
 const ChatBox = ({ userid }) => {
   const {setMessages} = useContext(MessagesContext);
   const [selectedImage, setSelectedImage] = useState(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      const input = inputRef.current;
+      if (event.keyCode === 191) {
+        if (input === document.activeElement) {
+          return;
+        } else {
+          input.focus();
+          input.select();
+          event.preventDefault();
+        }
+      }
+      if (event.keyCode === 27) {
+        if (input === document.activeElement) {
+          input.blur();
+          window.focus();
+          event.preventDefault();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   return (
     <Formik initialValues={{message: ""}}
@@ -73,6 +102,7 @@ const ChatBox = ({ userid }) => {
         // size="lg"
         fontSize="15px"
         autoComplete="off"
+        ref={inputRef}
       />
       <label for="image-upload" className="image-upload-button">
         <input id="image-upload" 
