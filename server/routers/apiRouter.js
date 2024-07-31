@@ -5,17 +5,16 @@ const redisClient = require('../redis');
 
 router.get("/", rateLimiter(60, 100, "fuck off"), (req, res) => {
   data = { 
-    routes: ["/chatlog", "/online"] 
+    routes: ["/chatlog", "/users"] 
   };
   res.setHeader('Content-Type', 'application/json');
   res.send(JSON.stringify(data, null, 3));
 });
 
 router.get("/chatlog", rateLimiter(60, 100, "fuck off"), (req, res) => {
-
   const messages = async () => {
     let cursor = '0';
-    let allMessages = "";
+    let allMessages = [];
 
     do {
       const [newCursor, keys] = await redisClient.scan(cursor, 'MATCH', 'chat:*');
@@ -32,7 +31,11 @@ router.get("/chatlog", rateLimiter(60, 100, "fuck off"), (req, res) => {
           };
         });
         keyMessages.forEach(msg => {
-          allMessages += `{To: ${msg.to}, From: ${msg.from}, Content: ${msg.content}},`;
+          allMessages.push({
+            'To': msg.to,
+            'From': msg.from,
+            'Content': msg.content
+          });
         });
       }
     } while (cursor !== '0');
@@ -45,10 +48,32 @@ router.get("/chatlog", rateLimiter(60, 100, "fuck off"), (req, res) => {
   });
 })
 
-router.get("/online", rateLimiter(60, 100, "fuck off"), (req, res) => {
-  data = ["test"];
-  res.setHeader('Content-Type', 'application/json');
-  res.send(JSON.stringify(data, null, 3));
-})
+router.get("/users", rateLimiter(60, 100, "fuck off"), (req, res) => {
+  const users = async () => {
+    let cursor = '0';
+    let allUsers = [];
 
+    do {
+      const [newCursor, keys] = await redisClient.scan(cursor, 'MATCH', 'userid:*');
+      cursor = newCursor;
+
+      for (const key of keys) {
+        const userFields = await redisClient.hgetall(key);
+        if (userFields) {
+          allUsers.push({
+            userid: userFields.userid,
+            connected: userFields.connected === 'true'
+          });
+        }
+      }
+    } while (cursor !== '0');
+
+    return allUsers;
+  };
+
+  users().then(users => {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(JSON.stringify(users, null, 3));
+  });
+})
 module.exports = router;
