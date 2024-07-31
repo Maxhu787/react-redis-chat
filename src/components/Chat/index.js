@@ -40,7 +40,7 @@ const Chat = ({ userid }) => {
         bg={bg_secondary} justify="left" w="100%">
         <Text marginLeft={"12px"} size="sm">Chat</Text>
       </HStack>
-      <TabPanels overflowY="scroll">
+      <TabPanels h={"100%"} overflowY="scroll">
         {friendList.map(friend => (
           <VStack bg={bg} flexDir="column-reverse"
             as={TabPanel}
@@ -55,19 +55,19 @@ const Chat = ({ userid }) => {
                 // const previousMessage = index > 0 ? arr[index - 1] : null;
                 // const nextMessage = index < arr.length - 1 ? arr[index + 1] : null;
 
-                const previousMessage = arr[index - 1];
-                const nextMessage = arr[index + 1];
+                const previousMessage = arr[index + 1];
+                const nextMessage = arr[index - 1];
 
                 const messageStyle = message.to !== friend.userid
                   ? (!previousMessage || previousMessage.to === friend.userid
-                    ? "messageReceiveLast"
+                    ? "messageReceiveFirst"
                     : (!nextMessage || nextMessage.to === friend.userid
-                      ? "messageReceiveFirst"
+                      ? "messageReceiveLast"
                       : "messageReceive"))
                   : (!previousMessage || previousMessage.to !== friend.userid
-                    ? "messageSentLast"
+                    ? "messageSentFirst"
                     : (!nextMessage || nextMessage.to !== friend.userid
-                      ? "messageSentFirst"
+                      ? "messageSentLast"
                       : "messageSent"));
 
                 return (
@@ -77,13 +77,18 @@ const Chat = ({ userid }) => {
                     fontSize="15px"
                     bg={message.to === friend.userid ? messageSentBg : messageReceiveBg}
                     color={message.to === friend.userid ? messageSentColor : messageReceiveColor}
+                    // borderLeftRadius={message.to === friend.userid ? "2px" : ""}
+                    // borderRightRadius={message.to !== friend.userid ? "2px" : ""}
                     borderRadius="18px"
                     p="7px 12px"
                     margin="0 !important"
+                    borderTopLeftRadius={messageStyle === "messageReceiveLast" || messageStyle === "messageReceive" ? "4px" : ""}
+                    borderBottomLeftRadius={messageStyle === "messageReceiveFirst" || messageStyle === "messageReceive" ? "4px" : ""}
+                    borderTopRightRadius={messageStyle === "messageSentLast" || messageStyle === "messageSent" ? "4px" : ""}
+                    borderBottomRightRadius={messageStyle === "messageSentFirst" || messageStyle === "messageSent" ? "4px" : ""}
                     m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
                   >
-                    {/* {message.content} */}
-                    {messageStyle}
+                    {message.content}, {messageStyle}
                   </Text>
                 );
               })}
