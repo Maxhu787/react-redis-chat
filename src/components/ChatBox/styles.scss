@@ -3,6 +3,11 @@
     display: none;
   }
 
+  ::placeholder {
+    color: rgb(165, 165, 165);
+    opacity: .8;
+  }
+
   .image-icon {
     margin-left: 6px;
     margin-right: 6px;

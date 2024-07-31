@@ -17,6 +17,7 @@ const HomePage = () => {
   const [messages, setMessages] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
   const bg = useColorModeValue('#fff', '#000')
+  const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
   useSocketSetup(setFriendList, setMessages);
   useEffect(() => {
     document.title = 'TCSN';
@@ -26,7 +27,7 @@ const HomePage = () => {
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
       <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs} onChange={index => setFriendIndex(index)}>
-        <GridItem bg={bg} colSpan="3" borderRight="2px solid rgb(47, 47, 47)">
+        <GridItem bg={bg} colSpan="3" borderRight="2px solid" borderColor={borderColor}>
           <Sidebar />
         </GridItem>
         <GridItem colSpan="7" maxHeight="100vh">

@@ -12,6 +12,7 @@ import './styles.scss';
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
   const bg = useColorModeValue('#fff', '#000')
+  const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
 
   useEffect(() => {
     const handleKeyPress = (event) => {
@@ -49,12 +50,12 @@ const CustomInputComponent = (props) => {
   return (
     <input ref={inputRef}
       name="message"
-      placeholder="Type in your message"
+      placeholder="Type in your message..."
       autoComplete="off"
       style={{
         "width": "100%", 
         "borderWidth": "1px",
-        "borderColor": "rgb(47, 47, 47)",
+        "borderColor": borderColor,
         "background": bg,
         "paddingTop": "12px",
         "paddingBottom": "12px",
@@ -150,7 +151,7 @@ const ChatBox = ({ userid }) => {
         <Icon className="image-icon" as={ImageIcon} />
       </label>
       */}
-        <Button type="submit" size="sm" colorScheme="teal">
+        <Button type="submit" backgroundColor="rgb(55, 151, 240)" marginBottom={"3px"} height={"45px"}>
           Send
         </Button>
       </HStack>

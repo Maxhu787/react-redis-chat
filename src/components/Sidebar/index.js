@@ -1,5 +1,5 @@
 import { ChatIcon } from "@chakra-ui/icons";
-import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure } from "@chakra-ui/react";
+import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure, useColorModeValue } from "@chakra-ui/react";
 import { useContext, useEffect } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import AddFriendModal from "../AddFriendModal";
@@ -8,7 +8,7 @@ import socket from "../../socket";
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
-
+  const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
 
   useEffect(() => {
     socket.emit("fetch_data");
@@ -36,7 +36,7 @@ const Sidebar = () => {
   return (
     <>
       <VStack py="1.4rem">
-        <HStack borderBottom="3px solid rgb(47, 47, 47)" paddingBottom={"20px"} justify="space-evenly" w="100%">
+        <HStack borderBottom="2px solid" borderColor={borderColor} paddingBottom={"20px"} justify="space-evenly" w="100%">
           <Heading size="sm">TCSN • infdev</Heading>
           <Button onClick={onOpen}>
             <ChatIcon />

@@ -12,7 +12,7 @@ const Chat = ({ userid }) => {
   const messageReceiveBg = useColorModeValue('rgb(239, 239, 239)', 'rgb(38, 38, 38)')
   const messageReceiveColor = useColorModeValue('#000', '#fff')
   const bg = useColorModeValue('#fff', '#000')
-  const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
+  const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
   
   useEffect(() => {
     const ele = document.querySelector("#test");
@@ -45,7 +45,7 @@ const Chat = ({ userid }) => {
       <HStack
         fontSize="lg"
         padding={"12px"}
-        bg={bg} borderBottom="3px solid rgb(47, 47, 47)" justify="left" w="100%">
+        bg={bg} borderBottom="2px solid" borderColor={borderColor} justify="left" w="100%">
         <Text marginLeft={"12px"} size="sm">Chat</Text>
       </HStack>
       <TabPanels h={"100%"} overflowY="scroll">

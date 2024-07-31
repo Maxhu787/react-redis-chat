@@ -4,6 +4,9 @@
 body {
   margin: 0;
 }
+*:focus {
+  outline: none;
+}
 /*
 ::-webkit-scrollbar {
   width: 16px;
