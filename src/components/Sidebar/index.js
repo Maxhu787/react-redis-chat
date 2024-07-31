@@ -58,7 +58,7 @@ const Sidebar = () => {
                   w="14px"
                   h="14px"
                 />
-                <Text>{friend.connected === 'false' ? "offline" : "online"}</Text>
+                <Text>{friend.username}</Text>
               </HStack>
             ))
           )}
