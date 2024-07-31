@@ -8,14 +8,14 @@ const fetchData = async (socket) => {
     0,
     -1
   );
-  const parsedFriendList = await parseFriendList(friendList);
-  const friendRooms = parsedFriendList.map(friend => friend.userid);
+  const friends = await parseFriendList(friendList);
+  const friendRooms = friends.map(friend => friend.userid);
 
   if (friendRooms.length > 0) {
     socket.to(friendRooms).emit("connected", true, socket.user.username);
   }
   // console.log(`${socket.user.username} friends:`, parsedFriendList);
-  socket.emit("friends", parsedFriendList);
+  socket.emit("friends", friends);
 
   // get chats
   const msgQuery = await redisClient.lrange(
