@@ -36,7 +36,7 @@ app.use("/api", apiRouter);
 
 io.use(wrap(sessionMiddleware));
 io.use(authorizeUser);
-io.on('connect', async (socket) => {
+io.on('connect', (socket) => {
   initializeUser(socket);
   
   socket.on("add_friend", (friendName, cb) => {
@@ -46,7 +46,8 @@ io.on('connect', async (socket) => {
   socket.on("dm", message => dm(socket, message))
 
   socket.on("fetch_data", () => {
-    fetchData(socket);
+    // fetchData(socket);
+    initializeUser(socket);
   })
 /*
   socket.on("message", data => {
@@ -72,13 +73,15 @@ io.on('connect', async (socket) => {
   })
   */
 
-  socket.on('disconnect', () => {
-    console.log('A user disconnected');
-    onDisconnect(socket);
-    // users = users.filter(user => user.socketID !== socket.id)
-    // io.emit("newUserResponse", users)
-    socket.disconnect()
-  });
+  // socket.on('disconnect', () => {
+  //   console.log('A user disconnected');
+  //   onDisconnect(socket);
+  //   // users = users.filter(user => user.socketID !== socket.id)
+  //   // io.emit("newUserResponse", users)
+  //   socket.disconnect()
+  // });
+
+  socket.on("disconnecting", () => onDisconnect(socket));
 
 });
 

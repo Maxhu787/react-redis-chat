@@ -1,5 +1,5 @@
 const redisClient = require("../../config/redis");
-// const parseFriendList = require('./parseFriendList');
+const parseFriendList = require('./parseFriendList');
 
 const initializeUser = async socket => {
   socket.user = { ...socket.request.session.user }
@@ -9,7 +9,7 @@ const initializeUser = async socket => {
     "userid", socket.user.userid,
     "connected", true
   );
-  /*
+  
   // get friends
   const friendList = await redisClient.lrange(
     `friends:${socket.user.username}`,
@@ -42,7 +42,7 @@ const initializeUser = async socket => {
   if (messages && messages.length > 0) {
     socket.emit("messages", messages);
   }
-  */
+  
 }
 
 module.exports = initializeUser;

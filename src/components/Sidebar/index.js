@@ -10,15 +10,15 @@ const Sidebar = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
 
-  useEffect(() => {
-      socket.emit("fetch_data");
+  // useEffect(() => {
+      // socket.emit("fetch_data");
 
     // const interval = setInterval(() => {
     //   socket.emit('fetch_data');
     // }, 5000);
 
     // return () => clearInterval(interval);
-  }, [])
+  // }, [])
 
   return (
     <>

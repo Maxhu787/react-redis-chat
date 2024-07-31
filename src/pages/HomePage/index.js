@@ -4,18 +4,19 @@ import React, { /*useContext,*/ useEffect, createContext, useState } from 'react
 // import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
 import './styles.scss';
 // import { AccountContext } from '../../components/AccountContext';
-import { Grid, GridItem, Heading, Tabs, useColorModeValue } from '@chakra-ui/react'
+import { Grid, GridItem, Tabs, useColorModeValue } from '@chakra-ui/react'
 import Sidebar from '../../components/Sidebar'
 import Chat from '../../components/Chat'
 import useSocketSetup from './useSocketSetup';
 
 export const FriendContext = createContext();
 export const MessagesContext = createContext();
+
 const HomePage = () => {
   const [friendList, setFriendList] = useState([]);
   const [messages, setMessages] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
-  const bg = useColorModeValue('#fff', '#000')
+  // const bg = useColorModeValue('#fff', '#000')
   const bg_secondary = useColorModeValue('#eee', '#333')
   useSocketSetup(setFriendList, setMessages);
   useEffect(() => {
@@ -25,7 +26,7 @@ const HomePage = () => {
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
-      <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs} onChange={(index) => setFriendIndex(index)}>
+      <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs} onChange={index => setFriendIndex(index)}>
         <GridItem bg={bg_secondary} colSpan="3" borderRight="1px solid gray">
           <Sidebar />
         </GridItem>

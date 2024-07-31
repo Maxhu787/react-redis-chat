@@ -4,8 +4,8 @@ import * as Yup from "yup";
 import socket from "../../socket";
 import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
-import ImageIcon from '@rsuite/icons/legacy/Image';
-import { Icon } from '@chakra-ui/react';
+// import ImageIcon from '@rsuite/icons/legacy/Image';
+// import { Icon } from '@chakra-ui/react';
 import { useState } from 'react';
 import './styles.scss';
 
