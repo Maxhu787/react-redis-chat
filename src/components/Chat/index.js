@@ -11,13 +11,13 @@ const Chat = ({ userid }) => {
   const messageSentColor = useColorModeValue('#fff', '#fff')
   const messageReceiveBg = useColorModeValue('rgb(239, 239, 239)', 'rgb(38, 38, 38)')
   const messageReceiveColor = useColorModeValue('#000', '#fff')
-  const bg = useColorModeValue('#fff', '#000')
-  const bg_secondary = useColorModeValue('#eee', '#333')
+  const bg = useColorModeValue('#fff', 'rgb(20, 20, 20)')
+  const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
 
   useEffect(() => {
-    bottomDiv.current?.scrollIntoView();
+    bottomDiv.current?.scrollIntoView({behavior: "smooth"});
   })
-
+/*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
@@ -30,6 +30,7 @@ const Chat = ({ userid }) => {
       }
     });
   }
+  */
 
   return friendList.length > 0 ? (
     <VStack spacing={0} h="100%" justify="end">
@@ -40,7 +41,7 @@ const Chat = ({ userid }) => {
         <Text marginLeft={"12px"} size="sm">Chat</Text>
       </HStack>
       <TabPanels overflowY="scroll">
-        {friendList.map(friend => (<>
+        {friendList.map(friend => (
           <VStack bg={bg} flexDir="column-reverse"
             as={TabPanel}
             key={`chat:${friend.username}`}
@@ -50,25 +51,43 @@ const Chat = ({ userid }) => {
               .filter(
                 msg => msg.to === friend.userid || msg.from === friend.userid
               )
-              .map((message, index) => (
-                <Text
-                  maxW="50%"
-                  key={`msg:${friend.username}.${index}`}
-                  fontSize="15px"
-                  bg={message.to === friend.userid ? messageSentBg : messageReceiveBg}
-                  color={message.to === friend.userid ? messageSentColor : messageReceiveColor}
-                  // borderTopLeftRadius={message.to === friend.userid ? "20px !important" : "4px !important"}
-                  // borderBottomRightRadius={message.to === friend.userid ? "4px !important" : "20px !important"}
-                  borderRadius="18px"
-                  p="7px 12px"
-                  margin="0 !important"
-                  m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
-                >
-                  {renderMessageTextWithImages(message.content)}
-                </Text>
-              ))}
+              .map((message, index, arr) => {
+                // const previousMessage = index > 0 ? arr[index - 1] : null;
+                // const nextMessage = index < arr.length - 1 ? arr[index + 1] : null;
+
+                const previousMessage = arr[index - 1];
+                const nextMessage = arr[index + 1];
+
+                const messageStyle = message.to !== friend.userid
+                  ? (!previousMessage || previousMessage.to === friend.userid
+                    ? "messageReceiveLast"
+                    : (!nextMessage || nextMessage.to === friend.userid
+                      ? "messageReceiveFirst"
+                      : "messageReceive"))
+                  : (!previousMessage || previousMessage.to !== friend.userid
+                    ? "messageSentLast"
+                    : (!nextMessage || nextMessage.to !== friend.userid
+                      ? "messageSentFirst"
+                      : "messageSent"));
+
+                return (
+                  <Text
+                    key={`msg:${friend.username}.${index}`}
+                    maxW="50%"
+                    fontSize="15px"
+                    bg={message.to === friend.userid ? messageSentBg : messageReceiveBg}
+                    color={message.to === friend.userid ? messageSentColor : messageReceiveColor}
+                    borderRadius="18px"
+                    p="7px 12px"
+                    margin="0 !important"
+                    m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
+                  >
+                    {/* {message.content} */}
+                    {messageStyle}
+                  </Text>
+                );
+              })}
           </VStack>
-        </>
         ))}
       </TabPanels>
       <ChatBox userid={userid} />

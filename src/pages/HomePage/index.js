@@ -17,7 +17,7 @@ const HomePage = () => {
   const [messages, setMessages] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
   // const bg = useColorModeValue('#fff', '#000')
-  const bg_secondary = useColorModeValue('#eee', '#333')
+  const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
   useSocketSetup(setFriendList, setMessages);
   useEffect(() => {
     document.title = 'TCSN';
