@@ -77,8 +77,6 @@ const Chat = ({ userid }) => {
                     fontSize="15px"
                     bg={message.to === friend.userid ? messageSentBg : messageReceiveBg}
                     color={message.to === friend.userid ? messageSentColor : messageReceiveColor}
-                    // borderLeftRadius={message.to === friend.userid ? "2px" : ""}
-                    // borderRightRadius={message.to !== friend.userid ? "2px" : ""}
                     borderRadius="18px"
                     p="7px 12px"
                     margin="0 !important"
