@@ -9,9 +9,10 @@ const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
 
+
   useEffect(() => {
-    socket.emit("fetch_data");
-  }, []);
+      socket.emit("fetch_data");
+  }, [])
 
   return (
     <>
@@ -34,7 +35,7 @@ const Sidebar = () => {
           ) : (
             friendList.map(friend => (
               <HStack as={Tab} key={`friend:${friend}`}>
-                <Circle bg={friend.connected ? "green.700" : "red.500"}
+                <Circle bg={friend.connected === 'true' ? "green.700" : "red.500"} 
                   w="14px"
                   h="14px"
                 />

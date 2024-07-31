@@ -3,7 +3,7 @@ https://www.youtube.com/playlist?list=PLBieMfwfePY-PPxTYmYZteqYpC_D7W1JT
 rafce
 
 image upload working
-gota fix seperating chat history with . dots resulting in messages with . dots not rendering properlybjhb
+fix cant send messages with . dots
 
 docker build -t g4o2/testapp:1.5 .
 

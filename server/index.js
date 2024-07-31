@@ -44,7 +44,7 @@ io.on('connect', async (socket) => {
   );
 
   socket.on("dm", message => dm(socket, message))
-  
+
   socket.on("fetch_data", () => {
     fetchData(socket);
   })
