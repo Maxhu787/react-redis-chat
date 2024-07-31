@@ -12,6 +12,12 @@ const Sidebar = () => {
 
   useEffect(() => {
       socket.emit("fetch_data");
+
+    // const interval = setInterval(() => {
+    //   socket.emit('fetch_data');
+    // }, 5000);
+
+    // return () => clearInterval(interval);
   }, [])
 
   return (
