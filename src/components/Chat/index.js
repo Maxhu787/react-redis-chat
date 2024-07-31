@@ -11,7 +11,7 @@ const Chat = ({ userid }) => {
   const messageSentColor = useColorModeValue('#fff', '#fff')
   const messageReceiveBg = useColorModeValue('rgb(239, 239, 239)', 'rgb(38, 38, 38)')
   const messageReceiveColor = useColorModeValue('#000', '#fff')
-  const bg = useColorModeValue('#fff', 'rgb(20, 20, 20)')
+  const bg = useColorModeValue('#fff', '#000')
   const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
   
   useEffect(() => {
@@ -41,11 +41,11 @@ const Chat = ({ userid }) => {
   */
 
   return friendList.length > 0 ? (
-    <VStack spacing={0} h="100%" justify="end">
+    <VStack bg={bg} spacing={0} h="100%" justify="end">
       <HStack
         fontSize="lg"
         padding={"12px"}
-        bg={bg_secondary} justify="left" w="100%">
+        bg={bg} borderBottom="3px solid rgb(47, 47, 47)" justify="left" w="100%">
         <Text marginLeft={"12px"} size="sm">Chat</Text>
       </HStack>
       <TabPanels h={"100%"} overflowY="scroll">

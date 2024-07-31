@@ -1,4 +1,4 @@
-import { Button, HStack, Input } from "@chakra-ui/react";
+import { Button, HStack, /*Input*/useColorModeValue } from "@chakra-ui/react";
 import { Field, Form, Formik } from "formik"
 import * as Yup from "yup";
 import socket from "../../socket";
@@ -9,41 +9,73 @@ import { MessagesContext } from "../../pages/HomePage";
 import { useState, useEffect, useRef } from 'react';
 import './styles.scss';
 
-const ChatBox = ({ userid }) => {
-  const {setMessages} = useContext(MessagesContext);
-  const [selectedImage, setSelectedImage] = useState(null);
+const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
+  const bg = useColorModeValue('#fff', '#000')
 
   useEffect(() => {
-    const handleKeyDown = (event) => {
+    const handleKeyPress = (event) => {
       const input = inputRef.current;
+
       if (event.keyCode === 191) {
         if (input === document.activeElement) {
           return;
         } else {
-          input.focus();
-          input.select();
           event.preventDefault();
+          if (inputRef.current) {
+            input.focus();
+            input.select();
+          }
         }
       }
       if (event.keyCode === 27) {
         if (input === document.activeElement) {
-          input.blur();
-          window.focus();
           event.preventDefault();
+          if (inputRef.current) {
+            input.blur();
+          }
+          window.focus();
         }
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyPress);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleKeyPress);
     };
   }, []);
 
   return (
-    <Formik initialValues={{message: ""}}
+    <input ref={inputRef}
+      name="message"
+      placeholder="Type in your message"
+      autoComplete="off"
+      style={{
+        "width": "100%", 
+        "borderWidth": "1px",
+        "borderColor": "rgb(47, 47, 47)",
+        "background": bg,
+        "paddingTop": "12px",
+        "paddingBottom": "12px",
+        "paddingLeft": "18px",
+        "paddingRight": "12px",
+        "borderRadius": "100px",
+        "fontSize": "16px",
+        "marginBottom": "16px",
+        "marginTop": "12px",
+      }}
+      type="text" {...props} />
+  )
+};
+
+const ChatBox = ({ userid }) => {
+  const { setMessages } = useContext(MessagesContext);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const bg = useColorModeValue('#fff', '#000')
+
+  return (
+    <Formik initialValues={{ message: "" }}
       validationSchema={Yup.object({
         message: Yup.string().required().min(1).max(255),
       })}
@@ -61,7 +93,7 @@ const ChatBox = ({ userid }) => {
               }
               return response.json();
             })
-            .then(data => {      
+            .then(data => {
               const message = { to: userid, from: null, content: values.message.concat(" ", data['filename']) }
               socket.emit("dm", message);
               if (message.content == null || message.content.trim() === '') {
@@ -75,7 +107,7 @@ const ChatBox = ({ userid }) => {
             });
           setSelectedImage(null)
         } else {
-          const message = { to: userid, from: null, content: values.message}
+          const message = { to: userid, from: null, content: values.message }
           socket.emit("dm", message);
           if (message.content == null || message.content.trim() === '') {
           } else {
@@ -85,25 +117,27 @@ const ChatBox = ({ userid }) => {
         }
       }}
     >
-      <HStack className="chat-box" as={Form} w="100%" px="1.4rem">
+      <HStack bg={bg} className="chat-box" as={Form} w="100%" px="1.4rem">
         {selectedImage && (
-        <div className='image-preview'>
-          <img
-            alt="not found"
-            width={"250px"}
-            src={URL.createObjectURL(selectedImage)}
-          />
-          <button onClick={() => setSelectedImage(null)}>Remove</button>
-        </div>
-      )}
-      <Input as={Field} 
-        name="message" 
+          <div className='image-preview'>
+            <img
+              alt="not found"
+              width={"250px"}
+              src={URL.createObjectURL(selectedImage)}
+            />
+            <button onClick={() => setSelectedImage(null)}>Remove</button>
+          </div>
+        )}
+        {/* <Input autoFocus={false} as={Field}
+        name="message"
         placeholder="Type in your message"
         // size="lg"
         fontSize="15px"
         autoComplete="off"
         ref={inputRef}
-      />
+      /> */}
+      <Field name="message" as={CustomInputComponent} />
+        {/*
       <label for="image-upload" className="image-upload-button">
         <input id="image-upload" 
           name="image" 
@@ -113,12 +147,13 @@ const ChatBox = ({ userid }) => {
             setSelectedImage(event.target.files[0]);
           }} 
         />
-        {/* <Icon className="image-icon" as={ImageIcon} /> */}
+        <Icon className="image-icon" as={ImageIcon} />
       </label>
-      <Button type="submit" size="sm" colorScheme="teal">
-        Send
-      </Button>
-    </HStack>
+      */}
+        <Button type="submit" size="sm" colorScheme="teal">
+          Send
+        </Button>
+      </HStack>
     </Formik>
   )
 }

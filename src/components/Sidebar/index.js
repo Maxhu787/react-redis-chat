@@ -1,5 +1,5 @@
 import { ChatIcon } from "@chakra-ui/icons";
-import { HStack, VStack, Heading, Button, Divider, TabList, Tab, Text, Circle, useDisclosure } from "@chakra-ui/react";
+import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure } from "@chakra-ui/react";
 import { useContext, useEffect } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import AddFriendModal from "../AddFriendModal";
@@ -36,13 +36,12 @@ const Sidebar = () => {
   return (
     <>
       <VStack py="1.4rem">
-        <HStack justify="space-evenly" w="100%">
+        <HStack borderBottom="3px solid rgb(47, 47, 47)" paddingBottom={"20px"} justify="space-evenly" w="100%">
           <Heading size="sm">TCSN • infdev</Heading>
           <Button onClick={onOpen}>
             <ChatIcon />
           </Button>
         </HStack>
-        <Divider />
         <VStack as={TabList}>
           {friendList.length === 0 ? (
             <>
