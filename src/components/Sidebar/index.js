@@ -2,6 +2,7 @@ import { ChatIcon } from "@chakra-ui/icons";
 import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure, useColorModeValue } from "@chakra-ui/react";
 import { useContext, useEffect } from "react";
 import { FriendContext } from "../../pages/HomePage";
+import { AccountContext } from "../../components/AccountContext";
 import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
 
@@ -9,6 +10,7 @@ const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
+  const { user } = useContext(AccountContext)
 
   useEffect(() => {
     socket.emit("fetch_data");
@@ -35,14 +37,14 @@ const Sidebar = () => {
 
   return (
     <>
-      <VStack py="1.4rem">
-        <HStack borderBottom="2px solid" borderColor={borderColor} paddingBottom={"20px"} justify="space-evenly" w="100%">
-          <Heading size="sm">TCSN • infdev</Heading>
+      <VStack py="1.4rem" style={{"display": "flex", "flexDirection": "column", "gap": "0"}} height={"100%"}>
+        <HStack style={{ "flex": "1" }} borderBottom="2px solid" borderColor={borderColor} paddingBottom={"20px"} justify="space-evenly" w="100%">
+          <Heading size="sm">Logged in as {user.username}</Heading>
           <Button onClick={onOpen}>
             <ChatIcon />
           </Button>
         </HStack>
-        <VStack as={TabList}>
+        <VStack w="100%" style={{ "flex": "19" }} as={TabList}>
           {friendList.length === 0 ? (
             <>
               Having problems loading data?
@@ -52,7 +54,7 @@ const Sidebar = () => {
             </>
           ) : (
             friendList.map(friend => (
-              <HStack as={Tab} key={`friend:${friend}`}>
+              <HStack padding={"12px"} w="100%" as={Tab} key={`friend:${friend}`}>
                 <Circle bg={bg(friend.connected)}
                   w="14px"
                   h="14px"
@@ -62,6 +64,9 @@ const Sidebar = () => {
             ))
           )}
         </VStack>
+        <HStack style={{ "flex": "1", "paddingTop": "20px", "marginBottom": "-22px"}} borderTop="2px solid" borderColor={borderColor} paddingBottom={"20px"} justify="space-evenly" w="100%">
+          <Heading size="sm">TCSN • infdev</Heading>
+        </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />
     </>
