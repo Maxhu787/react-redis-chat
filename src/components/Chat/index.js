@@ -15,8 +15,22 @@ const Chat = ({ userid }) => {
   const bg_secondary = useColorModeValue('#eee', 'rgb(29, 29, 29)')
 
   useEffect(() => {
-    bottomDiv.current?.scrollIntoView({behavior: "smooth"});
-  })
+    // bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
+
+    if (bottomDiv.current) {
+      bottomDiv.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, friendList]);
+  /*
+  useEffect(() => {
+    scrollMessagesToBottom()
+  }, [messages])
+  const scrollMessagesToBottom = () => {
+    if (bottomDiv.current) {
+      bottomDiv.current.scrollTop = bottomDiv.current.scrollHeight;
+    }
+  };*/
+
 /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
@@ -46,7 +60,7 @@ const Chat = ({ userid }) => {
             as={TabPanel}
             key={`chat:${friend.username}`}
           >
-            <div ref={bottomDiv} />
+            <div ref={bottomDiv}>test</div>
             {messages
               .filter(
                 msg => msg.to === friend.userid || msg.from === friend.userid

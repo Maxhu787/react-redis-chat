@@ -1,9 +1,8 @@
 import { useContext, useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom"
 import HomePage from "./HomePage";
-// import ChatPage from "./ChatPage";
-import LoginPage from "./Login/LoginPage";
-import SignupPage from "./Login/SignupPage";
+import LoginPage from "./Account/LoginPage";
+import SignupPage from "./Account/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
 import { AccountContext } from "../components/AccountContext" 
 import LoadingScreen from "../components/LoadingScreen";
