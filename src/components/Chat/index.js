@@ -86,7 +86,7 @@ const Chat = ({ userid }) => {
                     borderBottomRightRadius={messageStyle === "messageSentFirst" || messageStyle === "messageSent" ? "4px" : ""}
                     m={message.to === friend.userid ? "0 0 0px auto !important" : "0 auto 0 0 !important"}
                   >
-                    {message.content}, {messageStyle}
+                    {message.content} {messageStyle}
                   </Text>
                 );
               })}
