@@ -20,7 +20,7 @@ const validateForm = (req, res, next) => {
     })
     .then(valid => {
       if (valid) {
-        console.log("valid form");
+        // console.log("valid form");
         next();
       } else {
         res.status(422).send();

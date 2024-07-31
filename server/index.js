@@ -11,8 +11,7 @@ const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
 const apiRouter = require("./routers/apiRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
-const { dm, authorizeUser, initializeUser, addFriend, onDisconnect, fetchData } = require("./controllers/socketController");
-// const { users, chatlog } = require('./data');
+const { dm, authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
 
 const io = new Server(http, {
   cors: {
@@ -81,7 +80,10 @@ io.on('connect', (socket) => {
   //   socket.disconnect()
   // });
 
-  socket.on("disconnecting", () => onDisconnect(socket));
+  socket.on("disconnecting", () => {
+    onDisconnect(socket)
+      console.log('A user disconnected');
+  });
 
 });
 

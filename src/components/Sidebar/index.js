@@ -1,6 +1,6 @@
 import { ChatIcon } from "@chakra-ui/icons";
 import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure, useColorModeValue } from "@chakra-ui/react";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import AddFriendModal from "../AddFriendModal";
@@ -12,15 +12,15 @@ const Sidebar = () => {
   const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
   const { user } = useContext(AccountContext)
 
-  useEffect(() => {
-    socket.emit("fetch_data");
+  // useEffect(() => {
+    // socket.emit("fetch_data");
 
     // const interval = setInterval(() => {
     // socket.emit('fetch_data');
     // }, 5000);
 
     // return () => clearInterval(interval);
-  }, [])
+  // }, [])
 
   const bg = (connected) => {
     var temp = ''

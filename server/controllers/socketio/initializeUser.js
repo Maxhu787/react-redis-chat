@@ -22,7 +22,7 @@ const initializeUser = async socket => {
   if (friendRooms.length > 0) {
     socket.to(friendRooms).emit("connected", true, socket.user.username);
   }
-  console.log(`${socket.user.username} friends:`, parsedFriendList);
+  console.log(`${socket.user.username} connected`, parsedFriendList);
   socket.emit("friends", parsedFriendList);
 
   // get chats
