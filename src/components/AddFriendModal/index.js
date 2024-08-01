@@ -8,6 +8,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  useColorModeValue,
 } from "@chakra-ui/react";
 import TextField from "../TextField";
 import { Form, Formik } from "formik";
@@ -25,10 +26,12 @@ const AddFriendModal = ({ isOpen, onClose }) => {
     onClose();
   }, [onClose]);
   const { setFriendList } = useContext(FriendContext);
+  const bg = useColorModeValue("#fff", "#000");
+
   return (
     <Modal isOpen={isOpen} onClose={closeModal} isCentered>
       <ModalOverlay />
-      <ModalContent>
+      <ModalContent bg={bg}>
         <ModalHeader>Add a friend</ModalHeader>
         <ModalCloseButton />
         <Formik
@@ -68,11 +71,16 @@ const AddFriendModal = ({ isOpen, onClose }) => {
                 // maxLength={32}
                 autoComplete="off"
                 autoCapitalize="off"
-                // helper="Ask your friend for their username"
+                helper="Ask them to create one :)"
               />
             </ModalBody>
             <ModalFooter>
-              <Button colorScheme="blue" type="submit">
+              <Button
+                type="submit"
+                bg={"#258AEA"}
+                borderRadius={"180px"}
+                color={"#fff"}
+              >
                 Submit
               </Button>
             </ModalFooter>

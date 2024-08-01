@@ -28,6 +28,8 @@ These are just suggestions and you don't have to do anything
 
 ## Colors
 
-```
-rgb(55, 151, 240)
+```js
+rgb(55, 151, 240);
+#258AEA
+const borderColor = useColorModeValue("rgb(214, 214, 214)", "rgb(34, 34, 34)");
 ```

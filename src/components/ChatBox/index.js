@@ -4,14 +4,15 @@ import * as Yup from "yup";
 import socket from "../../socket";
 import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
-import ImageIcon from "@rsuite/icons/legacy/Image";
+// import ImageIcon from "@rsuite/icons/legacy/Image";
+import { ReactComponent as ImageLogo } from "../../assets/svg/img.svg";
 import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
-  const bg = useColorModeValue("#fff", "#000");
+  const bg = useColorModeValue("#aaa", "#333");
   const borderColor = useColorModeValue(
     "rgb(214, 214, 214)",
     "rgb(34, 34, 34)",
@@ -65,10 +66,11 @@ const CustomInputComponent = (props) => {
         paddingBottom: "12px",
         paddingLeft: "18px",
         paddingRight: "12px",
-        borderRadius: "100px",
+        borderRadius: "120px",
         fontSize: "16px",
         marginBottom: "16px",
         marginTop: "12px",
+        color: "#fff",
       }}
       type="text"
       {...props}
@@ -80,7 +82,6 @@ const ChatBox = ({ userid }) => {
   const { setMessages } = useContext(MessagesContext);
   const [selectedImages, setSelectedImages] = useState([]);
   const bg = useColorModeValue("#fff", "#000");
-  const borderColor = useColorModeValue("#000", "#fff");
   const handleImageUpload = (event) => {
     const files = Array.from(event.target.files);
     setSelectedImages((prevImages) => [...prevImages, ...files]);
@@ -157,7 +158,7 @@ const ChatBox = ({ userid }) => {
                 />
                 <Button
                   onClick={() => handleRemoveImage(index)}
-                  backgroundColor="rgb(55, 151, 240)"
+                  backgroundColor="#258AEA"
                   color={"#fff"}
                   w={"80px"}
                   fontWeight={400}
@@ -180,13 +181,20 @@ const ChatBox = ({ userid }) => {
             multiple
             onChange={handleImageUpload}
           />
-          <Icon className="image-icon" as={ImageIcon} />
+          <Icon
+            id="image-icon"
+            color="#fff"
+            className="image-icon"
+            as={ImageLogo}
+          />
         </label>
         <Button
           type="submit"
-          backgroundColor="rgb(55, 151, 240)"
-          marginBottom={"3px"}
-          height={"45px"}
+          bg={"#258AEA"}
+          borderRadius={"180px"}
+          marginBottom={"5px"}
+          marginLeft={"-90px"}
+          height={"40px"}
           color={"#fff"}
         >
           Send

@@ -14,10 +14,7 @@ const Chat = ({ userid }) => {
   const { friendList } = useContext(FriendContext);
   const { messages } = useContext(MessagesContext);
   const bottomDiv = useRef(null);
-  const messageSentBg = useColorModeValue(
-    "rgb(55, 151, 240)",
-    "rgb(55, 151, 240)",
-  );
+  const messageSentBg = useColorModeValue("#258AEA", "#258AEA");
   const messageSentColor = useColorModeValue("#fff", "#fff");
   const messageReceiveBg = useColorModeValue(
     "rgb(239, 239, 239)",

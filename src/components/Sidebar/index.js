@@ -124,10 +124,14 @@ const Sidebar = () => {
           justify="space-evenly"
           w="100%"
         >
-          <VStack>
-            <Button onClick={handleLogout}>logout</Button>
-            <Heading size="sm">TCSN • infdev</Heading>
-          </VStack>
+          <Heading size="sm">TCSN • infdev</Heading>
+          <Button
+            backgroundColor="#258AEA"
+            color={"#fff"}
+            onClick={handleLogout}
+          >
+            Logout
+          </Button>
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />

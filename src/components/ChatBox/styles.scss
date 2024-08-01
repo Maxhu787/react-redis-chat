@@ -3,8 +3,19 @@
     display: none;
   }
 
+  #image-icon {
+    transition: all 0.2s ease-in;
+    margin-left: -125px;
+    margin-top: 1px;
+    height: 26px;
+  }
+  #image-icon:hover {
+    opacity: 0.6;
+  }
+
   ::placeholder {
-    color: rgb(165, 165, 165);
+    color: #fff;
+    // #999
     opacity: 0.8;
   }
 
@@ -16,7 +27,7 @@
   }
 
   .image-icon:hover {
-    color: rgb(55, 151, 240);
+    color: #258aea;
   }
 
   .image-icon:active {
@@ -51,13 +62,5 @@
     // background-color: rgb(34, 34, 34);
     transition: all 0.15s ease-in-out;
     border-radius: 8px;
-  }
-
-  .image-preview button:hover {
-    // background-color: rgb(55, 151, 240);
-  }
-
-  .image-preview button:focus {
-    // background-color: rgb(42, 42, 45);
   }
 }
