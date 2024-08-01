@@ -1,8 +1,8 @@
 mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema({
-  from: { type: String },
   to: { type: String },
+  from: { type: String },
   datetime: { type: Date, default: Date.now },
   message: { type: String, required: true },
   uid: { type: String } 
