@@ -14,6 +14,7 @@
 - add message editing
 - image storage do yourself
 - icons
+- add custom colors fix color in code
 
 ```
 @Hu Kaixiang things I'm begging for:

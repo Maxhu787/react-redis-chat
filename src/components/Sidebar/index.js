@@ -66,7 +66,11 @@ const Sidebar = () => {
     <>
       <VStack
         py="1.4rem"
-        style={{ display: "flex", flexDirection: "column", gap: "0" }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "0",
+        }}
         height={"100%"}
       >
         <HStack

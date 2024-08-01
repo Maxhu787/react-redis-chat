@@ -13,6 +13,7 @@ const HomePage = () => {
   const [messages, setMessages] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
   const bg = useColorModeValue("#fff", "#000");
+  const bInvert = useColorModeValue("#258AEA", "#258AEA");
   const borderColor = useColorModeValue(
     "rgb(214, 214, 214)",
     "rgb(34, 34, 34)",
@@ -21,25 +22,33 @@ const HomePage = () => {
   useEffect(() => {
     document.title = "TCSN";
   }, []);
-  // const { user } = useContext(AccountContext);
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
       <Grid
-        templateColumns="repeat(10, 1fr)"
+        // templateColumns="repeat(10, 1fr)"
+        templateColumns={"300px 1fr"}
         h="100vh"
         as={Tabs}
         onChange={(index) => setFriendIndex(index)}
+        backgroundColor={bInvert}
       >
         <GridItem
           bg={bg}
-          colSpan="3"
-          borderRight="2px solid"
+          // colSpan="3"
+          border="2px solid"
           borderColor={borderColor}
+          borderRadius={"18px"}
+          margin={"20px"}
         >
           <Sidebar />
         </GridItem>
-        <GridItem colSpan="7" maxHeight="100vh">
+        <GridItem
+          // colSpan="7"
+          height={"100vh"}
+          maxHeight="100vh"
+          borderRadius={"18px"}
+        >
           <MessagesContext.Provider value={{ messages, setMessages }}>
             <Chat userid={friendList[friendIndex]?.userid} />
           </MessagesContext.Provider>
