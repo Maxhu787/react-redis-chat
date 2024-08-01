@@ -39,7 +39,7 @@ const HomePage = () => {
           border="2px solid"
           borderColor={borderColor}
           borderRadius={"18px"}
-          margin={"20px"}
+          margin={"12px"}
         >
           <Sidebar />
         </GridItem>
@@ -47,7 +47,6 @@ const HomePage = () => {
           // colSpan="7"
           height={"100vh"}
           maxHeight="100vh"
-          borderRadius={"18px"}
         >
           <MessagesContext.Provider value={{ messages, setMessages }}>
             <Chat userid={friendList[friendIndex]?.userid} />
