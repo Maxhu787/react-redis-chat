@@ -10,8 +10,16 @@ const path = require('path');
 const helmet = require("helmet");
 const authRouter = require("./routers/authRouter");
 const apiRouter = require("./routers/apiRouter");
+const messageRouter = require("./routers/messageRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
 const { dm, authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
+
+mongoose = require('mongoose');
+conn_uri = "mongodb+srv://Maxhu787:or790aEb4HGfRIoL@cluster0.c8as3vd.mongodb.net/messages?retryWrites=true&w=majority";
+
+mongoose.connect(conn_uri).then(() => { console.log('Connected To database :)') })
+  .catch(err => console.log('error', err));
+
 
 const io = new Server(http, {
   cors: {
@@ -31,6 +39,7 @@ app.use(express.json());
 app.use(sessionMiddleware);
 app.use("/auth", authRouter);
 app.use("/api", apiRouter);
+app.use("/test", messageRouter);
 
 
 io.use(wrap(sessionMiddleware));
