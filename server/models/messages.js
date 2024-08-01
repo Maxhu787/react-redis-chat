@@ -1,14 +1,11 @@
 mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  }, 
-  timestamp: {
-    type: Date,
-    default: Date.now,
-  }
+  from: { type: String },
+  to: { type: String },
+  datetime: { type: Date, default: Date.now },
+  message: { type: String, required: true },
+  uid: { type: String } 
 })
 
 module.exports = mongoose.model('Message', messageSchema);
