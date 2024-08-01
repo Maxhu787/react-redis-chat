@@ -2,8 +2,6 @@ import React, { useEffect, useContext, useState } from 'react'
 import './styles.scss';
 import { Formik } from 'formik'
 import * as Yup from 'yup'
-// import TextField from '../../../components/TextField'
-// import ToggleColorMode from '../../../components/ToggleColorMode'
 import { useNavigate } from "react-router-dom";
 import { AccountContext } from "../../../components/AccountContext";
 
@@ -21,12 +19,8 @@ const LoginPage = () => {
         validationSchema={Yup.object({
           username: Yup.string()
             .required('username required'),
-            // .min(2, "username too short")
-            // .max(32, "username too long"),
           password: Yup.string()
             .required('password required'),
-            // .min(6, "password too short")
-            // .max(128, "password too long"),
         })}
         onSubmit={(values, actions) => {
           const vals = {...values}
@@ -56,10 +50,6 @@ const LoginPage = () => {
               navigate("/home");
             }
           })
-          // socket.emit("newUser", { username, socketID: socket.id })
-          // window.location.reload()
-          // alert(JSON.stringify(values, null, 2));
-          // navigate("/")
         }}
       >
         {formik => (

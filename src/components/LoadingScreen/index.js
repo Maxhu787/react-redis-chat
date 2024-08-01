@@ -1,4 +1,4 @@
-import { Center, Circle, Icon, Square } from '@chakra-ui/react';
+import { Center, Icon, Square } from '@chakra-ui/react';
 import './styles.scss';
 import CircleFlagsTw from '../../assets/svg/CircleFlagsTw';
 

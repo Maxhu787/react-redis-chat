@@ -14,3 +14,7 @@ remove fetch_data code /no longer needed
 
 
 add logout
+
+hide nav button
+
+fix when switching tabs scroll to bottom

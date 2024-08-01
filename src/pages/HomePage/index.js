@@ -1,9 +1,5 @@
-import React, { /*useContext,*/ useEffect, createContext, useState } from 'react'
-// import { useNavigate } from "react-router-dom"
-// import CustomNavbar from "../../components/CustomNavbar"
-// import { Container, Header, Content, /*Footer, Panel*/ } from 'rsuite';
+import React, { useEffect, createContext, useState } from 'react'
 import './styles.scss';
-// import { AccountContext } from '../../components/AccountContext';
 import { Grid, GridItem, Tabs, useColorModeValue } from '@chakra-ui/react'
 import Sidebar from '../../components/Sidebar'
 import Chat from '../../components/Chat'

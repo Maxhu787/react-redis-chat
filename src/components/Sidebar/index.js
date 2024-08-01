@@ -8,31 +8,21 @@ import socket from "../../socket";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
+  const { user } = useContext(AccountContext)
   const { isOpen, onOpen, onClose } = useDisclosure();
   const borderColor = useColorModeValue('rgb(214, 214, 214)', 'rgb(34, 34, 34)')
-  const { user } = useContext(AccountContext)
-
-  // useEffect(() => {
-    // socket.emit("fetch_data");
-
-    // const interval = setInterval(() => {
-    // socket.emit('fetch_data');
-    // }, 5000);
-
-    // return () => clearInterval(interval);
-  // }, [])
 
   const bg = (connected) => {
-    var temp = ''
+    let color = ''
     if (connected) {
-      temp = "green.700"
+      color = "green.700"
     } else {
-      temp = "red.500"
+      color = "red.500"
     }
     if (connected === "false") {
-      temp = "red.500"
+      color = "red.500"
     }
-    return temp;
+    return color;
   }
 
   return (
