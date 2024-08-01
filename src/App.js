@@ -9,8 +9,8 @@ function App() {
   // socket.connect();
   return (
     <UserContext>
-      <Views /> 
-      <ToggleColorMode/>
+      <Views />
+      <ToggleColorMode />
     </UserContext>
   );
 }

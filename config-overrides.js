@@ -1,5 +1,5 @@
 /* config-overrides.js */
-const { override } = require('customize-cra');
+const { override } = require("customize-cra");
 const addLessLoader = require("customize-cra-less-loader");
 
 module.exports = override(
@@ -8,9 +8,9 @@ module.exports = override(
       lessOptions: {
         javascriptEnabled: true,
         modifyVars: {
-          '@primary-color': '#ffa500' 
-        }
-      }
-    }
-  })
+          "@primary-color": "#ffa500",
+        },
+      },
+    },
+  }),
 );

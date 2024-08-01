@@ -1,33 +1,35 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from 'react';
-import { Navbar, Nav } from 'rsuite';
-import HomeIcon from '@rsuite/icons/legacy/Home';
-import CogIcon from '@rsuite/icons/legacy/Cog';
-import SignOut from '@rsuite/icons/legacy/SignOut';
-import profileImage from '../../assets/images/user3.png';
-import './styles.scss';
-import UserCircleO from '@rsuite/icons/legacy/UserCircleO';
+import { useEffect, useState } from "react";
+import { Navbar, Nav } from "rsuite";
+import HomeIcon from "@rsuite/icons/legacy/Home";
+import CogIcon from "@rsuite/icons/legacy/Cog";
+import SignOut from "@rsuite/icons/legacy/SignOut";
+import profileImage from "../../assets/images/user3.png";
+import "./styles.scss";
+import UserCircleO from "@rsuite/icons/legacy/UserCircleO";
 
 const CustomNavbar = ({ logout, ...props }) => {
   const navigate = useNavigate();
   const [activeKey, setActiveKey] = useState(null);
 
   useEffect(() => {
-    switch(activeKey) {
+    switch (activeKey) {
       case "1":
-        navigate("/home")
+        navigate("/home");
         break;
       case "2":
-        navigate("/chat")
+        navigate("/chat");
         break;
       default:
         break;
     }
-  }, [activeKey, navigate, logout])
+  }, [activeKey, navigate, logout]);
 
   return (
     <Navbar {...props} className="nav-bar">
-      <Navbar.Brand href="https://maxhu787.github.io" target="_blank">TCSN</Navbar.Brand>
+      <Navbar.Brand href="https://maxhu787.github.io" target="_blank">
+        TCSN
+      </Navbar.Brand>
       <Nav onSelect={setActiveKey} activeKey={activeKey}>
         <Nav.Item eventKey="1" icon={<HomeIcon />}>
           Home
@@ -42,10 +44,28 @@ const CustomNavbar = ({ logout, ...props }) => {
         </Nav.Menu>
       </Nav>
       <Nav pullRight>
-        <Nav.Menu icon={<img src={profileImage} alt="User" />} title={props.username}>
-          <Nav.Item style={{ "width": "150px" }} eventKey="8" icon={<UserCircleO />}>Profile</Nav.Item>
-          <Nav.Item style={{ "width": "150px" }} eventKey="9" icon={<CogIcon />}>Settings</Nav.Item>
-          <Nav.Item style={{ "width": "150px" }} eventKey="10" onClick={() => logout()} icon={<SignOut />}>Logout</Nav.Item>
+        <Nav.Menu
+          icon={<img src={profileImage} alt="User" />}
+          title={props.username}
+        >
+          <Nav.Item
+            style={{ width: "150px" }}
+            eventKey="8"
+            icon={<UserCircleO />}
+          >
+            Profile
+          </Nav.Item>
+          <Nav.Item style={{ width: "150px" }} eventKey="9" icon={<CogIcon />}>
+            Settings
+          </Nav.Item>
+          <Nav.Item
+            style={{ width: "150px" }}
+            eventKey="10"
+            onClick={() => logout()}
+            icon={<SignOut />}
+          >
+            Logout
+          </Nav.Item>
         </Nav.Menu>
       </Nav>
     </Navbar>

@@ -9,9 +9,7 @@ add groups
 
 add a main general chat
 
-
 remove fetch_data code /no longer needed
-
 
 add logout
 

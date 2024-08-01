@@ -1,34 +1,61 @@
-import React, { useEffect, useState, useRef} from 'react'
-import './styles.scss';
+import React, { useEffect, useState, useRef } from "react";
+import "./styles.scss";
 
 function Test() {
   const [showNav, setShowNav] = useState(false);
   return (
     <div className="test">
       <SideBar showNav={showNav} setShowNav={setShowNav} />
-      <button className='showNav' style={{ display: showNav ? 'none' : 'block', backgroundColor: 'rgb(31, 31, 34)', color: '#fff' }}
-        onClick={() => setShowNav(true)}>&gt;</button>
+      <button
+        className="showNav"
+        style={{
+          display: showNav ? "none" : "block",
+          backgroundColor: "rgb(31, 31, 34)",
+          color: "#fff",
+        }}
+        onClick={() => setShowNav(true)}
+      >
+        &gt;
+      </button>
       <Chat />
     </div>
-  )
+  );
 }
 
 function SideBar(props) {
   return (
-    <div className="sideBar" style={{ display: props.showNav ? 'flex' : 'none' }}>
+    <div
+      className="sideBar"
+      style={{ display: props.showNav ? "flex" : "none" }}
+    >
       <h1>Public Chat</h1>
       <ul>
-        <li><a href="https://github.com/Maxhu787/" target="_blank" rel="noopener noreferrer">g4o2</a></li>
+        <li>
+          <a
+            href="https://github.com/Maxhu787/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            g4o2
+          </a>
+        </li>
         <li>user</li>
         <li>user</li>
         <li>test</li>
       </ul>
-      <button className="signIn" onClick={() => {
-        alert("sign in")
-      }}>Sign in</button>
-      <button className="hideNav" onClick={() => props.setShowNav(false)}>Hide Navigation</button>
+      <button
+        className="signIn"
+        onClick={() => {
+          alert("sign in");
+        }}
+      >
+        Sign in
+      </button>
+      <button className="hideNav" onClick={() => props.setShowNav(false)}>
+        Hide Navigation
+      </button>
     </div>
-  )
+  );
 }
 
 function Chat() {
@@ -42,7 +69,7 @@ function Chat() {
       <Messages messages={messages} />
       <MessageForm onMessageSubmit={handleNewMessage} />
     </div>
-  )
+  );
 }
 
 function Messages({ messages }) {
@@ -54,7 +81,8 @@ function Messages({ messages }) {
 
   const scrollMessagesToBottom = () => {
     if (messagesContainerRef.current) {
-      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+      messagesContainerRef.current.scrollTop =
+        messagesContainerRef.current.scrollHeight;
     }
   };
 
@@ -63,7 +91,10 @@ function Messages({ messages }) {
       <ul>
         {messages.map((message, index) => (
           <>
-            <img className='pfp' src='https://lh3.googleusercontent.com/a/ACg8ocL1XmrJSk6eDSZGHBKLLKjNf9JuCRVlSp8vLZATLAUe70JZVcs=s96-c-rg-br100' />
+            <img
+              className="pfp"
+              src="https://lh3.googleusercontent.com/a/ACg8ocL1XmrJSk6eDSZGHBKLLKjNf9JuCRVlSp8vLZATLAUe70JZVcs=s96-c-rg-br100"
+            />
             <li key={index}>
               {message.text}
               <span>{message.timestamp}</span>
@@ -72,7 +103,7 @@ function Messages({ messages }) {
         ))}
       </ul>
     </div>
-  )
+  );
 }
 
 function MessageForm({ onMessageSubmit }) {
@@ -85,7 +116,7 @@ function MessageForm({ onMessageSubmit }) {
       let date = new Date().toLocaleString();
       let message = input.value;
       onMessageSubmit({ text: message, timestamp: date });
-      input.value = '';
+      input.value = "";
     }
   };
 
@@ -110,21 +141,27 @@ function MessageForm({ onMessageSubmit }) {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   return (
     <div className="messageForm">
       <form onSubmit={handleSubmit}>
-        <input type="text" placeholder="Type [/] to select" maxlength="2000" name="name" ref={inputRef} />
+        <input
+          type="text"
+          placeholder="Type [/] to select"
+          maxlength="2000"
+          name="name"
+          ref={inputRef}
+        />
         <input type="submit" value="Send" />
       </form>
     </div>
-  )
+  );
 }
 
 export default Test;

@@ -1,6 +1,6 @@
-import {Button} from '@chakra-ui/react';
-import { useColorMode } from '@chakra-ui/color-mode';
-import { SunIcon, MoonIcon } from '@chakra-ui/icons'
+import { Button } from "@chakra-ui/react";
+import { useColorMode } from "@chakra-ui/color-mode";
+import { SunIcon, MoonIcon } from "@chakra-ui/icons";
 
 const ToggleColorMode = () => {
   const { colorMode, toggleColorMode } = useColorMode();

@@ -44,7 +44,8 @@
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
     "eject": "react-app-rewired eject",
-    "server": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon index.js"
+    "server": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon index.js",
+    "pretty": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json}\""
   },
   "browserslist": {
     "production": [
@@ -59,6 +60,7 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "prettier": "3.3.3"
   }
 }
