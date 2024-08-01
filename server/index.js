@@ -39,7 +39,7 @@ app.use(express.json());
 app.use(sessionMiddleware);
 app.use("/auth", authRouter);
 app.use("/api", apiRouter);
-app.use("/test", messageRouter);
+app.use("/mongo", messageRouter);
 
 
 io.use(wrap(sessionMiddleware));
@@ -54,40 +54,8 @@ io.on('connect', (socket) => {
   socket.on("dm", message => dm(socket, message))
 
   socket.on("fetch_data", () => {
-    // fetchData(socket);
     initializeUser(socket);
   })
-/*
-  socket.on("message", data => {
-    io.emit("messageResponse", data)
-    console.log(data)
-    chatlog.push(data)
-  })
-
-  socket.on("typing", data => (
-    socket.broadcast.emit("typingResponse", data)
-  ))
-
-  socket.on("newUser", data => {
-    const usernameExists = users.some(user => user.username === data.username)
-    if(!usernameExists) {  
-      users.push(data)
-      io.emit("newUserResponse", users)
-      console.log(users)
-    } else {
-      // console.log('hi')
-      io.emit("newUserResponse", users)
-    }
-  })
-  */
-
-  // socket.on('disconnect', () => {
-  //   console.log('A user disconnected');
-  //   onDisconnect(socket);
-  //   // users = users.filter(user => user.socketID !== socket.id)
-  //   // io.emit("newUserResponse", users)
-  //   socket.disconnect()
-  // });
 
   socket.on("disconnecting", () => {
     onDisconnect(socket)

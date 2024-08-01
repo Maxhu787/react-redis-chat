@@ -8,7 +8,6 @@ import ImageIcon from "@rsuite/icons/legacy/Image";
 import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
-const testimg = require("../../assets/images/1.jpg");
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
@@ -98,9 +97,12 @@ const ChatBox = ({ userid }) => {
         message: Yup.string().required().min(1).max(255),
       })}
       onSubmit={(values, actions) => {
-        if (selectedImage) {
+        if (
+          typeof selectedImages !== "undefined" &&
+          selectedImages.length > 0
+        ) {
           const formData = new FormData();
-          formData.append("image", selectedImage);
+          formData.append("image", selectedImages);
           fetch("http://localhost:4000/image", {
             method: "POST",
             body: formData,

@@ -27,3 +27,7 @@ custom colours
 These are just suggestions and you don't have to do anything
 
 rgb(55, 151, 240)
+
+add typing status
+
+image storage do yourself
