@@ -7,8 +7,6 @@ import PrivateRoutes from "./PrivateRoutes";
 import { AccountContext } from "../components/AccountContext";
 import LoadingScreen from "../components/LoadingScreen";
 
-// import Test from "../pages/Test";
-
 const Views = () => {
   const { user } = useContext(AccountContext);
   const [isLoading, setIsLoading] = useState(true);
@@ -18,7 +16,7 @@ const Views = () => {
       const timer = setTimeout(() => {
         setIsLoading(false);
       }, 3000);
-      return () => clearTimeout(timer); // Cleanup timer on unmount
+      return () => clearTimeout(timer);
     }
   }, [user.loggedIn]);
 
@@ -27,7 +25,6 @@ const Views = () => {
   ) : (
     <Routes>
       <Route path="/" exact element={<LoginPage />}></Route>
-      {/* <Route path="/chat" exact element={<ChatPage />}></Route> */}
       <Route path="/signup" exact element={<SignupPage />}></Route>
       <Route element={<PrivateRoutes />}>
         <Route path="/home" exact element={<HomePage />}></Route>

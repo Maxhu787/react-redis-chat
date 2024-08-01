@@ -17,6 +17,7 @@ import { FriendContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
+import { useNavigate } from "react-router-dom";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
@@ -26,6 +27,7 @@ const Sidebar = () => {
     "rgb(214, 214, 214)",
     "rgb(34, 34, 34)",
   );
+  const navigate = useNavigate();
 
   const bg = (connected) => {
     let color = "";
@@ -38,6 +40,26 @@ const Sidebar = () => {
       color = "red.500";
     }
     return color;
+  };
+
+  const handleLogout = () => {
+    fetch("http://localhost:4000/auth/logout", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .catch((err) => {
+        alert(err);
+        return;
+      })
+      .then((res) => {
+        if (!res || !res.ok || res.status >= 400) {
+          return;
+        }
+        navigate("/");
+      });
   };
 
   return (
@@ -102,7 +124,10 @@ const Sidebar = () => {
           justify="space-evenly"
           w="100%"
         >
-          <Heading size="sm">TCSN • infdev</Heading>
+          <VStack>
+            <Button onClick={handleLogout}>logout</Button>
+            <Heading size="sm">TCSN • infdev</Heading>
+          </VStack>
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />

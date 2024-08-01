@@ -142,28 +142,34 @@ const ChatBox = ({ userid }) => {
       }}
     >
       <HStack bg={bg} className="chat-box" as={Form} w="100%" px="1.4rem">
-        <div className="image-preview-container" style={{ background: bg }}>
-          {selectedImages.map((image, index) => (
-            <div key={index} className="image-preview">
-              <img
-                alt="not found"
-                src={URL.createObjectURL(image)}
-                style={{ width: "100px", height: "100px", objectFit: "cover" }}
-              />
-              <Button
-                onClick={() => handleRemoveImage(index)}
-                backgroundColor="rgb(55, 151, 240)"
-                color={"#fff"}
-                w={"80px"}
-                fontWeight={400}
-                fontSize={"14px"}
-              >
-                Remove
-              </Button>
-              {/* <button onClick={() => handleRemoveImage(index)}>Remove</button> */}
-            </div>
-          ))}
-        </div>
+        {typeof selectedImages !== "undefined" && selectedImages.length > 0 && (
+          <div className="image-preview-container" style={{ background: bg }}>
+            {selectedImages.map((image, index) => (
+              <div key={index} className="image-preview">
+                <img
+                  alt="not found"
+                  src={URL.createObjectURL(image)}
+                  style={{
+                    width: "100px",
+                    height: "100px",
+                    objectFit: "cover",
+                  }}
+                />
+                <Button
+                  onClick={() => handleRemoveImage(index)}
+                  backgroundColor="rgb(55, 151, 240)"
+                  color={"#fff"}
+                  w={"80px"}
+                  fontWeight={400}
+                  fontSize={"14px"}
+                >
+                  Remove
+                </Button>
+                {/* <button onClick={() => handleRemoveImage(index)}>Remove</button> */}
+              </div>
+            ))}
+          </div>
+        )}
         <Field name="message" as={CustomInputComponent} />
         <label for="image-upload" className="image-upload-button">
           <input

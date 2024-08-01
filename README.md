@@ -1,23 +1,21 @@
-add idle status
-https://idletimer.dev/docs/features/activity-detection
+# react-chat-redis
 
-add message editing
+## Things to add
 
-fix periods in message
+- add idle status
+  https://idletimer.dev/docs/features/activity-detection
+- fix when switching tabs scroll to bottom
+- add logout
+- hide nav button
+- fix periods in message
+- add groups
+- add a main general chat
+- add typing status
+- add message editing
+- image storage do yourself
+- icons
 
-add groups
-
-add a main general chat
-
-remove fetch_data code /no longer needed
-
-add logout
-
-hide nav button
-
-fix when switching tabs scroll to bottom
-
-!--
+```
 @Hu Kaixiang things I'm begging for:
 http api (like example.com/api/send/username/password/message)
 profile pics
@@ -25,9 +23,11 @@ images (URL or upload to external site like ibb.co)
 custom colours
 
 These are just suggestions and you don't have to do anything
+--pythonscratcher
+```
 
+## Colors
+
+```
 rgb(55, 151, 240)
-
-add typing status
-
-image storage do yourself
+```

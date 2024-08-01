@@ -76,4 +76,5 @@ router.get("/users", rateLimiter(60, 100, "fuck off"), (req, res) => {
     res.send(JSON.stringify(users, null, 3));
   });
 })
+
 module.exports = router;

@@ -15,4 +15,11 @@ router
 
 router.post("/signup", validateForm, rateLimiter(60, 100), attemptSignup)
 
+router.post('/logout', (req, res) => {
+	res.clearCookie('sid');
+  req.session.destroy((err) => {
+    res.send();
+  });
+});
+
 module.exports = router;
