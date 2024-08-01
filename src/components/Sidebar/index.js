@@ -1,6 +1,6 @@
 import { ChatIcon } from "@chakra-ui/icons";
 import { HStack, VStack, Heading, Button, TabList, Tab, Text, Circle, useDisclosure, useColorModeValue } from "@chakra-ui/react";
-import { useContext } from "react";
+import {React, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import AddFriendModal from "../AddFriendModal";

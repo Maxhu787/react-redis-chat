@@ -34,6 +34,7 @@ const LoginPage = () => {
             },
             body: JSON.stringify(vals),
           }).catch(err => {
+            setError(err)
             return;
           }).then(res => {
             if(!res || !res.ok || res.status >= 400) {

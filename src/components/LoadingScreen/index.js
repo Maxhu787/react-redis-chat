@@ -1,3 +1,4 @@
+import React from 'react';
 import { Center, Icon, Square } from '@chakra-ui/react';
 import './styles.scss';
 import CircleFlagsTw from '../../assets/svg/CircleFlagsTw';
