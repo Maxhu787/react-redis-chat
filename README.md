@@ -16,3 +16,14 @@ add logout
 hide nav button
 
 fix when switching tabs scroll to bottom
+
+!--
+@Hu Kaixiang things I'm begging for:
+http api (like example.com/api/send/username/password/message)
+profile pics
+images (URL or upload to external site like ibb.co)
+custom colours
+
+These are just suggestions and you don't have to do anything
+
+rgb(55, 151, 240)

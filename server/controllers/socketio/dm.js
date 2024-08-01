@@ -12,7 +12,7 @@ const dm = async (socket, message) => {
       message.content.trim()
     ].join(".");
 
-    let temp =  { 
+    /* let temp =  { 
       to: message.to,
       from: message.from,
       message: message.content.trim(),
@@ -20,8 +20,7 @@ const dm = async (socket, message) => {
     }
     const messageMongo = new Message(temp);
     await messageMongo.save();
-
-    console.log(messageMongo)
+    */
     await redisClient.lpush(`chat:${message.to}`, messageString);
     await redisClient.lpush(`chat:${message.from}`, messageString);
 

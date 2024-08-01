@@ -5,22 +5,22 @@
 
   ::placeholder {
     color: rgb(165, 165, 165);
-    opacity: .8;
+    opacity: 0.8;
   }
 
   .image-icon {
     margin-left: 6px;
     margin-right: 6px;
     cursor: pointer;
-    transition: all .15s ease-in-out;
+    transition: all 0.15s ease-in-out;
   }
 
   .image-icon:hover {
-    color: #ffa500;
+    color: rgb(55, 151, 240);
   }
 
   .image-icon:active {
-    color: #ffa500;
+    color: rgba(55, 151, 240, 0.664);
   }
 
   .image-icon {
@@ -28,19 +28,36 @@
     width: 35px;
   }
 
+  .image-preview-container {
+    display: flex;
+    position: absolute;
+    width: 50vw;
+    margin-bottom: 170px;
+    overflow-x: scroll;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .image-preview img {
+    height: 10vh !important;
+    width: 80px !important;
+    border-radius: 8px;
+  }
+
   .image-preview button {
+    margin-top: 4px;
     padding: 12px;
-    margin-left: 28px;
-    background-color: rgb(42, 42, 45);
-    transition: all .15s ease-in-out;
+    // background-color: rgb(34, 34, 34);
+    transition: all 0.15s ease-in-out;
     border-radius: 8px;
   }
 
   .image-preview button:hover {
-    background-color: #ffa500;
+    // background-color: rgb(55, 151, 240);
   }
-  
+
   .image-preview button:focus {
-    background-color: rgb(42, 42, 45);
+    // background-color: rgb(42, 42, 45);
   }
 }

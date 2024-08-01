@@ -8,6 +8,7 @@ import {
   Tab,
   Text,
   Circle,
+  Divider,
   useDisclosure,
   useColorModeValue,
 } from "@chakra-ui/react";
@@ -62,9 +63,16 @@ const Sidebar = () => {
         <VStack w="100%" style={{ flex: "19" }} as={TabList}>
           {friendList.length === 0 ? (
             <>
+              <Divider />
               Having problems loading data?
               <button
-                style={{ padding: "10px 20px" }}
+                style={{
+                  padding: "10px 20px",
+                  border: "solid 2px",
+                  borderColor: borderColor,
+                  borderRadius: "12px",
+                  marginTop: "12px",
+                }}
                 onClick={() => {
                   socket.emit("fetch_data");
                 }}

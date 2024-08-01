@@ -4,10 +4,11 @@ import * as Yup from "yup";
 import socket from "../../socket";
 import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
-// import ImageIcon from '@rsuite/icons/legacy/Image';
-// import { Icon } from '@chakra-ui/react';
+import ImageIcon from "@rsuite/icons/legacy/Image";
+import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
+const testimg = require("../../assets/images/1.jpg");
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
@@ -78,8 +79,17 @@ const CustomInputComponent = (props) => {
 
 const ChatBox = ({ userid }) => {
   const { setMessages } = useContext(MessagesContext);
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImages, setSelectedImages] = useState([]);
   const bg = useColorModeValue("#fff", "#000");
+  const borderColor = useColorModeValue("#000", "#fff");
+  const handleImageUpload = (event) => {
+    const files = Array.from(event.target.files);
+    setSelectedImages((prevImages) => [...prevImages, ...files]);
+  };
+
+  const handleRemoveImage = (index) => {
+    setSelectedImages((prevImages) => prevImages.filter((_, i) => i !== index));
+  };
 
   return (
     <Formik
@@ -130,43 +140,46 @@ const ChatBox = ({ userid }) => {
       }}
     >
       <HStack bg={bg} className="chat-box" as={Form} w="100%" px="1.4rem">
-        {selectedImage && (
-          <div className="image-preview">
-            <img
-              alt="not found"
-              width={"250px"}
-              src={URL.createObjectURL(selectedImage)}
-            />
-            <button onClick={() => setSelectedImage(null)}>Remove</button>
-          </div>
-        )}
-        {/* <Input autoFocus={false} as={Field}
-        name="message"
-        placeholder="Type in your message"
-        // size="lg"
-        fontSize="15px"
-        autoComplete="off"
-        ref={inputRef}
-      /> */}
+        <div className="image-preview-container" style={{ background: bg }}>
+          {selectedImages.map((image, index) => (
+            <div key={index} className="image-preview">
+              <img
+                alt="not found"
+                src={URL.createObjectURL(image)}
+                style={{ width: "100px", height: "100px", objectFit: "cover" }}
+              />
+              <Button
+                onClick={() => handleRemoveImage(index)}
+                backgroundColor="rgb(55, 151, 240)"
+                color={"#fff"}
+                w={"80px"}
+                fontWeight={400}
+                fontSize={"14px"}
+              >
+                Remove
+              </Button>
+              {/* <button onClick={() => handleRemoveImage(index)}>Remove</button> */}
+            </div>
+          ))}
+        </div>
         <Field name="message" as={CustomInputComponent} />
-        {/*
-      <label for="image-upload" className="image-upload-button">
-        <input id="image-upload" 
-          name="image" 
-          type="file" 
-          accept="image/*" 
-          onChange={(event) => {
-            setSelectedImage(event.target.files[0]);
-          }} 
-        />
-        <Icon className="image-icon" as={ImageIcon} />
-      </label>
-      */}
+        <label for="image-upload" className="image-upload-button">
+          <input
+            id="image-upload"
+            name="image"
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleImageUpload}
+          />
+          <Icon className="image-icon" as={ImageIcon} />
+        </label>
         <Button
           type="submit"
           backgroundColor="rgb(55, 151, 240)"
           marginBottom={"3px"}
           height={"45px"}
+          color={"#fff"}
         >
           Send
         </Button>
