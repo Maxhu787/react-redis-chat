@@ -35,11 +35,12 @@ const Chat = ({ userid }) => {
     const ele = document.querySelector("#test");
     if (ele) ele.scrollIntoView();
   }, [messages]);
-  /*
+
   useEffect(() => {
     bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
+    // essential or else the other tabs when sending message wont scroll
   }, [messages, friendList]);
- */ /*
+  /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
