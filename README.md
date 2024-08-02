@@ -27,7 +27,16 @@ images (URL or upload to external site like ibb.co)
 custom colours
 
 These are just suggestions and you don't have to do anything
---pythonscratcher
+--python
+```
+
+```
+send messages annimations 😒
+making it slide up and appear isnt that hard
+pleaseeee
+🥺
+it makes every chat app better
+--1mp
 ```
 
 ## Colors
