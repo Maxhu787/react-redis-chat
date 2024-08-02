@@ -26,23 +26,23 @@ const HomePage = () => {
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
       <Grid
-        // templateColumns="repeat(10, 1fr)"
-        templateColumns={"300px 1fr"}
+        templateColumns="repeat(10, 1fr)"
+        // templateColumns={"300px 1fr"}
         h="100vh"
         as={Tabs}
         bg={theme.primaryLight}
         onChange={(index) => setFriendIndex(index)}
       >
         <GridItem
-          w="300px"
-          // colSpan={3}
+          // w="300px"
+          colSpan={3}
           bg={bg}
           border="2px solid"
           borderColor={borderColor}
         >
           <Sidebar />
         </GridItem>
-        <GridItem /*colSpan={7}*/ height={"100vh"} maxHeight="100vh">
+        <GridItem colSpan={7} height={"100vh"} maxHeight="100vh">
           <MessagesContext.Provider value={{ messages, setMessages }}>
             <Chat userid={friendList[friendIndex]?.userid} />
           </MessagesContext.Provider>
