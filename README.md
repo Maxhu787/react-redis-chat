@@ -49,3 +49,17 @@ rgb(55, 151, 240);
 #258AEA
 const borderColor = useColorModeValue("rgb(214, 214, 214)", "rgb(34, 34, 34)");
 ```
+
+const urlRegex =
+/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]\*)/gi;
+
+      async function checkIfImage(url) {
+    try {
+      const response = await fetch(url, { method: "HEAD" });
+      const contentType = response.headers.get("Content-Type");
+      return contentType && contentType.startsWith("image/");
+    } catch (error) {
+      return false;
+    }
+
+}
