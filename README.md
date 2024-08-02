@@ -2,23 +2,23 @@
 
 ## Things to add
 
+- add status message online status
 - add idle status
   https://idletimer.dev/docs/features/activity-detection
-- fix when switching tabs scroll to bottom
-- add logout --done
-- hide nav button
 - fix scrollling to bottom!!! try get switch tab event
 - fix periods in message
 - add typing status
+- hide nav button
 - add groups
 - add a main general chat
 - add message editing
+- profile page
 - image storage do yourself
 - icons
-- add custom colors fix color in code --done
 - add background image
+- add logout --done
 - add animations --messages done
-- profile page
+- add custom colors fix color in code --done
 
 look at chat designs and redesign chat page
 
