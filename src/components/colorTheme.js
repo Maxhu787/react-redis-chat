@@ -1,5 +1,5 @@
 export const themeStyles = {
-  test: {
+  default: {
     primaryLight: "#59a6f0",
     primaryDark: "#258AEA",
     secondaryLight: "#ededed",
@@ -12,8 +12,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#aaa",
     darkInput: "#333",
-    placeholderTextLight: "#fff",
-    placeholderTextDark: "999",
+    // placeholderText: "#999",
   },
   pink: {
     primaryLight: "#ffc0cb",
@@ -28,7 +27,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#895479",
     darkInput: "#895479",
-    placeholderText: "#999",
+    // placeholderText: "#999",
   },
   gf: {
     primary: "#00d6ff",
@@ -38,7 +37,7 @@ export const themeStyles = {
     darkText: "#222",
     backgroundColor: "#eac5d8",
     StatusBar: "#f4cf12",
-    placeholderText: "#999",
+    // placeholderText: "#999",
   },
   red: {
     primaryLight: "#ffc0cb",
@@ -53,10 +52,10 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#895479",
     darkInput: "#895479",
-    placeholderText: "#999",
+    // placeholderText: "#999",
   },
 };
 
 export const getThemeStyles = (theme) => {
-  return themeStyles[theme] || themeStyles.light; // Fallback to light theme if not found
+  return themeStyles[theme] || themeStyles.default;
 };
