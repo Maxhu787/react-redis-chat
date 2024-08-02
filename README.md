@@ -17,6 +17,7 @@
 - add custom colors fix color in code -- done
 - add background image
 - add animations
+- fix scrollling to bottom!!! try get switch tab event
 
 look at chat designs and redesign chat page
 

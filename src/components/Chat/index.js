@@ -11,6 +11,7 @@ import { FriendContext, MessagesContext } from "../../pages/HomePage";
 import { ThemeContext } from "../ThemeContext";
 import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
+import { motion } from "framer-motion";
 
 const Chat = ({ userid }) => {
   const { friendList } = useContext(FriendContext);
@@ -32,16 +33,13 @@ const Chat = ({ userid }) => {
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useEffect(() => {
     const ele = document.querySelector("#test");
-    if (ele) ele.scrollIntoView({ behavior: "smooth" });
+    if (ele) ele.scrollIntoView();
   }, [messages]);
-
-  useEffect(() => {
-    // bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
-    if (bottomDiv.current) {
-      bottomDiv.current.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, friendList]);
   /*
+  useEffect(() => {
+    bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, friendList]);
+ */ /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
@@ -75,19 +73,18 @@ const Chat = ({ userid }) => {
         {friendList.map((friend) => (
           <VStack
             bg={bg}
-            flexDir="column-reverse"
+            flexDir="column"
             as={TabPanel}
             key={`chat:${friend.username}`}
           >
-            <div id="test" ref={bottomDiv} />
             {messages
               .filter(
                 (msg) => msg.to === friend.userid || msg.from === friend.userid,
               )
+              .toReversed()
               .map((message, index, arr) => {
                 const previousMessage = arr[index + 1];
                 const nextMessage = arr[index - 1];
-
                 const messageStyle =
                   message.to !== friend.userid
                     ? !previousMessage || previousMessage.to === friend.userid
@@ -100,12 +97,15 @@ const Chat = ({ userid }) => {
                       : !nextMessage || nextMessage.to !== friend.userid
                         ? "messageSentLast"
                         : "messageSent";
-
                 return (
                   <Text
                     key={`msg:${friend.username}.${index}`}
                     maxW="50%"
                     fontSize="15px"
+                    as={motion.div}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
                     bg={
                       message.to === friend.userid
                         ? messageSentBg
@@ -120,25 +120,25 @@ const Chat = ({ userid }) => {
                     p="7px 12px"
                     margin="0 !important"
                     borderTopLeftRadius={
-                      messageStyle === "messageReceiveLast" ||
-                      messageStyle === "messageReceive"
-                        ? "4px"
-                        : ""
-                    }
-                    borderBottomLeftRadius={
                       messageStyle === "messageReceiveFirst" ||
                       messageStyle === "messageReceive"
                         ? "4px"
                         : ""
                     }
+                    borderBottomLeftRadius={
+                      messageStyle === "messageReceiveLast" ||
+                      messageStyle === "messageReceive"
+                        ? "4px"
+                        : ""
+                    }
                     borderTopRightRadius={
-                      messageStyle === "messageSentLast" ||
+                      messageStyle === "messageSentFirst" ||
                       messageStyle === "messageSent"
                         ? "4px"
                         : ""
                     }
                     borderBottomRightRadius={
-                      messageStyle === "messageSentFirst" ||
+                      messageStyle === "messageSentLast" ||
                       messageStyle === "messageSent"
                         ? "4px"
                         : ""
@@ -153,6 +153,7 @@ const Chat = ({ userid }) => {
                   </Text>
                 );
               })}
+            <div id="test" ref={bottomDiv} />
           </VStack>
         ))}
       </TabPanels>
