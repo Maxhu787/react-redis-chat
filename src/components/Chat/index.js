@@ -106,6 +106,7 @@ const Chat = ({ userid }) => {
                     as={motion.div}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
+                    style={{ overflowWrap: "break-word" }}
                     transition={{ type: "spring", stiffness: 200, damping: 15 }}
                     bg={
                       message.to === friend.userid

@@ -50,16 +50,28 @@ rgb(55, 151, 240);
 const borderColor = useColorModeValue("rgb(214, 214, 214)", "rgb(34, 34, 34)");
 ```
 
+```js
 const urlRegex =
-/[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]\*)/gi;
+  /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]\*)/gi;
 
-      async function checkIfImage(url) {
-    try {
-      const response = await fetch(url, { method: "HEAD" });
-      const contentType = response.headers.get("Content-Type");
-      return contentType && contentType.startsWith("image/");
-    } catch (error) {
-      return false;
-    }
-
+async function checkIfImage(url) {
+  try {
+    const response = await fetch(url, { method: "HEAD" });
+    const contentType = response.headers.get("Content-Type");
+    return contentType && contentType.startsWith("image/");
+  } catch (error) {
+    return false;
+  }
 }
+
+<FriendContext.Provider value={{ friendList, setFriendList }}>
+  <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs}>
+    <GridItem colSpan="3" borderRight="1px solid gray">
+      <Sidebar />
+    </GridItem>
+    <GridItem colSpan="7">
+      <Chat />
+    </GridItem>
+  </Grid>
+</FriendContext.Provider>;
+```

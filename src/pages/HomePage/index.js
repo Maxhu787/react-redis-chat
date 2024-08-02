@@ -28,6 +28,7 @@ const HomePage = () => {
       <Grid
         templateColumns={"300px 1fr"}
         h="100vh"
+        // width={"100vw !important"}
         as={Tabs}
         bg={theme.primaryLight}
         onChange={(index) => setFriendIndex(index)}
@@ -35,7 +36,7 @@ const HomePage = () => {
         <GridItem bg={bg} border="2px solid" borderColor={borderColor}>
           <Sidebar />
         </GridItem>
-        <GridItem height={"100vh"} maxHeight="100vh">
+        <GridItem height={"100vh"} w={"80%"} maxHeight="100vh">
           <MessagesContext.Provider value={{ messages, setMessages }}>
             <Chat userid={friendList[friendIndex]?.userid} />
           </MessagesContext.Provider>
