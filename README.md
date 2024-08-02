@@ -8,14 +8,15 @@
 <!-- - add logout -->
 - hide nav button
 - fix periods in message
-- add groups --
+- add groups
 - add a main general chat
 - add typing status
 - add message editing
 - image storage do yourself
 - icons
-- add custom colors fix color in code
+- add custom colors fix color in code -- done
 - add background image
+- add animations
 
 look at chat designs and redesign chat page
 
