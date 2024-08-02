@@ -24,11 +24,12 @@ const fetchData = async (socket) => {
     -1
   )
   const messages = msgQuery.map(msgStr => {
-    const parsedStr = msgStr.split(".");
+    const parsedStr = msgStr.split("\u0007");
     return {
       to: parsedStr[0],
       from: parsedStr[1],
-      content: parsedStr[3] ? parsedStr[2].concat(".", parsedStr[3]) : parsedStr[2]
+      content: parsedStr[3]
+      // content: parsedStr[3] ? parsedStr[2].concat(".", parsedStr[3]) : parsedStr[2]
     }
   })
   if (messages && messages.length > 0) {

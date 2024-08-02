@@ -10,7 +10,7 @@ const dm = async (socket, message) => {
       message.to, 
       message.from, 
       message.content.trim()
-    ].join(".");
+    ].join("\u0007");
 
     /* let temp =  { 
       to: message.to,

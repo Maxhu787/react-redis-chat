@@ -32,7 +32,7 @@ const initializeUser = async socket => {
     -1
   )
   const messages = msgQuery.map(msgStr => {
-    const parsedStr = msgStr.split(".");
+    const parsedStr = msgStr.split("\u0007");
     return {
       to: parsedStr[0],
       from: parsedStr[1],

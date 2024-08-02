@@ -6,7 +6,6 @@
 - add idle status
   https://idletimer.dev/docs/features/activity-detection
 - fix scrollling to bottom!!! try get switch tab event
-- fix periods in message
 - add typing status
 - hide nav button
 - add groups
@@ -16,6 +15,7 @@
 - image storage do yourself
 - icons
 - add background image
+- fix periods in message --fixed
 - add logout --done
 - add animations --messages done
 - add custom colors fix color in code --done
