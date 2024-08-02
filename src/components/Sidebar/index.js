@@ -15,18 +15,20 @@ import {
 import { React, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
+import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
 import { useNavigate } from "react-router-dom";
+import { getThemeStyles } from "../colorTheme";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { user } = useContext(AccountContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const borderColor = useColorModeValue(
-    "rgb(214, 214, 214)",
-    "rgb(34, 34, 34)",
-  );
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
+  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
+
   const navigate = useNavigate();
 
   const bg = (connected) => {
@@ -130,8 +132,8 @@ const Sidebar = () => {
         >
           <Heading size="sm">TCSN • infdev</Heading>
           <Button
-            backgroundColor="#258AEA"
-            color={"#fff"}
+            backgroundColor={theme.primaryDark}
+            color={theme.lightText}
             onClick={handleLogout}
           >
             Logout

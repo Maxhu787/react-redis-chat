@@ -10,7 +10,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const [error, setError] = useState(null);
   useEffect(() => {
-    document.title = "Log in • TCSN";
+    document.title = "Login • TCSN";
   }, []);
 
   return (
@@ -94,9 +94,10 @@ const LoginPage = () => {
                   <div style={{ color: "red" }}>{formik.errors.password}</div>
                 ) : null}
               </div>
-              <button type="submit">Log in</button>
+              <button type="submit">Login</button>
               <button id="signup" onClick={() => navigate("/signup")}>
-                Sign up
+                {/* Sign up */}
+                Create Account
               </button>
             </form>
           </div>

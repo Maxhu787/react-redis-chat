@@ -2,25 +2,18 @@
   height: 100vh;
   margin: 0;
   color: #fff;
-  font-family: -apple-system,
-    system-ui,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Open Sans',
-    'Helvetica Neue',
-    sans-serif;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   background-image: url(../../../assets/images/2.jpg);
   background-size: cover;
-  
+
   .login {
     user-select: none;
     position: absolute;
     top: calc(50% - 75px);
-    left: calc(50% - 50px);
+    left: calc(50% - 10px);
+    // top: calc(50% - 75px);
+    // left: calc(50% - 50px);
     height: 150px;
     width: 350px;
     padding: 10px;
@@ -28,14 +21,16 @@
 
     .header {
       position: absolute;
-      top: calc(50% - 25px);
+      top: calc(50% - 15px);
       left: calc(50% - 435px);
+      // top: calc(50% - 25px);
+      // left: calc(50% - 435px);
     }
 
     .header div {
       float: left;
       color: #fff;
-      font-family: 'Exo', sans-serif;
+      font-family: "Exo", sans-serif;
       font-size: 50px;
       font-weight: 200;
     }
@@ -44,28 +39,28 @@
       color: #ffa500 !important;
     }
 
-    input[type=text] {
+    input[type="text"] {
       width: 265px;
       height: 45px;
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 2px;
       color: #fff;
-      font-family: 'Exo', sans-serif;
+      font-family: "Exo", sans-serif;
       font-size: 16px;
       font-weight: 400;
       padding: 4px 4px 4px 10px;
       border: 1px solid #ffa500;
     }
 
-    input[type=password] {
+    input[type="password"] {
       width: 265px;
       height: 45px;
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 2px;
       color: #fff;
-      font-family: 'Exo', sans-serif;
+      font-family: "Exo", sans-serif;
       font-size: 16px;
       font-weight: 400;
       padding: 4px 4px 4px 10px;
@@ -80,12 +75,12 @@
       cursor: pointer;
       border-radius: 2px;
       color: #fff;
-      font-family: 'Exo', sans-serif;
+      font-family: "Exo", sans-serif;
       font-size: 16px;
       font-weight: 400;
       padding: 6px;
       margin-top: 10px;
-      transition: all .2s ease-in;
+      transition: all 0.2s ease-in;
     }
 
     button:hover {
@@ -107,18 +102,18 @@
     }
 
     #signup:hover {
-      opacity: 0.8;
+      opacity: 0.5;
       background-color: transparent;
       border: 1px solid #fff;
       color: #fff;
     }
 
-    input[type=text]:focus {
+    input[type="text"]:focus {
       outline: none;
       border: 1px solid #ffa500;
     }
 
-    input[type=password]:focus {
+    input[type="password"]:focus {
       outline: none;
       border: 1px solid #ffa500;
     }

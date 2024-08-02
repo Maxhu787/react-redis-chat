@@ -17,16 +17,20 @@ import { useState } from "react";
 import { useCallback } from "react";
 import { FriendContext } from "../../pages/HomePage/";
 import { useContext } from "react";
+import { getThemeStyles } from "../colorTheme";
+import { ThemeContext } from "../ThemeContext";
 const Yup = require("yup");
 
 const AddFriendModal = ({ isOpen, onClose }) => {
   const [error, setError] = useState("");
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
   const closeModal = useCallback(() => {
     setError("");
     onClose();
   }, [onClose]);
   const { setFriendList } = useContext(FriendContext);
-  const bg = useColorModeValue("#fff", "#000");
+  const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
 
   return (
     <Modal isOpen={isOpen} onClose={closeModal} isCentered>
@@ -77,9 +81,9 @@ const AddFriendModal = ({ isOpen, onClose }) => {
             <ModalFooter>
               <Button
                 type="submit"
-                bg={"#258AEA"}
+                bg={theme.primaryDark}
                 borderRadius={"180px"}
-                color={"#fff"}
+                color={theme.lightText}
               >
                 Submit
               </Button>

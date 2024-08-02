@@ -2,14 +2,25 @@ import React, { useEffect, useContext, useState } from "react";
 import "./styles.scss";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { VStack, Heading, ButtonGroup, Button, Text } from "@chakra-ui/react";
+import {
+  VStack,
+  Heading,
+  ButtonGroup,
+  Button,
+  Text,
+  useColorModeValue,
+} from "@chakra-ui/react";
 import TextField from "../../../components/TextField";
 import ToggleColorMode from "../../../components/ToggleColorMode";
 import { useNavigate } from "react-router-dom";
 import { AccountContext } from "../../../components/AccountContext";
+import { getThemeStyles } from "../../../components/colorTheme";
 
 const SignupPage = () => {
   const navigate = useNavigate();
+  const theme = getThemeStyles("test");
+  const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const color = useColorModeValue(theme.darkText, theme.lightText);
   const { setUser } = useContext(AccountContext);
   const [error, setError] = useState(null);
   useEffect(() => {
@@ -19,7 +30,7 @@ const SignupPage = () => {
   return (
     <div className="signup-page">
       <ToggleColorMode />
-      <div className="form">
+      <VStack bg={bg} color={color} className="form">
         <Formik
           initialValues={{ username: "", password: "" }}
           validationSchema={Yup.object({
@@ -62,7 +73,6 @@ const SignupPage = () => {
                   navigate("/home");
                 }
               });
-            // alert(JSON.stringify(vals, null, 2));
           }}
         >
           <VStack
@@ -99,14 +109,18 @@ const SignupPage = () => {
               // helper="We dont store your password"
             />
             <ButtonGroup pt="1rem">
-              <Button colorScheme="messenger" type="submit">
+              <Button
+                bg={theme.primaryDark}
+                color={theme.lightText}
+                type="submit"
+              >
                 Sign up
               </Button>
-              <Button onClick={() => navigate("/")}>Log in</Button>
+              <Button onClick={() => navigate("/")}>Login</Button>
             </ButtonGroup>
           </VStack>
         </Formik>
-      </div>
+      </VStack>
     </div>
   );
 };

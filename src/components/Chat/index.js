@@ -8,25 +8,28 @@ import {
 } from "@chakra-ui/react";
 import { useContext, useEffect, useRef } from "react";
 import { FriendContext, MessagesContext } from "../../pages/HomePage";
+import { ThemeContext } from "../ThemeContext";
 import ChatBox from "../ChatBox";
+import { getThemeStyles } from "../../components/colorTheme";
 
 const Chat = ({ userid }) => {
   const { friendList } = useContext(FriendContext);
   const { messages } = useContext(MessagesContext);
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
   const bottomDiv = useRef(null);
-  const messageSentBg = useColorModeValue("#258AEA", "#258AEA");
-  const messageSentColor = useColorModeValue("#fff", "#fff");
+  const messageSentBg = useColorModeValue(theme.primaryDark, theme.primaryDark);
+  const messageSentColor = useColorModeValue(theme.lightText, theme.lightText);
   const messageReceiveBg = useColorModeValue(
-    "rgb(239, 239, 239)",
-    "rgb(38, 38, 38)",
+    theme.secondaryLight,
+    theme.secondaryDark,
   );
-  const messageReceiveColor = useColorModeValue("#000", "#fff");
-  const bg = useColorModeValue("#fff", "#000");
-  const borderColor = useColorModeValue(
-    "rgb(214, 214, 214)",
-    "rgb(34, 34, 34)",
+  const messageReceiveColor = useColorModeValue(
+    theme.darkText,
+    theme.lightText,
   );
-
+  const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useEffect(() => {
     const ele = document.querySelector("#test");
     if (ele) ele.scrollIntoView({ behavior: "smooth" });

@@ -4,19 +4,20 @@ import * as Yup from "yup";
 import socket from "../../socket";
 import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
+import { ThemeContext } from "../ThemeContext";
 // import ImageIcon from "@rsuite/icons/legacy/Image";
 import { ReactComponent as ImageLogo } from "../../assets/svg/img.svg";
 import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
+import { getThemeStyles } from "../colorTheme";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
-  const bg = useColorModeValue("#aaa", "#333");
-  const borderColor = useColorModeValue(
-    "rgb(214, 214, 214)",
-    "rgb(34, 34, 34)",
-  );
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
+  const bg = useColorModeValue(theme.lightInput, theme.darkInput);
+  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
 
   useEffect(() => {
     const handleKeyPress = (event) => {
@@ -59,8 +60,6 @@ const CustomInputComponent = (props) => {
       autoComplete="off"
       style={{
         width: "100%",
-        borderWidth: "1px",
-        borderColor: borderColor,
         background: bg,
         paddingTop: "12px",
         paddingBottom: "12px",
@@ -70,7 +69,7 @@ const CustomInputComponent = (props) => {
         fontSize: "16px",
         marginBottom: "16px",
         marginTop: "12px",
-        color: "#fff",
+        color: theme.lightText,
       }}
       type="text"
       {...props}
@@ -81,7 +80,9 @@ const CustomInputComponent = (props) => {
 const ChatBox = ({ userid }) => {
   const { setMessages } = useContext(MessagesContext);
   const [selectedImages, setSelectedImages] = useState([]);
-  const bg = useColorModeValue("#fff", "#000");
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
+  const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
   const handleImageUpload = (event) => {
     const files = Array.from(event.target.files);
     setSelectedImages((prevImages) => [...prevImages, ...files]);
@@ -158,8 +159,8 @@ const ChatBox = ({ userid }) => {
                 />
                 <Button
                   onClick={() => handleRemoveImage(index)}
-                  backgroundColor="#258AEA"
-                  color={"#fff"}
+                  backgroundColor={theme.primaryDark}
+                  color={theme.lightText}
                   w={"80px"}
                   fontWeight={400}
                   fontSize={"14px"}
@@ -183,19 +184,19 @@ const ChatBox = ({ userid }) => {
           />
           <Icon
             id="image-icon"
-            color="#fff"
+            color={theme.lightText}
             className="image-icon"
             as={ImageLogo}
           />
         </label>
         <Button
           type="submit"
-          bg={"#258AEA"}
+          bg={theme.primaryDark}
           borderRadius={"180px"}
           marginBottom={"5px"}
           marginLeft={"-90px"}
           height={"40px"}
-          color={"#fff"}
+          color={theme.lightText}
         >
           Send
         </Button>
