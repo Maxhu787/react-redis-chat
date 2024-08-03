@@ -4,5 +4,3 @@ CREATE TABLE users(
   passhash VARCHAR NOT NULL,
   userid VARCHAR NOT NULL UNIQUE
 );
-
-insert into users(username, passhash) VALUES ($1, $2)

@@ -8,6 +8,7 @@ fix cant send messages with . dots
 ```bash
 docker build -t g4o2/testapp:1.5 .
 docker run -p 4000:8080 b92216523488
+docker-compose up --build
 ```
 ```
 mongodb maxhu787 or790aEb4HGfRIoL

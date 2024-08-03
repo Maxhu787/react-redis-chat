@@ -104,7 +104,7 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
     return res.status(400).send('No image uploaded');
   }
   let filename = req.file.filename;
-  const url = "http://localhost:4000/image/"
+  const url = `http://localhost:${PORT}/image/`
   filename = url.concat(filename)
 
   data = {
@@ -114,9 +114,13 @@ app.post('/image', limiter, upload.single('image'), (req, res) => {
   res.send(JSON.stringify(data, null, 3));
 });
 
+app.use(express.static(path.join(__dirname, 'build')));
 app.get("/", (req, res) => {
-  res.json("hi");
+  // res.json("hi");
+  res.sendFile(path.join(__dirname, 'build', 'index.html'));
 })
+
+
 
 http.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
