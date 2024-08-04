@@ -12,18 +12,17 @@
 - add message editing
 - profile page
 - image storage do yourself
+- settings page theme preview
 - icons
 - more animations
 - add background image
-- fix scrollling to bottom!!! try get switch tab event --done
-- fix periods in message --fixed
-- add logout --done
-- add message animations done
-- add custom colors fix color in code --done
-
-look into logout (kinda not working)
-
-look at chat designs and redesign chat page
+- logout (kinda not working)
+- look at chat designs and redesign chat page
+- ~~fix scrollling to bottom!!! try get switch tab event~~
+- ~~fix periods in message~~
+- ~~add logout~~
+- ~~add message animations~~
+- ~~add custom colors fix color in code~~
 
 ```
 @Hu Kaixiang things I'm begging for:
@@ -77,8 +76,7 @@ async function checkIfImage(url) {
     </GridItem>
   </Grid>
 </FriendContext.Provider>;
-```
 
-HTTP request from 114.27.128.126 to https://d9cbbe982ade57254845419a6a72d3d2.serveo.net/
-HTTP request from 35.196.132.85 to https://d9cbbe982ade57254845419a6a72d3d2.serveo.net/
-HTTP request from 145.224.66.141 to https://d9cbbe982ade57254845419a6a72d3d2.serveo.net/
+--index.js;
+if (process.env.NODE_ENV !== "development") console.log = () => {};
+```
