@@ -67,11 +67,11 @@ export const themeStyles = {
     secondaryLight: "#ffe153",
     secondaryDark: "#c9a800", //f4cf12
     lightText: "#fff",
-    darkText: "#222",
+    darkText: "#333",
     lightBackground: "#f2aed2", //eac5d8
     darkBackground: "#8c5a75",
-    lightBorder: "#eee",
-    darkBorder: "#aaa",
+    lightBorder: "#d498b8",
+    darkBorder: "#7a4d66",
     lightInput: "#81ddee",
     darkInput: "#309cb0",
     // placeholderText: "#999",
