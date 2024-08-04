@@ -1,4 +1,4 @@
-const ImageLogo = (props) => {
+const ImageIcon = (props) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -16,4 +16,4 @@ const ImageLogo = (props) => {
   );
 };
 
-export default ImageLogo;
+export default ImageIcon;

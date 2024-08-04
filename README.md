@@ -18,6 +18,7 @@
 - add background image
 - logout (kinda not working)
 - look at chat designs and redesign chat page
+- add scroll to bottom btn
 - ~~fix scrollling to bottom!!! try get switch tab event~~
 - ~~fix periods in message~~
 - ~~add logout~~
