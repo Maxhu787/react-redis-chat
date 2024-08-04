@@ -2,40 +2,52 @@
   input[type="file"] {
     display: none;
   }
+  #emoji-icon-container {
+    position: absolute;
+    bottom: 18px;
+    left: 32px;
+    cursor: pointer;
+  }
+  #emoji-icon {
+    transition: all 0.15s ease-in-out;
+    height: 32px;
+    width: 32px;
+  }
+  #emoji-icon:hover {
+    opacity: 0.5;
+  }
 
   #image-icon {
-    transition: all 0.2s ease-in;
-    margin-left: -125px;
-    margin-top: 1px;
+    transition: all 0.1s ease-in-out;
+    position: absolute;
+    top: 23px;
+    right: 150px;
     height: 26px;
+    width: 26px;
+    cursor: pointer;
   }
   #image-icon:hover {
-    opacity: 0.6;
+    opacity: 0.5;
+  }
+
+  #gif-icon-container {
+    position: absolute;
+    cursor: pointer;
+    top: 18px;
+    right: 105px;
+  }
+  #gif-icon {
+    transition: all 0.15s ease-in-out;
+    height: 36px;
+    width: 36px;
+  }
+  #gif-icon:hover {
+    opacity: 0.5;
   }
 
   ::placeholder {
     color: #fff;
-    // #999
     opacity: 0.8;
-  }
-  .image-icon {
-    margin-left: 6px;
-    margin-right: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease-in-out;
-  }
-
-  .image-icon:hover {
-    color: #258aea;
-  }
-
-  .image-icon:active {
-    color: rgba(55, 151, 240, 0.664);
-  }
-
-  .image-icon {
-    height: 35px;
-    width: 35px;
   }
 
   .image-preview-container {
@@ -58,7 +70,6 @@
   .image-preview button {
     margin-top: 4px;
     padding: 12px;
-    // background-color: rgb(34, 34, 34);
     transition: all 0.15s ease-in-out;
     border-radius: 8px;
   }

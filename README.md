@@ -20,6 +20,8 @@
 - add animations --messages done
 - add custom colors fix color in code --done
 
+look into logout (kinda not working)
+
 look at chat designs and redesign chat page
 
 ```

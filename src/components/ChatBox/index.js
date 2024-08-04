@@ -1,12 +1,13 @@
-import { Button, HStack, /*Input*/ useColorModeValue } from "@chakra-ui/react";
+import { Button, HStack, useColorModeValue } from "@chakra-ui/react";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import socket from "../../socket";
 import { useContext } from "react";
 import { MessagesContext } from "../../pages/HomePage";
 import { ThemeContext } from "../ThemeContext";
-// import ImageIcon from "@rsuite/icons/legacy/Image";
-import { ReactComponent as ImageLogo } from "../../assets/svg/img.svg";
+import ImageIcon from "../../assets/svg/ImageIcon";
+import EmojiIcon from "../../assets/svg/EmojiIcon";
+import GifIcon from "../../assets/svg/GifIcon";
 import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
@@ -17,7 +18,6 @@ const CustomInputComponent = (props) => {
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightInput, theme.darkInput);
-  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
 
   useEffect(() => {
     const handleKeyPress = (event) => {
@@ -63,7 +63,7 @@ const CustomInputComponent = (props) => {
         background: bg,
         paddingTop: "12px",
         paddingBottom: "12px",
-        paddingLeft: "18px",
+        paddingLeft: "50px",
         paddingRight: "12px",
         borderRadius: "120px",
         fontSize: "16px",
@@ -143,7 +143,15 @@ const ChatBox = ({ userid }) => {
         }
       }}
     >
-      <HStack bg={bg} className="chat-box" as={Form} w="100%" px="1.4rem">
+      <HStack
+        position={"relative"}
+        bg={bg}
+        className="chat-box"
+        as={Form}
+        w="100%"
+        px="1.4rem"
+        display={"inline-block"}
+      >
         {typeof selectedImages !== "undefined" && selectedImages.length > 0 && (
           <div className="image-preview-container" style={{ background: bg }}>
             {selectedImages.map((image, index) => (
@@ -167,13 +175,17 @@ const ChatBox = ({ userid }) => {
                 >
                   Remove
                 </Button>
-                {/* <button onClick={() => handleRemoveImage(index)}>Remove</button> */}
               </div>
             ))}
           </div>
         )}
+        <label>
+          <button id="emoji-icon-container" onClick={() => alert("hello")}>
+            <Icon id="emoji-icon" color={theme.lightText} as={EmojiIcon} />
+          </button>
+        </label>
         <Field name="message" as={CustomInputComponent} />
-        <label for="image-upload" className="image-upload-button">
+        <label htmlFor="image-upload">
           <input
             id="image-upload"
             name="image"
@@ -186,15 +198,21 @@ const ChatBox = ({ userid }) => {
             id="image-icon"
             color={theme.lightText}
             className="image-icon"
-            as={ImageLogo}
+            as={ImageIcon}
           />
+        </label>
+        <label>
+          <button id="gif-icon-container" onClick={() => alert("hello")}>
+            <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
+          </button>
         </label>
         <Button
           type="submit"
           bg={theme.primaryDark}
           borderRadius={"180px"}
-          marginBottom={"5px"}
-          marginLeft={"-90px"}
+          position={"absolute"}
+          right={"27px"}
+          top={"16px"}
           height={"40px"}
           color={theme.lightText}
         >
