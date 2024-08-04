@@ -13,7 +13,7 @@ import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
 
-const Chat = ({ userid }) => {
+const Chat = ({ userid, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
   const { messages } = useContext(MessagesContext);
   const { currentTheme } = useContext(ThemeContext);
@@ -40,6 +40,12 @@ const Chat = ({ userid }) => {
     bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
     // essential or else the other tabs when sending message wont scroll
   }, [messages, friendList]);
+
+  useEffect(() => {
+    const ele = document.querySelector("#test");
+    if (ele) ele.scrollIntoView();
+  }, [tabIndex]);
+
   /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;

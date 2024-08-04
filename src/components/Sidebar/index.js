@@ -4,8 +4,8 @@ import {
   VStack,
   Heading,
   Button,
-  TabList,
   Tab,
+  TabList,
   Text,
   Circle,
   Divider,
@@ -28,7 +28,6 @@ const Sidebar = () => {
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
-
   const navigate = useNavigate();
 
   const bg = (connected) => {

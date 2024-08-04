@@ -180,7 +180,7 @@ const ChatBox = ({ userid }) => {
           </div>
         )}
         <label>
-          <button id="emoji-icon-container" onClick={() => alert("hello")}>
+          <button id="emoji-icon-container">
             <Icon id="emoji-icon" color={theme.lightText} as={EmojiIcon} />
           </button>
         </label>
@@ -202,7 +202,7 @@ const ChatBox = ({ userid }) => {
           />
         </label>
         <label>
-          <button id="gif-icon-container" onClick={() => alert("hello")}>
+          <button id="gif-icon-container">
             <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
           </button>
         </label>

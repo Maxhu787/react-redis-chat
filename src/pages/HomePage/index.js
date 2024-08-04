@@ -44,7 +44,10 @@ const HomePage = () => {
         </GridItem>
         <GridItem colSpan={7} height={"100vh"} maxHeight="100vh">
           <MessagesContext.Provider value={{ messages, setMessages }}>
-            <Chat userid={friendList[friendIndex]?.userid} />
+            <Chat
+              tabIndex={friendIndex}
+              userid={friendList[friendIndex]?.userid}
+            />
           </MessagesContext.Provider>
         </GridItem>
       </Grid>
