@@ -25,6 +25,8 @@
 - ~~add message animations~~
 - ~~add custom colors fix color in code~~
 
+add back to home page arrow to settings page
+
 ```
 @Hu Kaixiang things I'm begging for:
 http api (like example.com/api/send/username/password/message)
