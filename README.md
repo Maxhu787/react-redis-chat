@@ -5,7 +5,6 @@
 - add status message online status
 - add idle status
   https://idletimer.dev/docs/features/activity-detection
-- fix scrollling to bottom!!! try get switch tab event
 - add typing status
 - hide nav button
 - add groups
@@ -14,10 +13,12 @@
 - profile page
 - image storage do yourself
 - icons
+- more animations
 - add background image
+- fix scrollling to bottom!!! try get switch tab event --done
 - fix periods in message --fixed
 - add logout --done
-- add animations --messages done
+- add message animations done
 - add custom colors fix color in code --done
 
 look into logout (kinda not working)

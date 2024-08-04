@@ -63,7 +63,7 @@ const CustomInputComponent = (props) => {
         background: bg,
         paddingTop: "12px",
         paddingBottom: "12px",
-        paddingLeft: "50px",
+        paddingLeft: "48px",
         paddingRight: "12px",
         borderRadius: "120px",
         fontSize: "16px",
@@ -211,7 +211,7 @@ const ChatBox = ({ userid }) => {
           bg={theme.primaryDark}
           borderRadius={"180px"}
           position={"absolute"}
-          right={"27px"}
+          right={"26px"}
           top={"16px"}
           height={"40px"}
           color={theme.lightText}
