@@ -33,6 +33,8 @@ images (URL or upload to external site like ibb.co)
 custom colours
 
 These are just suggestions and you don't have to do anything
+
+@Hu Kaixiang i have sugestion, can you add @ing people in g4o2 chat and also show unread messages in webpage title like discord does
 --python
 ```
 

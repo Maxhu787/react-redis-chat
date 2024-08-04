@@ -1,9 +1,10 @@
 import { useContext, useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import HomePage from "./HomePage";
 import LoginPage from "./Account/LoginPage";
 import SignupPage from "./Account/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
+import SettingsPage from "./SettingsPage";
 import { AccountContext } from "../components/AccountContext";
 import LoadingScreen from "../components/LoadingScreen";
 
@@ -24,12 +25,18 @@ const Views = () => {
     <LoadingScreen />
   ) : (
     <Routes>
-      <Route path="/" exact element={<LoginPage />}></Route>
-      <Route path="/signup" exact element={<SignupPage />}></Route>
+      <Route
+        path="/"
+        element={
+          user.loggedIn ? <Navigate to="/home" replace={true} /> : <LoginPage />
+        }
+      ></Route>
+      <Route path="/signup" element={<SignupPage />}></Route>
       <Route element={<PrivateRoutes />}>
-        <Route path="/home" exact element={<HomePage />}></Route>
+        <Route path="/home" element={<HomePage />}></Route>
+        <Route path="/settings" element={<SettingsPage />}></Route>
       </Route>
-      <Route path="*" exact element={<LoginPage />}></Route>
+      <Route path="*" element={<LoginPage />}></Route>
     </Routes>
   );
 };

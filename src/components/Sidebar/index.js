@@ -7,12 +7,13 @@ import {
   Tab,
   TabList,
   Text,
-  Circle,
   Divider,
   useDisclosure,
   useColorModeValue,
   Icon,
   Link,
+  AvatarBadge,
+  Avatar,
 } from "@chakra-ui/react";
 import { React, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
@@ -22,7 +23,8 @@ import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
 import { useNavigate } from "react-router-dom";
 import { getThemeStyles } from "../colorTheme";
-import UserIcon from "../../assets/svg/UserIcon";
+// import UserIcon from "../../assets/svg/UserIcon";
+import { SettingsIcon } from "@chakra-ui/icons";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
@@ -118,18 +120,10 @@ const Sidebar = () => {
                 as={Tab}
                 key={`friend:${friend}`}
               >
-                <Link style={{ position: "relative" }}>
-                  <Icon height={"30px"} width={"30px"} as={UserIcon} />
-                  <Circle
-                    style={{
-                      position: "absolute",
-                      bottom: "7px",
-                      right: "1px",
-                    }}
-                    bg={bg(friend.connected)}
-                    w="9px"
-                    h="9px"
-                  />
+                <Link href="https://chakra-ui.com" isExternal>
+                  <Avatar size={"sm"}>
+                    <AvatarBadge boxSize="1.25em" bg={bg(friend.connected)} />
+                  </Avatar>
                 </Link>
                 <Text>{friend.username}</Text>
               </HStack>
@@ -145,6 +139,14 @@ const Sidebar = () => {
           w="100%"
         >
           <Heading size="sm">TCSN • infdev</Heading>
+          <Button
+            onClick={() => {
+              navigate("/settings");
+            }}
+            p={"2px"}
+          >
+            <Icon height={"22px"} width={"22px"} as={SettingsIcon} />
+          </Button>
           <Button
             backgroundColor={theme.primaryDark}
             color={theme.lightText}

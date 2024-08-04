@@ -38,6 +38,7 @@ const Chat = ({ userid, tabIndex }) => {
 
   useEffect(() => {
     bottomDiv.current?.scrollIntoView({ behavior: "smooth" });
+    console.log(messages);
     // essential or else the other tabs when sending message wont scroll
   }, [messages, friendList]);
 

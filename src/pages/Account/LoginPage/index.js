@@ -6,11 +6,15 @@ import { useNavigate } from "react-router-dom";
 import { AccountContext } from "../../../components/AccountContext";
 
 const LoginPage = () => {
-  const { setUser } = useContext(AccountContext);
-  const navigate = useNavigate();
+  const { user, setUser } = useContext(AccountContext);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
   useEffect(() => {
     document.title = "Login • TCSN";
+
+    if (user.loggedIn === true) {
+      navigate("/home");
+    }
   }, []);
 
   return (
@@ -23,7 +27,6 @@ const LoginPage = () => {
         })}
         onSubmit={(values, actions) => {
           const vals = { ...values };
-          // localStorage.setItem("username", values["username"])
           actions.resetForm();
           fetch("http://localhost:4000/auth/login", {
             method: "POST",

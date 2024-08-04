@@ -61,7 +61,7 @@ export const themeStyles = {
     darkInput: "#a14038",
     // placeholderText: "#999",
   },
-  gf: {
+  "light blue": {
     primaryLight: "#00d6ff",
     primaryDark: "#00d6ff",
     secondaryLight: "#ffe153",
@@ -81,3 +81,11 @@ export const themeStyles = {
 export const getThemeStyles = (theme) => {
   return themeStyles[theme] || themeStyles.default;
 };
+
+export const themeStylesList = [
+  "default",
+  "red",
+  "pink",
+  "orange",
+  "light blue",
+];

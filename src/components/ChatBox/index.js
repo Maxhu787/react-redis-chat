@@ -64,7 +64,7 @@ const CustomInputComponent = (props) => {
         paddingTop: "12px",
         paddingBottom: "12px",
         paddingLeft: "48px",
-        paddingRight: "12px",
+        paddingRight: "175px",
         borderRadius: "120px",
         fontSize: "16px",
         marginBottom: "16px",

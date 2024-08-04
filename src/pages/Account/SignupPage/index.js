@@ -21,10 +21,13 @@ const SignupPage = () => {
   const theme = getThemeStyles("test");
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
   const color = useColorModeValue(theme.darkText, theme.lightText);
-  const { setUser } = useContext(AccountContext);
+  const { user, setUser } = useContext(AccountContext);
   const [error, setError] = useState(null);
   useEffect(() => {
     document.title = "Sign up • TCSN";
+    if (user.loggedIn === true) {
+      navigate("/home");
+    }
   }, []);
 
   return (

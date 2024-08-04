@@ -1,16 +1,6 @@
 import React, { useEffect, createContext, useState, useContext } from "react";
 import "./styles.scss";
-import {
-  Flex,
-  Box,
-  Center,
-  Square,
-  Text,
-  Grid,
-  GridItem,
-  Tabs,
-  useColorModeValue,
-} from "@chakra-ui/react";
+import { Flex, Box, Tabs, useColorModeValue } from "@chakra-ui/react";
 import Sidebar from "../../components/Sidebar";
 import Chat from "../../components/Chat";
 import useSocketSetup from "./useSocketSetup";
