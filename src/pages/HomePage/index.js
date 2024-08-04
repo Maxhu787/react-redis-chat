@@ -1,6 +1,16 @@
 import React, { useEffect, createContext, useState, useContext } from "react";
 import "./styles.scss";
-import { Grid, GridItem, Tabs, useColorModeValue } from "@chakra-ui/react";
+import {
+  Flex,
+  Box,
+  Center,
+  Square,
+  Text,
+  Grid,
+  GridItem,
+  Tabs,
+  useColorModeValue,
+} from "@chakra-ui/react";
 import Sidebar from "../../components/Sidebar";
 import Chat from "../../components/Chat";
 import useSocketSetup from "./useSocketSetup";
@@ -25,32 +35,30 @@ const HomePage = () => {
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
-      <Grid
-        templateColumns="repeat(10, 1fr)"
-        // templateColumns={"300px 1fr"}
+      <Flex
         h="100vh"
         as={Tabs}
         bg={theme.primaryLight}
         onChange={(index) => setFriendIndex(index)}
       >
-        <GridItem
-          // w="300px"
+        <Box
+          w="300px"
           colSpan={3}
           bg={bg}
           border="2px solid"
           borderColor={borderColor}
         >
           <Sidebar />
-        </GridItem>
-        <GridItem colSpan={7} height={"100vh"} maxHeight="100vh">
+        </Box>
+        <Box flex="1">
           <MessagesContext.Provider value={{ messages, setMessages }}>
             <Chat
               tabIndex={friendIndex}
               userid={friendList[friendIndex]?.userid}
             />
-          </MessagesContext.Provider>
-        </GridItem>
-      </Grid>
+          </MessagesContext.Provider>{" "}
+        </Box>
+      </Flex>
     </FriendContext.Provider>
   );
 };

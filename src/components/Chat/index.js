@@ -107,7 +107,8 @@ const Chat = ({ userid, tabIndex }) => {
                 return (
                   <Text
                     key={`msg:${friend.username}.${index}`}
-                    maxW="50%"
+                    maxW="30vw"
+                    // maxW={"50%"}
                     fontSize="15px"
                     as={motion.div}
                     initial={{ opacity: 0, y: 20 }}
