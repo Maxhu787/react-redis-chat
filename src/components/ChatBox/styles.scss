@@ -21,7 +21,7 @@
     transition: all 0.1s ease-in-out;
     position: absolute;
     top: 23px;
-    right: 150px;
+    right: 160px;
     height: 26px;
     width: 26px;
     cursor: pointer;
@@ -34,7 +34,7 @@
     position: absolute;
     cursor: pointer;
     top: 18px;
-    right: 105px;
+    right: 110px;
   }
   #gif-icon {
     transition: all 0.15s ease-in-out;
@@ -54,7 +54,7 @@
     display: flex;
     position: absolute;
     width: 50vw;
-    margin-bottom: 170px;
+    bottom: 75px;
     overflow-x: scroll;
     gap: 4px;
     padding: 5px;
