@@ -3,7 +3,6 @@ import {
   useColorModeValue,
   HStack,
   VStack,
-  Heading,
   Divider,
   IconButton,
   Avatar,
@@ -55,13 +54,7 @@ const ProfilePage = () => {
       });
   }, [username]);
   return !error ? (
-    <VStack
-      bg={bg}
-      h={"100vh"}
-      borderRadius={"12px"}
-      // p={"20px"}
-      className="profile-page"
-    >
+    <VStack bg={bg} h={"100vh"} borderRadius={"12px"} className="profile-page">
       <HStack w={"100%"} p={"40px 40px 0px 40px"}>
         <IconButton
           onClick={() => {

@@ -2,12 +2,12 @@
 
 ## Things to add
 
+- add group chats
 - add status message online status
 - add idle status
   https://idletimer.dev/docs/features/activity-detection
 - add typing status
 - hide nav button
-- add groups
 - add a main general chat
 - add message editing
 - profile page
@@ -22,6 +22,7 @@
 - fix when going back to home from settings messages not automaticly loading
 - fetch url see if returns image and then display it
 - add options to disable animations
+- add edit bio in settings add tabs to the left
 - ~~settings page theme preview~~
 - ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~
 - ~~fix periods in message~~
