@@ -8,13 +8,18 @@ import {
   IconButton,
   Avatar,
   Button,
+  Link,
 } from "@chakra-ui/react";
 import React, { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../../components/ThemeContext";
 import { getThemeStyles } from "../../components/colorTheme";
 import { ArrowBackIcon } from "@chakra-ui/icons";
-import { useParams, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import {
+  Link as ReactRouterLink,
+  useParams,
+  useNavigate,
+} from "react-router-dom";
+// import { motion } from "framer-motion";
 
 const ProfilePage = () => {
   const { currentTheme } = useContext(ThemeContext);
@@ -24,6 +29,7 @@ const ProfilePage = () => {
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   const { username } = useParams();
   const [data, setData] = useState();
+  const [error, setError] = useState(false);
   useEffect(() => {
     fetch(`http://localhost:4000/api/user/${username}`, {
       method: "GET",
@@ -43,9 +49,12 @@ const ProfilePage = () => {
       })
       .then((data) => {
         setData(data);
+        if (data["responce"] === false) {
+          setError(true);
+        }
       });
   }, [username]);
-  return (
+  return !error ? (
     <VStack
       bg={bg}
       h={"100vh"}
@@ -91,7 +100,45 @@ const ProfilePage = () => {
         </VStack>
       </HStack>
       <Divider />
-      <Text>{JSON.stringify(data)}</Text>
+      <VStack>
+        {/* <Text>{JSON.stringify(data)}</Text> */}
+        <Text>hi</Text>
+      </VStack>
+    </VStack>
+  ) : (
+    <VStack
+      bg={bg}
+      h={"100vh"}
+      borderRadius={"12px"}
+      // p={"20px"}
+      className="profile-page"
+    >
+      <HStack w={"100%"} p={"40px 40px 0px 40px"}>
+        <IconButton
+          onClick={() => {
+            navigate("/home");
+          }}
+          bg={theme.primaryDark}
+          aria-label="Search database"
+          borderRadius={"30px"}
+          icon={<ArrowBackIcon />}
+        />
+      </HStack>
+      <VStack>
+        {/* <Text>{JSON.stringify(data)}</Text> */}
+        <Text fontSize={"28px"}>
+          The page you were looking for doesn't seem to exist
+        </Text>
+        <Divider />
+        <Link
+          color={theme.primaryDark}
+          fontSize={"24px"}
+          as={ReactRouterLink}
+          to={`/`}
+        >
+          Back to home
+        </Link>
+      </VStack>
     </VStack>
   );
 };

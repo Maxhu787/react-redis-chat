@@ -65,11 +65,10 @@ const SettingsPage = () => {
 
   return (
     <Container
-      // h={"100vh"}
+      h={"100vh"}
       bg={bg}
-      marginTop={"24px"}
       borderRadius={"12px"}
-      p={"20px"}
+      p={"50px 20px 20px 20px"}
       className="settings-page"
       border={"solid 2px"}
       borderColor={borderColor}

@@ -86,10 +86,10 @@ router.get("/user/:username", rateLimiter(60, 100, "fuck off"), async (req, res)
 
   if (existingUser.rowCount === 0) {
     res.setHeader('Content-Type', 'application/json');
-    res.send(JSON.stringify("user doesnt exist", null, 3));
+    res.send(JSON.stringify({responce: false}, null, 3));
   } else {
     res.setHeader('Content-Type', 'application/json');
-    res.send(JSON.stringify(existingUser['rows'], null, 3));
+    res.send(JSON.stringify({responce: existingUser}, null, 3));
   }
 })
 
