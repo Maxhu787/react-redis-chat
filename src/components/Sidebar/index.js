@@ -26,7 +26,25 @@ import { getThemeStyles } from "../colorTheme";
 // import UserIcon from "../../assets/svg/UserIcon";
 import { SettingsIcon } from "@chakra-ui/icons";
 import { motion } from "framer-motion";
+const container = {
+  hidden: { opacity: 1, scale: 0 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      delayChildren: 0.3,
+      staggerChildren: 0.2,
+    },
+  },
+};
 
+const item = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+  },
+};
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { user } = useContext(AccountContext);
@@ -114,23 +132,35 @@ const Sidebar = () => {
               </button>
             </>
           ) : (
-            friendList.map((friend) => (
-              <HStack
-                padding={"12px"}
-                w="100%"
-                as={Tab}
-                key={`friend:${friend}`}
-              >
-                {/* <motion.div> */}
-                <Link href="https://github.com/maxhu787" isExternal>
-                  <Avatar size={"sm"}>
-                    <AvatarBadge boxSize="1.25em" bg={bg(friend.connected)} />
-                  </Avatar>
-                </Link>
-                <Text>{friend.username}</Text>
-                {/* </motion.div> */}
-              </HStack>
-            ))
+            <motion.div
+              style={{ width: "100%" }}
+              variants={container}
+              initial="hidden"
+              animate="visible"
+            >
+              {friendList.map((friend) => (
+                <HStack
+                  padding={"12px"}
+                  w="100%"
+                  as={Tab}
+                  key={`friend:${friend}`}
+                >
+                  <motion.div variants={item}>
+                    <HStack>
+                      <Link href="https://github.com/maxhu787" isExternal>
+                        <Avatar size={"sm"}>
+                          <AvatarBadge
+                            boxSize="1.25em"
+                            bg={bg(friend.connected)}
+                          />
+                        </Avatar>
+                      </Link>
+                      <Text>{friend.username}</Text>
+                    </HStack>
+                  </motion.div>
+                </HStack>
+              ))}
+            </motion.div>
           )}
         </VStack>
         <HStack
