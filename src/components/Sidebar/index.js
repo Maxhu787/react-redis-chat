@@ -53,7 +53,6 @@ const Sidebar = () => {
   const theme = getThemeStyles(currentTheme);
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   const navigate = useNavigate();
-  const textColor = useColorModeValue(theme.darkText, theme.lightText);
 
   const bg = (connected) => {
     let color = "";

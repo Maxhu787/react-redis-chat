@@ -10,7 +10,7 @@ import LoadingScreen from "../components/LoadingScreen";
 
 const Views = () => {
   const { user } = useContext(AccountContext);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (user.loggedIn !== null) {
