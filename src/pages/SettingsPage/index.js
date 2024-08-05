@@ -10,6 +10,7 @@ import {
   Container,
   Divider,
   IconButton,
+  TabIndicator,
 } from "@chakra-ui/react";
 import React, { useContext } from "react";
 import { ThemeContext } from "../../components/ThemeContext";
@@ -81,6 +82,7 @@ const SettingsPage = () => {
           setCurrentTheme(themeStylesList[index]);
           localStorage.setItem("localTheme", themeStylesList[index]);
         }}
+        variant={"unstyled"}
         isFitted
         index={themeStylesList.indexOf(currentTheme)}
       >
@@ -170,6 +172,12 @@ const SettingsPage = () => {
             </HStack>
           ))}
         </HStack>
+        <TabIndicator
+          mt="-1.5px"
+          height="2px"
+          bg={theme.primaryDark}
+          borderRadius="1px"
+        />
       </Tabs>
     </Container>
   );
