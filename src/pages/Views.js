@@ -41,7 +41,7 @@ const Views = () => {
         <Route path="/home" element={<HomePage />}></Route>
       </Route>
       <Route path="/settings" element={<SettingsPage />} />
-      <Route path=":userid" element={<ProfilePage />}></Route>
+      <Route path=":username" element={<ProfilePage />}></Route>
     </Routes>
   );
 };

@@ -18,8 +18,10 @@
 - logout (kinda not working)
 - look at chat designs and redesign chat page
 - add scroll to bottom btn
-- add last online timestamp
+- add last online timestamp if not found then show offline
 - fix when going back to home from settings messages not automaticly loading
+- fetch url see if returns image and then display it
+- add options to disable animations
 - ~~settings page theme preview~~
 - ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~
 - ~~fix periods in message~~

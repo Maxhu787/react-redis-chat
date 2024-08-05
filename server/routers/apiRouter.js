@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const rateLimiter = require('../controllers/express/rateLimiter');
 const redisClient = require('../config/redis')
+const pool = require("../config/db")
 
 router.get("/", rateLimiter(60, 100, "fuck off"), (req, res) => {
   data = { 
@@ -75,6 +76,21 @@ router.get("/users", rateLimiter(60, 100, "fuck off"), (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.send(JSON.stringify(users, null, 3));
   });
+})
+
+router.get("/user/:username", rateLimiter(60, 100, "fuck off"), async (req, res) => {
+    const existingUser = await pool.query(
+    "SELECT username, userid from users WHERE username=$1",
+    [req.params.username]
+  );
+
+  if (existingUser.rowCount === 0) {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(JSON.stringify("user doesnt exist", null, 3));
+  } else {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(JSON.stringify(existingUser['rows'], null, 3));
+  }
 })
 
 module.exports = router;

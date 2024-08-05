@@ -21,7 +21,7 @@ import { AccountContext } from "../../components/AccountContext";
 import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
 import socket from "../../socket";
-import { useNavigate } from "react-router-dom";
+import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
 import { getThemeStyles } from "../colorTheme";
 // import UserIcon from "../../assets/svg/UserIcon";
 import { SettingsIcon } from "@chakra-ui/icons";
@@ -152,7 +152,7 @@ const Sidebar = () => {
                 >
                   <motion.div variants={item}>
                     <HStack>
-                      <Link href="https://github.com/maxhu787" isExternal>
+                      <Link as={ReactRouterLink} to={`/${friend.username}`}>
                         <Avatar size={"sm"}>
                           <AvatarBadge
                             boxSize="1.25em"
@@ -177,7 +177,7 @@ const Sidebar = () => {
           p={"20px"}
         >
           <HStack>
-            <Link href="https://github.com/maxhu787" isExternal>
+            <Link as={ReactRouterLink} to={`/${user.username}`}>
               <Avatar size={"sm"}>
                 <AvatarBadge boxSize="1.25em" bg="green.500" />
               </Avatar>

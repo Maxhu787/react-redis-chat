@@ -46,20 +46,27 @@ const Chat = ({ userid, tabIndex }) => {
     if (ele) ele.scrollIntoView();
   }, [tabIndex]);
 
-  /*
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
 
     return textParts.map((part, index) => {
       if (part.match(imageUrlRegex)) {
-        return <a href={part} target="_blank" rel="noreferrer noopener"><img key={index} src={part} alt="Uploaded" /></a>;
+        return (
+          <a href={part} target="_blank" rel="noreferrer noopener">
+            <img
+              style={{ borderRadius: "12px", margin: "6px 0px 5px 0px" }}
+              key={index}
+              src={part}
+              alt="Uploaded"
+            />
+          </a>
+        );
       } else {
         return <span key={index}>{part}</span>;
       }
     });
-  }
-  */
+  };
 
   return friendList.length > 0 ? (
     <VStack bg={bg} spacing={0} h="100%" justify="end">
@@ -158,7 +165,8 @@ const Chat = ({ userid, tabIndex }) => {
                         : "0 auto 0 0 !important"
                     }
                   >
-                    {message.content}
+                    {/* {message.content} */}
+                    {renderMessageTextWithImages(message.content)}
                   </Text>
                 );
               })}
