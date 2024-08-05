@@ -20,4 +20,5 @@ root.render(
   </React.StrictMode>,
 );
 
+// console.log = () => {}; disable console log
 reportWebVitals();

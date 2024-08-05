@@ -26,8 +26,7 @@
 - ~~add logout~~
 - ~~add message animations~~
 - ~~add custom colors fix color in code~~
-
-add back to home page arrow to settings page
+- ~~add back arrow settings page~~
 
 ```
 @Hu Kaixiang things I'm begging for:
@@ -37,12 +36,9 @@ images (URL or upload to external site like ibb.co)
 custom colours
 
 These are just suggestions and you don't have to do anything
-
+--pys
 @Hu Kaixiang i have sugestion, can you add @ing people in g4o2 chat and also show unread messages in webpage title like discord does
---python
-```
-
-```
+--pys
 send messages annimations 😒
 making it slide up and appear isnt that hard
 pleaseeee
@@ -72,18 +68,61 @@ async function checkIfImage(url) {
     return false;
   }
 }
-
-<FriendContext.Provider value={{ friendList, setFriendList }}>
-  <Grid templateColumns="repeat(10, 1fr)" h="100vh" as={Tabs}>
-    <GridItem colSpan="3" borderRight="1px solid gray">
-      <Sidebar />
-    </GridItem>
-    <GridItem colSpan="7">
-      <Chat />
-    </GridItem>
-  </Grid>
-</FriendContext.Provider>;
-
---index.js;
+//index.js;
 if (process.env.NODE_ENV !== "development") console.log = () => {};
+```
+
+```
+groupchat
+friends:user_name
+gc:hash returns list of users
+lpush group:g4o2 user.da044ff7-d891-4e3a-881e-1b3321c5392d g4o3.4103ac61-f597-4f4e-bdf6-ecb78cea80b1
+
+from user1 to user2,3
+in handle message send:
+const memeberList = await redisClient.lrange(
+`gc:$groupchat-hash`,
+0,
+-1
+);
+
+    const messageString = [
+      message.to,==gc_hash //gc:hash returns list of users
+      message.from, socket.user.userid
+      message.content.trim()
+    ].join("\u0007");
+
+    await redisClient.lpush(`chat:${memeberlist[0]}`, messageString);
+    await redisClient.lpush(`chat:${memeberlist[1]}`, messageString);
+    await redisClient.lpush(`chat:${message.from}`, messageString);
+
+    stored this way so when user deletes account or something its easier to delete the messages they sent
+
+frontend:
+grouplist.map [grouphash1,grouphash2,grouphash3]
+
+
+{
+  [
+    to: gc:hash
+    from: user1
+    msg: msg
+  ],
+  [
+    to: gc:hash
+    from: user3
+    msg: msg
+  ],
+  [
+    to: gc:hash
+    from: user2
+    msg: msg
+  ]
+}
+msgs.map(msg) =>
+msg.from === session.user ? bg == primary : sec
+
+groups:g4o2 => returns array with group hashes inside
+group:hash => returns members
+search for message.from or message.to equals gruop hash in chat:g4o2
 ```
