@@ -64,6 +64,7 @@ const SettingsPage = () => {
       <Tabs
         onChange={(index) => setCurrentTheme(themeStylesList[index])}
         isFitted
+        index={themeStylesList.indexOf(currentTheme)}
       >
         <VStack borderRadius={"18px"} bg={bg} p={"20px"} flexDir="column">
           {messages

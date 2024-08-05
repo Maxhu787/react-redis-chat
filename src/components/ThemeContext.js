@@ -1,10 +1,8 @@
-import { createContext, useState } from "react";
+import { createContext } from "react";
 
 export const ThemeContext = createContext();
 
-const ColorContext = ({ children }) => {
-  const [currentTheme, setCurrentTheme] = useState("default");
-
+const ColorContext = ({ children, currentTheme, setCurrentTheme }) => {
   return (
     <ThemeContext.Provider value={{ currentTheme, setCurrentTheme }}>
       {children}
