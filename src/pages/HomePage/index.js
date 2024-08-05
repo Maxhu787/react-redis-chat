@@ -20,7 +20,7 @@ const HomePage = () => {
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useSocketSetup(setFriendList, setMessages);
   useEffect(() => {
-    document.title = "TCSN";
+    document.title = "(8) TCSN";
   }, []);
 
   return (
