@@ -28,6 +28,7 @@ const HomePage = () => {
       <Flex
         h="100vh"
         as={Tabs}
+        // variant="unstyled"
         isLazy={true}
         bg={theme.primaryLight}
         onChange={(index) => setFriendIndex(index)}
