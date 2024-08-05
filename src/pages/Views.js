@@ -5,8 +5,13 @@ import LoginPage from "./Account/LoginPage";
 import SignupPage from "./Account/SignupPage";
 import PrivateRoutes from "./PrivateRoutes";
 import SettingsPage from "./SettingsPage";
+import ProfilePage from "./ProfilePage";
 import { AccountContext } from "../components/AccountContext";
 import LoadingScreen from "../components/LoadingScreen";
+
+const Test = () => {
+  return <div>hi</div>;
+};
 
 const Views = () => {
   const { user } = useContext(AccountContext);
@@ -16,7 +21,7 @@ const Views = () => {
     if (user.loggedIn !== null) {
       const timer = setTimeout(() => {
         setIsLoading(false);
-      }, 3000); //3000
+      }, 3000);
       return () => clearTimeout(timer);
     }
   }, [user.loggedIn]);
@@ -34,9 +39,9 @@ const Views = () => {
       <Route path="/signup" element={<SignupPage />}></Route>
       <Route element={<PrivateRoutes />}>
         <Route path="/home" element={<HomePage />}></Route>
-        <Route path="/settings" element={<SettingsPage />}></Route>
       </Route>
-      <Route path="*" element={<LoginPage />}></Route>
+      <Route path="/settings" element={<SettingsPage />} />
+      <Route path=":userid" element={<ProfilePage />}></Route>
     </Routes>
   );
 };
