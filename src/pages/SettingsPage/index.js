@@ -33,6 +33,7 @@ const SettingsPage = () => {
   );
   const navigate = useNavigate();
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
 
   const messages = [
     {
@@ -63,7 +64,16 @@ const SettingsPage = () => {
   ];
 
   return (
-    <Container marginTop={"12px"} p={"20px"} className="settings-page">
+    <Container
+      // h={"100vh"}
+      bg={bg}
+      marginTop={"24px"}
+      borderRadius={"12px"}
+      p={"20px"}
+      className="settings-page"
+      border={"solid 2px"}
+      borderColor={borderColor}
+    >
       <HStack>
         <IconButton
           onClick={() => {
