@@ -16,7 +16,7 @@ const Views = () => {
     if (user.loggedIn !== null) {
       const timer = setTimeout(() => {
         setIsLoading(false);
-      }, 0); //3000
+      }, 3000); //3000
       return () => clearTimeout(timer);
     }
   }, [user.loggedIn]);
