@@ -77,7 +77,10 @@ const SettingsPage = () => {
       </HStack>
       <Divider />
       <Tabs
-        onChange={(index) => setCurrentTheme(themeStylesList[index])}
+        onChange={(index) => {
+          setCurrentTheme(themeStylesList[index]);
+          localStorage.setItem("localTheme", themeStylesList[index]);
+        }}
         isFitted
         index={themeStylesList.indexOf(currentTheme)}
       >

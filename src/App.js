@@ -6,7 +6,8 @@ import Views from "./pages/Views";
 import { useState } from "react";
 
 function App() {
-  const [currentTheme, setCurrentTheme] = useState("default");
+  const localTheme = localStorage.getItem("localTheme") || "default";
+  const [currentTheme, setCurrentTheme] = useState(localTheme);
 
   return (
     <UserContext>
