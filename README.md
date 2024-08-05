@@ -2,34 +2,45 @@
 
 ## Things to add
 
+### Bugs
+
+- fix when going back to home from settings messages not automaticly loading
+- logout (kinda not working)
+
+### Features
+
 - add group chats
+- add something for the user to creat gc
 - add status message online status
-- add idle status
-  https://idletimer.dev/docs/features/activity-detection
+- add edit bio in settings add tabs to the left
+- add options to disable animations
+- add idle status https://idletimer.dev/docs/features/activity-detection
+- add last online timestamp if not found then show offline
+- add scroll to bottom btn
 - add typing status
+- add unread messages on tab title
 - hide nav button
 - add a main general chat
 - add message editing
-- profile page
 - image storage do yourself
-- icons
 - more animations
 - add background image
-- logout (kinda not working)
 - look at chat designs and redesign chat page
-- add scroll to bottom btn
-- add last online timestamp if not found then show offline
-- fix when going back to home from settings messages not automaticly loading
 - fetch url see if returns image and then display it
-- add options to disable animations
-- add edit bio in settings add tabs to the left
+
+### Fixed
+
+- ~~profile page~~
 - ~~settings page theme preview~~
 - ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~
 - ~~fix periods in message~~
 - ~~add logout~~
+- ~~send images~~
 - ~~add message animations~~
 - ~~add custom colors fix color in code~~
 - ~~add back arrow settings page~~
+
+## Requests
 
 ```
 @Hu Kaixiang things I'm begging for:
@@ -39,9 +50,12 @@ images (URL or upload to external site like ibb.co)
 custom colours
 
 These are just suggestions and you don't have to do anything
---pys
+
 @Hu Kaixiang i have sugestion, can you add @ing people in g4o2 chat and also show unread messages in webpage title like discord does
 --pys
+```
+
+```
 send messages annimations 😒
 making it slide up and appear isnt that hard
 pleaseeee
@@ -75,7 +89,9 @@ async function checkIfImage(url) {
 if (process.env.NODE_ENV !== "development") console.log = () => {};
 ```
 
-```
+## Group Chat
+
+```js
 groupchat
 friends:user_name
 gc:hash returns list of users
