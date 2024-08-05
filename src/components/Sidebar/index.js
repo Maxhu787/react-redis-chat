@@ -25,6 +25,7 @@ import { useNavigate } from "react-router-dom";
 import { getThemeStyles } from "../colorTheme";
 // import UserIcon from "../../assets/svg/UserIcon";
 import { SettingsIcon } from "@chakra-ui/icons";
+import { motion } from "framer-motion";
 
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
@@ -120,12 +121,14 @@ const Sidebar = () => {
                 as={Tab}
                 key={`friend:${friend}`}
               >
-                <Link href="https://chakra-ui.com" isExternal>
+                {/* <motion.div> */}
+                <Link href="https://github.com/maxhu787" isExternal>
                   <Avatar size={"sm"}>
                     <AvatarBadge boxSize="1.25em" bg={bg(friend.connected)} />
                   </Avatar>
                 </Link>
                 <Text>{friend.username}</Text>
+                {/* </motion.div> */}
               </HStack>
             ))
           )}
@@ -134,11 +137,18 @@ const Sidebar = () => {
           style={{ flex: "1", paddingTop: "20px", marginBottom: "-22px" }}
           borderTop="2px solid"
           borderColor={borderColor}
-          paddingBottom={"20px"}
           justify="space-evenly"
           w="100%"
+          p={"20px"}
         >
-          <Heading size="sm">TCSN • infdev</Heading>
+          <HStack>
+            <Link href="https://github.com/maxhu787" isExternal>
+              <Avatar size={"sm"}>
+                <AvatarBadge boxSize="1.25em" bg="green.500" />
+              </Avatar>
+            </Link>
+            <Text>{user.username}</Text>
+          </HStack>
           <Button
             onClick={() => {
               navigate("/settings");
