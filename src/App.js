@@ -6,7 +6,7 @@ import Views from "./pages/Views";
 import { useState } from "react";
 
 function App() {
-  const [currentTheme, setCurrentTheme] = useState("orange");
+  const [currentTheme, setCurrentTheme] = useState("default");
 
   return (
     <UserContext>

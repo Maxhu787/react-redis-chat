@@ -2,17 +2,20 @@ import {
   Tabs,
   TabList,
   Tab,
-  VStack,
   Text,
   useColorModeValue,
   HStack,
+  VStack,
   Heading,
   Container,
   Divider,
+  IconButton,
 } from "@chakra-ui/react";
 import React, { useContext } from "react";
 import { ThemeContext } from "../../components/ThemeContext";
 import { themeStylesList, getThemeStyles } from "../../components/colorTheme";
+import { ArrowBackIcon } from "@chakra-ui/icons";
+import { useNavigate } from "react-router-dom";
 
 const SettingsPage = () => {
   const { currentTheme, setCurrentTheme } = useContext(ThemeContext);
@@ -27,6 +30,7 @@ const SettingsPage = () => {
     theme.darkText,
     theme.lightText,
   );
+  const navigate = useNavigate();
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
 
   const messages = [
@@ -59,14 +63,25 @@ const SettingsPage = () => {
 
   return (
     <Container marginTop={"12px"} p={"20px"} className="settings-page">
-      <Heading>Settings</Heading>
+      <HStack>
+        <IconButton
+          onClick={() => {
+            navigate("/home");
+          }}
+          bg={theme.primaryDark}
+          aria-label="Search database"
+          borderRadius={"30px"}
+          icon={<ArrowBackIcon />}
+        />
+        <Heading marginLeft={"12px"}>Settings</Heading>
+      </HStack>
       <Divider />
       <Tabs
         onChange={(index) => setCurrentTheme(themeStylesList[index])}
         isFitted
         index={themeStylesList.indexOf(currentTheme)}
       >
-        <VStack borderRadius={"18px"} bg={bg} p={"20px"} flexDir="column">
+        <VStack borderRadius={"16px"} bg={bg} p={"20px"} flexDir="column">
           {messages
             .filter((msg) => msg.to === "friend" || msg.from === "friend")
             .map((message, index, arr) => {
@@ -107,7 +122,7 @@ const SettingsPage = () => {
                       ? messageSentColor
                       : messageReceiveColor
                   }
-                  borderRadius="18px"
+                  borderRadius="16px"
                   p="7px 12px"
                   margin="0 !important"
                   borderTopLeftRadius={

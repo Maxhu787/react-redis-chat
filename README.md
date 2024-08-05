@@ -12,14 +12,14 @@
 - add message editing
 - profile page
 - image storage do yourself
-- settings page theme preview
 - icons
 - more animations
 - add background image
 - logout (kinda not working)
 - look at chat designs and redesign chat page
 - add scroll to bottom btn
-- ~~fix scrollling to bottom!!! try get switch tab event~~
+- ~~settings page theme preview~~
+- ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~
 - ~~fix periods in message~~
 - ~~add logout~~
 - ~~add message animations~~
