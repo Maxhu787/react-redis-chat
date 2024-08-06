@@ -66,7 +66,6 @@ const Sidebar = () => {
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   const textColor = useColorModeValue(theme.darkText, theme.lightText);
   const navigate = useNavigate();
-
   const bg = (connected) => {
     let color = "";
     if (connected) {
@@ -117,7 +116,7 @@ const Sidebar = () => {
           paddingBottom={"20px"}
           justify="space-evenly"
           w="100%"
-          borderBottom="2px solid"
+          borderBottom={"solid 1px"}
           borderColor={borderColor}
         >
           <Heading marginLeft={"8px"} size="sm">
@@ -145,8 +144,7 @@ const Sidebar = () => {
         <VStack w="100%" style={{ flex: "19" }} as={TabList}>
           {friendList.length === 0 ? (
             <>
-              <Divider />
-              Having problems loading data?
+              <Text marginTop={"30px"}>Having problems loading data?</Text>
               <button
                 style={{
                   padding: "10px 20px",
@@ -207,24 +205,7 @@ const Sidebar = () => {
           )}
           <Divider />
           {groups.length === 0 ? (
-            <>
-              <Divider />
-              No Groups
-              {/* <button
-                style={{
-                  padding: "10px 20px",
-                  border: "solid 2px",
-                  borderColor: borderColor,
-                  borderRadius: "12px",
-                  marginTop: "12px",
-                }}
-                onClick={() => {
-                  socket.emit("fetch_data");
-                }}
-              >
-                refetch data!
-              </button> */}
-            </>
+            <Text>No groups found :(</Text>
           ) : (
             <motion.div
               style={{ width: "100%" }}
@@ -268,8 +249,6 @@ const Sidebar = () => {
         </VStack>
         <HStack
           style={{ flex: "1", paddingTop: "20px", marginBottom: "-22px" }}
-          borderTop="2px solid"
-          borderColor={borderColor}
           justify="space-evenly"
           w="100%"
           p={"20px"}

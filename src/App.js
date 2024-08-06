@@ -18,7 +18,7 @@ function App() {
         currentTheme={currentTheme}
         setCurrentTheme={setCurrentTheme}
       >
-        <Flex>
+        {/* <Flex>
           <Box width={"70px"}>
             <VStack>
               <Text>hi</Text>
@@ -27,8 +27,8 @@ function App() {
           <Box flex="1">
             <Views />
           </Box>
-        </Flex>
-        {/* <Views /> */}
+        </Flex> */}
+        <Views />
         <ToggleColorMode />
       </ColorContext>
     </UserContext>

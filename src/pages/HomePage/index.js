@@ -19,8 +19,12 @@ const HomePage = () => {
   const [friendIndex, setFriendIndex] = useState(0);
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
-  const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
-  const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
+  // const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const bgSecondary = useColorModeValue(
+    theme.secondaryLightBackground,
+    theme.secondaryDarkBackground,
+  );
+  // const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useSocketSetup(setFriendList, setMessages, setGroups);
   useEffect(() => {
     document.title = "(8) TCSN";
@@ -40,9 +44,7 @@ const HomePage = () => {
           <Box
             w="290px"
             colSpan={3}
-            bg={bg}
-            border="2px solid"
-            borderColor={borderColor}
+            bg={bgSecondary}
             as={motion.div}
             // animate={{ width: 180 }}
           >

@@ -39,6 +39,10 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     theme.lightText,
   );
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const bgSecondary = useColorModeValue(
+    theme.secondaryLightBackground,
+    theme.secondaryDarkBackground,
+  );
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useEffect(() => {
     const ele = document.querySelector("#test");
@@ -82,9 +86,9 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
       <HStack
         fontSize="lg"
         padding={"12px"}
-        bg={bg}
-        borderBottom="2px solid"
-        borderColor={borderColor}
+        bg={bgSecondary}
+        // borderBottom="1px solid"
+        // borderColor={borderColor}
         justify="left"
         w="100%"
       >
