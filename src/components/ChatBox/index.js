@@ -12,6 +12,7 @@ import { Icon } from "@chakra-ui/react";
 import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
 import { getThemeStyles } from "../colorTheme";
+import { AccountContext } from "../AccountContext";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
@@ -77,10 +78,11 @@ const CustomInputComponent = (props) => {
   );
 };
 
-const ChatBox = ({ userid }) => {
+const ChatBox = ({ userid, group_hash }) => {
   const { setMessages } = useContext(MessagesContext);
   const [selectedImages, setSelectedImages] = useState([]);
   const { currentTheme } = useContext(ThemeContext);
+  const { user } = useContext(AccountContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
   const handleImageUpload = (event) => {
@@ -116,10 +118,21 @@ const ChatBox = ({ userid }) => {
               return response.json();
             })
             .then((data) => {
+              let msgTo = "";
+              let type = "";
+              if (userid !== null) {
+                msgTo = userid;
+                type = "dm";
+              } else {
+                msgTo = group_hash;
+                type = "gc";
+              }
               const message = {
-                to: userid,
-                from: null,
+                to: msgTo,
+                from: user.userid,
+                // content: values.message,
                 content: values.message.concat(" ", data["filename"]),
+                type: type,
               };
               socket.emit("dm", message);
               if (message.content == null || message.content.trim() === "") {
@@ -133,7 +146,21 @@ const ChatBox = ({ userid }) => {
             });
           setSelectedImage(null);
         } else {
-          const message = { to: userid, from: null, content: values.message };
+          let msgTo = "";
+          let type = "";
+          if (userid !== null) {
+            msgTo = userid;
+            type = "dm";
+          } else {
+            msgTo = group_hash;
+            type = "gc";
+          }
+          const message = {
+            to: msgTo,
+            from: user.userid,
+            content: values.message,
+            type: type,
+          };
           socket.emit("dm", message);
           if (message.content == null || message.content.trim() === "") {
           } else {

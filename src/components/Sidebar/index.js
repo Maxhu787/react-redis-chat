@@ -264,7 +264,7 @@ const Sidebar = () => {
                 <AvatarBadge boxSize="1.25em" bg="green.500" />
               </Avatar>
             </Link>
-            <Text fontSize={"16px"}>{/*user.username*/}hu_kaixiang._.0000</Text>
+            <Text fontSize={"16px"}>{user.username}</Text>
           </HStack>
           <Button
             onClick={() => {

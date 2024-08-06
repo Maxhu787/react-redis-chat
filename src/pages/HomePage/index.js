@@ -49,7 +49,16 @@ const HomePage = () => {
             <MessagesContext.Provider value={{ messages, setMessages }}>
               <Chat
                 tabIndex={friendIndex}
-                userid={friendList[friendIndex]?.userid}
+                userid={
+                  friendIndex <= friendList.length - 1
+                    ? friendList[friendIndex]?.userid
+                    : null
+                }
+                group_hash={
+                  friendIndex <= friendList.length - 1
+                    ? null
+                    : groups[friendIndex - friendList.length]?.group_hash
+                }
               />
             </MessagesContext.Provider>{" "}
           </Box>

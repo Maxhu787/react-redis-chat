@@ -15,7 +15,7 @@ import { Form, Formik } from "formik";
 import socket from "../../socket";
 import { useState } from "react";
 import { useCallback } from "react";
-import { FriendContext, GroupsContext } from "../../pages/HomePage/";
+import { GroupsContext } from "../../pages/HomePage/";
 import { useContext } from "react";
 import { getThemeStyles } from "../colorTheme";
 import { ThemeContext } from "../ThemeContext";
@@ -29,7 +29,6 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
     setError("");
     onClose();
   }, [onClose]);
-  const { setFriendList } = useContext(FriendContext);
   const { setGroups } = useContext(GroupsContext);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
 

@@ -17,12 +17,14 @@ import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
 import { Divider } from "rsuite";
+import { AccountContext } from "../AccountContext";
 
-const Chat = ({ userid, tabIndex }) => {
+const Chat = ({ userid, group_hash, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
   const { groups } = useContext(GroupsContext);
   const { messages } = useContext(MessagesContext);
   const { currentTheme } = useContext(ThemeContext);
+  const { user } = useContext(AccountContext);
   const theme = getThemeStyles(currentTheme);
   const bottomDiv = useRef(null);
   const messageSentBg = useColorModeValue(theme.primaryDark, theme.primaryDark);
@@ -97,6 +99,7 @@ const Chat = ({ userid, tabIndex }) => {
             as={TabPanel}
             key={`chat:${friend.username}`}
           >
+            <Text>{userid}</Text>
             {messages
               .filter(
                 (msg) => msg.to === friend.userid || msg.from === friend.userid,
@@ -186,12 +189,91 @@ const Chat = ({ userid, tabIndex }) => {
             as={TabPanel}
             key={`group:${group.group_hash}`}
           >
+            <Text>{group_hash}</Text>
             <Text>group_hash {group.group_hash}</Text>
             <Text>{group.members.join(" ")}</Text>
+            {messages
+              .filter((msg) => msg.to === group.group_hash)
+              .toReversed()
+              .map((message, index, arr) => {
+                const previousMessage = arr[index + 1];
+                const nextMessage = arr[index - 1];
+                const messageStyle =
+                  message.from !== user.userid
+                    ? !previousMessage || previousMessage.from === user.userid
+                      ? "messageReceiveFirst"
+                      : !nextMessage || nextMessage.from === user.userid
+                        ? "messageReceiveLast"
+                        : "messageReceive"
+                    : !previousMessage || previousMessage.from !== user.userid
+                      ? "messageSentFirst"
+                      : !nextMessage || nextMessage.from !== user.userid
+                        ? "messageSentLast"
+                        : "messageSent";
+                return (
+                  <Text
+                    key={`msg:${group_hash}.${index}`}
+                    maxW="30vw"
+                    // maxW={"50%"}
+                    fontSize="15px"
+                    as={motion.div}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    style={{ overflowWrap: "break-word" }}
+                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                    bg={
+                      message.from === user.userid
+                        ? messageSentBg
+                        : messageReceiveBg
+                    }
+                    color={
+                      message.from === user.userid
+                        ? messageSentColor
+                        : messageReceiveColor
+                    }
+                    borderRadius="18px"
+                    p="7px 12px"
+                    margin="0 !important"
+                    borderTopLeftRadius={
+                      messageStyle === "messageReceiveFirst" ||
+                      messageStyle === "messageReceive"
+                        ? "4px"
+                        : ""
+                    }
+                    borderBottomLeftRadius={
+                      messageStyle === "messageReceiveLast" ||
+                      messageStyle === "messageReceive"
+                        ? "4px"
+                        : ""
+                    }
+                    borderTopRightRadius={
+                      messageStyle === "messageSentFirst" ||
+                      messageStyle === "messageSent"
+                        ? "4px"
+                        : ""
+                    }
+                    borderBottomRightRadius={
+                      messageStyle === "messageSentLast" ||
+                      messageStyle === "messageSent"
+                        ? "4px"
+                        : ""
+                    }
+                    m={
+                      message.from === user.userid
+                        ? "0 0 0px auto !important"
+                        : "0 auto 0 0 !important"
+                    }
+                  >
+                    {message.from}: {message.content}
+                    {/* {renderMessageTextWithImages(message.content)} */}
+                  </Text>
+                );
+              })}
+            <div id="test" ref={bottomDiv} />
           </VStack>
         ))}
       </TabPanels>
-      <ChatBox userid={userid} />
+      <ChatBox userid={userid} group_hash={group_hash} />
     </VStack>
   ) : (
     <VStack

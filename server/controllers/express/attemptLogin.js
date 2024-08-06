@@ -4,13 +4,13 @@ const bcrypt = require("bcrypt");
 const attemptLogin = async (req, res) => {
   const potentialLogin = await pool.query(
     "SELECT id, username, passhash, userid FROM users u WHERE u.username=$1",
-    [req.body.username]
+    [req.body.username],
   );
 
   if (potentialLogin.rowCount > 0) {
     const isSamePass = await bcrypt.compare(
       req.body.password,
-      potentialLogin.rows[0].passhash
+      potentialLogin.rows[0].passhash,
     );
     if (isSamePass) {
       req.session.user = {
@@ -18,7 +18,11 @@ const attemptLogin = async (req, res) => {
         id: potentialLogin.rows[0].id,
         userid: potentialLogin.rows[0].userid,
       };
-      res.json({ loggedIn: true, username: req.body.username });
+      res.json({
+        loggedIn: true,
+        username: req.body.username,
+        userid: potentialLogin.rows[0].userid,
+      });
     } else {
       //wrong password
       res.json({ loggedIn: false, status: "Wrong username or password" });
@@ -27,6 +31,6 @@ const attemptLogin = async (req, res) => {
     //wrong username
     res.json({ loggedIn: false, status: "Wrong username or password" });
   }
-}
+};
 
 module.exports = attemptLogin;

@@ -2,14 +2,14 @@ const redisClient = require("../../config/redis");
 // const Message = require("../../models/messages")
 
 const dm = async (socket, message) => {
-  if (message.content == null || message.content.trim() === ''){  
+  if (message.content == null || message.content.trim() === "") {
     // console.log("bad")
   } else {
-    message.from = socket.user.userid;
+    // message.from = socket.user.userid;
     const messageString = [
-      message.to, 
-      message.from, 
-      message.content.trim()
+      message.to,
+      message.from,
+      message.content.trim(),
     ].join("\u0007");
 
     /* let temp =  { 
@@ -21,11 +21,20 @@ const dm = async (socket, message) => {
     const messageMongo = new Message(temp);
     await messageMongo.save();
     */
-    await redisClient.lpush(`chat:${message.to}`, messageString);
-    await redisClient.lpush(`chat:${message.from}`, messageString);
-
+    if (message.type === "dm") {
+      await redisClient.lpush(`chat:${message.to}`, messageString);
+      await redisClient.lpush(`chat:${message.from}`, messageString);
+    } else {
+      // console.log(message);
+      const members = await redisClient.hget(`gc:${message.to}`, "members");
+      const membersList = members?.split("\u0007");
+      for (const member of membersList) {
+        const member_id = await redisClient.hget(`userid:${member}`, "userid");
+        await redisClient.lpush(`chat:${member_id}`, messageString);
+      }
+    }
     socket.to(message.to).emit("dm", message);
   }
-}
+};
 
 module.exports = dm;
