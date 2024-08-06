@@ -39,6 +39,8 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
         <ModalHeader>Create a group chat</ModalHeader>
         <ModalCloseButton />
         <Formik
+          validateOnChange={false}
+          validateOnBlur={false}
           initialValues={{ groupMembers: "" }}
           validationSchema={Yup.object({
             groupMembers: Yup.string().required("required"),

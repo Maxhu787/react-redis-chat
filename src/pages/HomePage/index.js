@@ -6,6 +6,7 @@ import Chat from "../../components/Chat";
 import useSocketSetup from "./useSocketSetup";
 import { getThemeStyles } from "../../components/colorTheme";
 import { ThemeContext } from "../../components/ThemeContext";
+import { motion } from "framer-motion";
 
 export const FriendContext = createContext();
 export const MessagesContext = createContext();
@@ -42,6 +43,8 @@ const HomePage = () => {
             bg={bg}
             border="2px solid"
             borderColor={borderColor}
+            as={motion.div}
+            // animate={{ width: 180 }}
           >
             <Sidebar />
           </Box>

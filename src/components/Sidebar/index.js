@@ -123,8 +123,8 @@ const Sidebar = () => {
           <HStack>
             <Button onClick={onOpen}>
               <Icon
-                height={"18px"}
-                width={"18px"}
+                height={"16px"}
+                width={"16px"}
                 color={textColor}
                 as={AddUserIcon}
               />
@@ -200,6 +200,7 @@ const Sidebar = () => {
             </motion.div>
           )}
           <Divider />
+          <Heading fontSize={"18px"}>Groups</Heading>
           {groups.length === 0 ? (
             <>
               <Divider />

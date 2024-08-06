@@ -39,6 +39,8 @@ const AddFriendModal = ({ isOpen, onClose }) => {
         <ModalHeader>Add a friend</ModalHeader>
         <ModalCloseButton />
         <Formik
+          validateOnChange={false}
+          validateOnBlur={false}
           initialValues={{ friendName: "" }}
           validationSchema={Yup.object({
             friendName: Yup.string()
