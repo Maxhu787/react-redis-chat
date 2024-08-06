@@ -7,7 +7,7 @@ import {
   useColorModeValue,
   Container,
 } from "@chakra-ui/react";
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import {
   FriendContext,
   GroupsContext,
@@ -26,6 +26,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
   const { messages } = useContext(MessagesContext);
   const { currentTheme } = useContext(ThemeContext);
   const { user } = useContext(AccountContext);
+  const [data, setData] = useState({});
   const theme = getThemeStyles(currentTheme);
   const bottomDiv = useRef(null);
   const messageSentBg = useColorModeValue(theme.primaryDark, theme.primaryDark);
@@ -58,6 +59,31 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     const ele = document.querySelector("#test");
     if (ele) ele.scrollIntoView();
   }, [tabIndex]);
+
+  // useEffect(() => {
+  //   fetch(`http://localhost:4000/api/userid/${userid}`, {
+  //     method: "GET",
+  //     credentials: "include",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   })
+  //     .catch((err) => {
+  //       return;
+  //     })
+  //     .then((res) => {
+  //       if (!res || !res.ok || res.status >= 400) {
+  //         return;
+  //       }
+  //       return res.json();
+  //     })
+  //     .then((data) => {
+  //       setData(data);
+  //       if (data["responce"] === false) {
+  //         setError(true);
+  //       }
+  //     });
+  // }, []);
 
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
