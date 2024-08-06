@@ -17,6 +17,7 @@ const useSocketSetup = (setFriendList, setMessages, setGroups) => {
     });
     socket.on("dm", (message) => {
       setMessages((prevMsgs) => [message, ...prevMsgs]);
+      console.log(message);
     });
     socket.on("connected", (status, username) => {
       setFriendList((prevFriends) => {

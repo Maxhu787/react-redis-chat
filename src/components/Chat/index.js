@@ -264,7 +264,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         : "0 auto 0 0 !important"
                     }
                   >
-                    {message.from}: {message.content}
+                    {message.from.substring(0, 4)}: {message.content}
                     {/* {renderMessageTextWithImages(message.content)} */}
                   </Text>
                 );
