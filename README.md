@@ -4,12 +4,16 @@
 
 ### Bugs
 
-- use .join("\u0007") across the app
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
+- fix add friend/group btn light mode
+- theme color to login
+- add gc owner as index 1
+- add gc name
 
 ### Features
 
+- add message preview in tabs
 - add group chats
 - add something for the user to creat gc
 - add status message online status
@@ -31,6 +35,7 @@
 
 ### Fixed
 
+- ~~use .join("\u0007") across the app~~
 - ~~profile page~~
 - ~~settings page theme preview~~
 - ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~

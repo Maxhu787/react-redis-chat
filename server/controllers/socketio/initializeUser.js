@@ -1,23 +1,24 @@
 const redisClient = require("../../config/redis");
-const parseFriendList = require('./parseFriendList');
+const parseFriendList = require("./parseFriendList");
 
-const initializeUser = async socket => {
-  socket.user = { ...socket.request.session.user }
+const initializeUser = async (socket) => {
+  socket.user = { ...socket.request.session.user };
   socket.join(socket.user.userid);
   await redisClient.hset(
     `userid:${socket.user.username}`,
-    "userid", socket.user.userid,
-    "connected", true
+    "userid",
+    socket.user.userid,
+    "connected",
+    true,
   );
-  
-  // get friends
+
   const friendList = await redisClient.lrange(
     `friends:${socket.user.username}`,
     0,
-    -1
+    -1,
   );
   const parsedFriendList = await parseFriendList(friendList);
-  const friendRooms = parsedFriendList.map(friend => friend.userid);
+  const friendRooms = parsedFriendList.map((friend) => friend.userid);
 
   if (friendRooms.length > 0) {
     socket.to(friendRooms).emit("connected", true, socket.user.username);
@@ -25,24 +26,41 @@ const initializeUser = async socket => {
   console.log(`${socket.user.username} connected`, parsedFriendList);
   socket.emit("friends", parsedFriendList);
 
-  // get chats
+  //groups
+  const groupList = await redisClient.lrange(
+    `groups:${socket.user.username}`,
+    0,
+    -1,
+  );
+  const parsedGroupList = [];
+  for (const group of groupList) {
+    const members = await redisClient.hget(`gc:${group}`, "members");
+    const groupe = group;
+    parsedGroupList.push({
+      group_hash: group,
+      members: members.split("\u0007"),
+    });
+  }
+  socket.emit("groups", parsedGroupList);
+  console.log(parsedGroupList);
+  //
+
   const msgQuery = await redisClient.lrange(
     `chat:${socket.user.userid}`,
     0,
-    -1
-  )
-  const messages = msgQuery.map(msgStr => {
+    -1,
+  );
+  const messages = msgQuery.map((msgStr) => {
     const parsedStr = msgStr.split("\u0007");
     return {
       to: parsedStr[0],
       from: parsedStr[1],
-      content: parsedStr[2]
-    }
-  })
+      content: parsedStr[2],
+    };
+  });
   if (messages && messages.length > 0) {
     socket.emit("messages", messages);
   }
-  
-}
+};
 
 module.exports = initializeUser;

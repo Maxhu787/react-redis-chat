@@ -24,11 +24,11 @@ router.get("/chatlog", rateLimiter(60, 100, "fuck off"), (req, res) => {
       for (const key of keys) {
         const msgQuery = await redisClient.lrange(key, 0, -1);
         const keyMessages = msgQuery.map(msgStr => {
-          const parsedStr = msgStr.split(".");
+          const parsedStr = msgStr.split("\u0007")
           return {
             to: parsedStr[0],
             from: parsedStr[1],
-            content: parsedStr[3] ? parsedStr[2].concat(".", parsedStr[3]) : parsedStr[2]
+            content: parsedStr[2]
           };
         });
         keyMessages.forEach(msg => {

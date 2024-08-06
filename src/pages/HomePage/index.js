@@ -9,48 +9,52 @@ import { ThemeContext } from "../../components/ThemeContext";
 
 export const FriendContext = createContext();
 export const MessagesContext = createContext();
+export const GroupsContext = createContext();
 
 const HomePage = () => {
   const [friendList, setFriendList] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [groups, setGroups] = useState([]);
   const [friendIndex, setFriendIndex] = useState(0);
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
-  useSocketSetup(setFriendList, setMessages);
+  useSocketSetup(setFriendList, setMessages, setGroups);
   useEffect(() => {
     document.title = "(8) TCSN";
   }, []);
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
-      <Flex
-        h="100vh"
-        as={Tabs}
-        // variant="unstyled"
-        isLazy={true}
-        bg={theme.primaryLight}
-        onChange={(index) => setFriendIndex(index)}
-      >
-        <Box
-          w="300px"
-          colSpan={3}
-          bg={bg}
-          border="2px solid"
-          borderColor={borderColor}
+      <GroupsContext.Provider value={{ groups, setGroups }}>
+        <Flex
+          h="100vh"
+          as={Tabs}
+          // variant="unstyled"
+          isLazy={true}
+          bg={theme.primaryLight}
+          onChange={(index) => setFriendIndex(index)}
         >
-          <Sidebar />
-        </Box>
-        <Box flex="1">
-          <MessagesContext.Provider value={{ messages, setMessages }}>
-            <Chat
-              tabIndex={friendIndex}
-              userid={friendList[friendIndex]?.userid}
-            />
-          </MessagesContext.Provider>{" "}
-        </Box>
-      </Flex>
+          <Box
+            w="300px"
+            colSpan={3}
+            bg={bg}
+            border="2px solid"
+            borderColor={borderColor}
+          >
+            <Sidebar />
+          </Box>
+          <Box flex="1">
+            <MessagesContext.Provider value={{ messages, setMessages }}>
+              <Chat
+                tabIndex={friendIndex}
+                userid={friendList[friendIndex]?.userid}
+              />
+            </MessagesContext.Provider>{" "}
+          </Box>
+        </Flex>
+      </GroupsContext.Provider>
     </FriendContext.Provider>
   );
 };

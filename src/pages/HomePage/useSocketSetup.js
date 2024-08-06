@@ -2,12 +2,15 @@ import { useContext, useEffect } from "react";
 import socket from "../../socket";
 import { AccountContext } from "../../components/AccountContext";
 
-const useSocketSetup = (setFriendList, setMessages) => {
+const useSocketSetup = (setFriendList, setMessages, setGroups) => {
   const { setUser } = useContext(AccountContext);
   useEffect(() => {
     socket.connect();
     socket.on("friends", (friendList) => {
       setFriendList(friendList);
+    });
+    socket.on("groups", (groupList) => {
+      setGroups(groupList);
     });
     socket.on("messages", (messages) => {
       setMessages(messages);

@@ -7,14 +7,20 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import { useContext, useEffect, useRef } from "react";
-import { FriendContext, MessagesContext } from "../../pages/HomePage";
+import {
+  FriendContext,
+  GroupsContext,
+  MessagesContext,
+} from "../../pages/HomePage";
 import { ThemeContext } from "../ThemeContext";
 import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
+import { Divider } from "rsuite";
 
 const Chat = ({ userid, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
+  const { groups } = useContext(GroupsContext);
   const { messages } = useContext(MessagesContext);
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
@@ -171,6 +177,17 @@ const Chat = ({ userid, tabIndex }) => {
                 );
               })}
             <div id="test" ref={bottomDiv} />
+          </VStack>
+        ))}
+        {groups.map((group) => (
+          <VStack
+            bg={bg}
+            flexDir="column"
+            as={TabPanel}
+            key={`group:${group.group_hash}`}
+          >
+            <Text>group_hash {group.group_hash}</Text>
+            <Text>{group.members.join(" ")}</Text>
           </VStack>
         ))}
       </TabPanels>

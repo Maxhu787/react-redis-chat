@@ -16,6 +16,7 @@ import {
 } from "@chakra-ui/react";
 import { React, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
+import { GroupsContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
@@ -50,6 +51,8 @@ const item = {
 };
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
+  const { groups } = useContext(GroupsContext);
+
   const { user } = useContext(AccountContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const {
@@ -60,6 +63,7 @@ const Sidebar = () => {
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
+  const textColor = useColorModeValue(theme.darkText, theme.lightText);
   const navigate = useNavigate();
 
   const bg = (connected) => {
@@ -120,7 +124,7 @@ const Sidebar = () => {
               <Icon
                 height={"18px"}
                 width={"18px"}
-                color={theme.lightText}
+                color={textColor}
                 as={AddUserIcon}
               />
             </Button>
@@ -128,7 +132,7 @@ const Sidebar = () => {
               <Icon
                 height={"21px"}
                 width={"21px"}
-                color={theme.lightText}
+                color={textColor}
                 as={CreateGroupIcon}
               />
             </Button>
@@ -184,6 +188,61 @@ const Sidebar = () => {
                         </Avatar>
                       </Link>
                       <Text>{friend.username}</Text>
+                    </HStack>
+                  </motion.div>
+                </HStack>
+              ))}
+            </motion.div>
+          )}
+          <Divider />
+          {groups.length === 0 ? (
+            <>
+              <Divider />
+              No Groups
+              {/* <button
+                style={{
+                  padding: "10px 20px",
+                  border: "solid 2px",
+                  borderColor: borderColor,
+                  borderRadius: "12px",
+                  marginTop: "12px",
+                }}
+                onClick={() => {
+                  socket.emit("fetch_data");
+                }}
+              >
+                refetch data!
+              </button> */}
+            </>
+          ) : (
+            <motion.div
+              style={{ width: "100%" }}
+              variants={container}
+              initial="hidden"
+              animate="visible"
+            >
+              {groups.map((group) => (
+                <HStack
+                  padding={"12px"}
+                  w="100%"
+                  as={Tab}
+                  _selected={{
+                    borderBottom: "solid 2px",
+                    borderColor: theme.primaryDark,
+                    color: theme.primaryDark,
+                  }}
+                  key={`group:${group}`}
+                >
+                  <motion.div variants={item}>
+                    <HStack>
+                      <Avatar size={"sm"}>
+                        <AvatarBadge
+                          boxSize="1.25em"
+                          bg={"green.500"}
+                          // bg={bg(friend.connected)}
+                        />
+                      </Avatar>
+                      <Text>{group.members.join(" ")}</Text>
                     </HStack>
                   </motion.div>
                 </HStack>

@@ -17,13 +17,13 @@ const addFriend = async (socket, friendName, cb) => {
     cb({ done: false, errorMsg: "User doesn't exist." });
     return;
   }
-  if (currentFriendList && currentFriendList.indexOf([friendName, friend.userid].join(".")) !== -1) {
+  if (currentFriendList && currentFriendList.indexOf([friendName, friend.userid].join("\u0007")) !== -1) {
     cb({ done: false, errorMsg: "Friend already added." });
     return;
   }
   await redisClient.lpush(
     `friends:${socket.user.username}`,
-    [friendName, friend.userid].join(".")
+    [friendName, friend.userid].join("\u0007")
   );
   const newFriend = {
     username: friendName,
