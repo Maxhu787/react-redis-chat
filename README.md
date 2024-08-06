@@ -6,7 +6,6 @@
 
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
-- fix add friend/group btn light mode
 - theme color to login page
 - add gc owner as index 1
 - add gc name, pfp, username maybe store all the member data in a state
@@ -14,17 +13,18 @@
 
 ### Features
 
-- add message preview in tabs
-- add status message online status
-- add edit bio in settings add tabs to the left
-- add options to disable animations
-- add idle status https://idletimer.dev/docs/features/activity-detection
-- add last online timestamp if not found then show offline
-- add scroll to bottom btn
-- add typing status
 - add unread messages on tab title
-- hide nav button
+- add message preview in tabs
+- add timestamp
+- add edit bio in settings add tabs to the left
+- add status message online status
+- add last online timestamp if not found then show offline
+- add idle status https://idletimer.dev/docs/features/activity-detection
+- add options to disable animations
+- add scroll to bottom btn
 - add a main general chat
+- add typing status
+- hide nav button
 - add message editing
 - image storage do yourself
 - more animations
