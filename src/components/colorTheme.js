@@ -66,7 +66,7 @@ export const themeStyles = {
     lightBorder: "rgb(214, 214, 214)",
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#a14038",
-    darkInput: "#a14038",
+    darkInput: "#6e2b25",
     // placeholderText: "#999",
   },
   "light blue": {
@@ -76,8 +76,11 @@ export const themeStyles = {
     secondaryDark: "#c9a800", //f4cf12
     lightText: "#fff",
     darkText: "#333",
-    lightBackground: "#f2aed2", //eac5d8
-    darkBackground: "#8c5a75",
+    // lightBackground: "#f2aed2",
+    lightBackground: "#fff",
+    // lightBackground: "#eac5d8",
+    // darkBackground: "#8c5a75",
+    darkBackground: "#000",
     secondaryLightBackground: "#eeefff",
     secondaryDarkBackground: "#111",
     lightBorder: "#d498b8",

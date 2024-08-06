@@ -110,8 +110,10 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                 <Text color={"#888"}>try sending some!</Text>
               </>
             ) : (
-              <Text color={"#888"}>You've reached the top!</Text>
-            )}{" "}
+              <Text color={"#888"} marginBottom={"8px"}>
+                You've reached the top!
+              </Text>
+            )}
             {messages
               .filter(
                 (msg) => msg.to === friend.userid || msg.from === friend.userid,
@@ -207,7 +209,9 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                 <Text color={"#888"}>try sending some!</Text>
               </>
             ) : (
-              <Text color={"#888"}>You've reached the top!</Text>
+              <Text color={"#888"} marginBottom={"8px"}>
+                You've reached the top!
+              </Text>
             )}
             {/* <Text>{group_hash}</Text> */}
             {/* <Text>group_hash {group.group_hash}</Text> */}
