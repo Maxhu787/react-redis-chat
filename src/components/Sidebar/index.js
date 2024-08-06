@@ -13,6 +13,7 @@ import {
   Link,
   AvatarBadge,
   Avatar,
+  AvatarGroup,
 } from "@chakra-ui/react";
 import { React, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage";
@@ -180,7 +181,11 @@ const Sidebar = () => {
                   <motion.div variants={item}>
                     <HStack>
                       <Link as={ReactRouterLink} to={`/${friend.username}`}>
-                        <Avatar size={"sm"}>
+                        <Avatar
+                          name={friend.username}
+                          bg={theme.primaryDark}
+                          size={"sm"}
+                        >
                           <AvatarBadge
                             boxSize="1.25em"
                             bg={bg(friend.connected)}
@@ -235,14 +240,30 @@ const Sidebar = () => {
                 >
                   <motion.div variants={item}>
                     <HStack>
-                      <Avatar size={"sm"}>
-                        <AvatarBadge
-                          boxSize="1.25em"
-                          bg={"green.500"}
-                          // bg={bg(friend.connected)}
-                        />
-                      </Avatar>
-                      <Text>{group.members.join(" ")}</Text>
+                      <AvatarGroup size={"sm"} max={2}>
+                        {group.members.map((member) => (
+                          <Avatar
+                            name={member}
+                            // src=""
+                            bg={theme.primaryDark}
+                          />
+                        ))}
+                        {/* 
+                        <Avatar name="test">
+                          <AvatarBadge
+                            boxSize="1.25em"
+                            bg={"green.500"}
+                            // bg={bg(friend.connected)}
+                          />
+                        </Avatar>
+                        ;
+                        
+                        <Avatar
+                          name="Segun Adebayo"
+                          src="https://bit.ly/sage-adebayo"
+                        /> */}
+                      </AvatarGroup>
+                      <Text>{group.members.join(", ")}</Text>
                     </HStack>
                   </motion.div>
                 </HStack>
@@ -260,7 +281,7 @@ const Sidebar = () => {
         >
           <HStack>
             <Link as={ReactRouterLink} to={`/${user.username}`}>
-              <Avatar size={"sm"}>
+              <Avatar name={user.username} bg={theme.primaryDark} size={"sm"}>
                 <AvatarBadge boxSize="1.25em" bg="green.500" />
               </Avatar>
             </Link>
@@ -274,7 +295,7 @@ const Sidebar = () => {
           >
             <Icon height={"22px"} width={"22px"} as={SettingsIcon} />
           </Button>
-          {/* <Button
+          <Button
             backgroundColor={theme.primaryDark}
             color={theme.lightText}
             onClick={handleLogout}
@@ -282,7 +303,7 @@ const Sidebar = () => {
             _active={{ bg: "#777", cursor: "pointer" }}
           >
             Logout
-          </Button> */}
+          </Button>
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />

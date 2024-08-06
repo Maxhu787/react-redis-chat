@@ -7,16 +7,14 @@
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
 - fix add friend/group btn light mode
-- theme color to login
+- theme color to login page
 - add gc owner as index 1
-- add gc name
-- add gc messages !!!
+- add gc name, pfp, username maybe store all the member data in a state
+- add logout in the settings and add a tab view to the side
 
 ### Features
 
 - add message preview in tabs
-- add group chats
-- add something for the user to creat gc
 - add status message online status
 - add edit bio in settings add tabs to the left
 - add options to disable animations
@@ -34,8 +32,10 @@
 - look at chat designs and redesign chat page
 - fetch url see if returns image and then display it
 
-### Fixed
+### Done
 
+- ~~add something for the user to creat gc~~
+- ~~add group chats~~
 - ~~use .join("\u0007") across the app~~
 - ~~profile page~~
 - ~~settings page theme preview~~

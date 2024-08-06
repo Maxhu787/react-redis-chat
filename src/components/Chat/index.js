@@ -5,6 +5,7 @@ import {
   VStack,
   HStack,
   useColorModeValue,
+  Container,
 } from "@chakra-ui/react";
 import { useContext, useEffect, useRef } from "react";
 import {
@@ -99,7 +100,14 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
             as={TabPanel}
             key={`chat:${friend.username}`}
           >
-            <Text>{userid}</Text>
+            {messages.length == 0 ? (
+              <>
+                <Text color={"#888"}>No messages sent yet</Text>
+                <Text color={"#888"}>try sending some!</Text>
+              </>
+            ) : (
+              <Text color={"#888"}>You've reached the top!</Text>
+            )}{" "}
             {messages
               .filter(
                 (msg) => msg.to === friend.userid || msg.from === friend.userid,
@@ -189,9 +197,17 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
             as={TabPanel}
             key={`group:${group.group_hash}`}
           >
-            <Text>{group_hash}</Text>
-            <Text>group_hash {group.group_hash}</Text>
-            <Text>{group.members.join(" ")}</Text>
+            {messages.length == 0 ? (
+              <>
+                <Text color={"#888"}>No messages sent yet</Text>
+                <Text color={"#888"}>try sending some!</Text>
+              </>
+            ) : (
+              <Text color={"#888"}>You've reached the top!</Text>
+            )}
+            {/* <Text>{group_hash}</Text> */}
+            {/* <Text>group_hash {group.group_hash}</Text> */}
+            {/* <Text>{group.members.join(" ")}</Text> */}
             {messages
               .filter((msg) => msg.to === group.group_hash)
               .toReversed()
