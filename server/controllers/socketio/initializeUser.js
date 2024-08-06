@@ -35,14 +35,17 @@ const initializeUser = async (socket) => {
   const parsedGroupList = [];
   for (const group of groupList) {
     const members = await redisClient.hget(`gc:${group}`, "members");
-    const groupe = group;
-    parsedGroupList.push({
-      group_hash: group,
-      members: members.split("\u0007"),
-    });
+    if (members) {
+      const memebersParsed = members.split("\u0007");
+      parsedGroupList.push({
+        group_hash: group,
+        members: memebersParsed,
+      });
+    } else {
+      console.log("err: Group not found", group);
+    }
   }
   socket.emit("groups", parsedGroupList);
-  console.log(parsedGroupList);
   //
 
   const msgQuery = await redisClient.lrange(

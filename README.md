@@ -10,6 +10,7 @@
 - theme color to login
 - add gc owner as index 1
 - add gc name
+- add gc messages !!!
 
 ### Features
 
