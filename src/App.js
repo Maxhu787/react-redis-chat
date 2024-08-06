@@ -4,6 +4,7 @@ import ColorContext from "./components/ThemeContext";
 import ToggleColorMode from "./components/ToggleColorMode";
 import Views from "./pages/Views";
 import { useState, useEffect } from "react";
+import { HStack, VStack, Text, Flex, Box } from "@chakra-ui/react";
 
 function App() {
   const localTheme = localStorage.getItem("localTheme") || "default";
@@ -17,6 +18,18 @@ function App() {
         currentTheme={currentTheme}
         setCurrentTheme={setCurrentTheme}
       >
+        {/*
+        <Flex>
+          <Box width={"70px"}>
+            <VStack>
+              <Text>hi</Text>
+            </VStack>
+          </Box>
+          <Box flex="1">
+            <Views />
+          </Box>
+        </Flex>
+        */}
         <Views />
         <ToggleColorMode />
       </ColorContext>
