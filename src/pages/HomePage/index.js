@@ -38,7 +38,7 @@ const HomePage = () => {
           onChange={(index) => setFriendIndex(index)}
         >
           <Box
-            w="300px"
+            w="290px"
             colSpan={3}
             bg={bg}
             border="2px solid"

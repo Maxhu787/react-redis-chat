@@ -112,14 +112,17 @@ const Sidebar = () => {
         height={"100%"}
       >
         <HStack
+          px={"10px"}
           style={{ flex: "1" }}
-          borderBottom="2px solid"
-          borderColor={borderColor}
           paddingBottom={"20px"}
           justify="space-evenly"
           w="100%"
+          borderBottom="2px solid"
+          borderColor={borderColor}
         >
-          <Heading size="sm">TCSN • infdev</Heading>
+          <Heading marginLeft={"8px"} size="sm">
+            TCSN • infdev
+          </Heading>
           <HStack>
             <Button onClick={onOpen}>
               <Icon
@@ -171,11 +174,14 @@ const Sidebar = () => {
                   padding={"12px"}
                   w="100%"
                   as={Tab}
+                  justifyContent="stretch"
+                  textAlign="left"
                   _selected={{
                     borderBottom: "solid 2px",
                     borderColor: theme.primaryDark,
                     color: theme.primaryDark,
                   }}
+                  px={"30px"}
                   key={`friend:${friend}`}
                 >
                   <motion.div variants={item}>
@@ -200,7 +206,6 @@ const Sidebar = () => {
             </motion.div>
           )}
           <Divider />
-          <Heading fontSize={"18px"}>Groups</Heading>
           {groups.length === 0 ? (
             <>
               <Divider />
@@ -232,6 +237,9 @@ const Sidebar = () => {
                   padding={"12px"}
                   w="100%"
                   as={Tab}
+                  justifyContent="stretch"
+                  textAlign="left"
+                  px={"30px"}
                   _selected={{
                     borderBottom: "solid 2px",
                     borderColor: theme.primaryDark,
@@ -249,20 +257,6 @@ const Sidebar = () => {
                             bg={theme.primaryDark}
                           />
                         ))}
-                        {/* 
-                        <Avatar name="test">
-                          <AvatarBadge
-                            boxSize="1.25em"
-                            bg={"green.500"}
-                            // bg={bg(friend.connected)}
-                          />
-                        </Avatar>
-                        ;
-                        
-                        <Avatar
-                          name="Segun Adebayo"
-                          src="https://bit.ly/sage-adebayo"
-                        /> */}
                       </AvatarGroup>
                       <Text>{group.members.join(", ")}</Text>
                     </HStack>
