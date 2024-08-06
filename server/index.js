@@ -12,7 +12,7 @@ const authRouter = require("./routers/authRouter");
 const apiRouter = require("./routers/apiRouter");
 const messageRouter = require("./routers/messageRouter");
 const { sessionMiddleware, wrap } = require("./controllers/serverController");
-const { dm, authorizeUser, initializeUser, addFriend, onDisconnect } = require("./controllers/socketController");
+const { dm, authorizeUser, initializeUser, addFriend, onDisconnect, createGroup } = require("./controllers/socketController");
 
 mongoose = require('mongoose');
 conn_uri = "mongodb+srv://Maxhu787:or790aEb4HGfRIoL@cluster0.c8as3vd.mongodb.net/messages?retryWrites=true&w=majority";
@@ -55,6 +55,10 @@ io.on('connect', (socket) => {
 
   socket.on("fetch_data", () => {
     initializeUser(socket);
+  })
+
+  socket.on("create_group", (groupMembers, cb) => {
+    createGroup(socket, groupMembers, cb);
   })
 
   socket.on("disconnecting", () => {

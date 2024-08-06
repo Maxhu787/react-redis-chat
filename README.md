@@ -4,6 +4,7 @@
 
 ### Bugs
 
+- use .join("\u0007") across the app
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
 
@@ -142,6 +143,6 @@ msgs.map(msg) =>
 msg.from === session.user ? bg == primary : sec
 
 groups:g4o2 => returns array with group hashes inside
-group:hash => returns members
+gc:hash => returns members
 search for message.from or message.to equals gruop hash in chat:g4o2
 ```

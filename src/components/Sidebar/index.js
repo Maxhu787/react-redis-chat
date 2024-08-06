@@ -1,4 +1,3 @@
-import { ChatIcon } from "@chakra-ui/icons";
 import {
   HStack,
   VStack,
@@ -20,12 +19,16 @@ import { FriendContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
+import CreateGroupModal from "../CreateGroupModal";
 import socket from "../../socket";
 import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
 import { getThemeStyles } from "../colorTheme";
-// import UserIcon from "../../assets/svg/UserIcon";
 import { SettingsIcon } from "@chakra-ui/icons";
 import { motion } from "framer-motion";
+// import { ChatIcon } from "@chakra-ui/icons";
+import CreateGroupIcon from "../../assets/svg/CreateGroupIcon";
+import AddUserIcon from "../../assets/svg/AddUserIcon";
+
 const container = {
   hidden: { opacity: 1, scale: 0 },
   visible: {
@@ -49,6 +52,11 @@ const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { user } = useContext(AccountContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const {
+    isOpen: isCreateGroupModalOpen,
+    onOpen: onCreateGroupModalOpen,
+    onClose: onCreateGroupModalClose,
+  } = useDisclosure();
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
@@ -106,10 +114,25 @@ const Sidebar = () => {
           justify="space-evenly"
           w="100%"
         >
-          <Heading size="sm">Logged in as {user.username}</Heading>
-          <Button onClick={onOpen}>
-            <ChatIcon />
-          </Button>
+          <Heading size="sm">TCSN • infdev</Heading>
+          <HStack>
+            <Button onClick={onOpen}>
+              <Icon
+                height={"18px"}
+                width={"18px"}
+                color={theme.lightText}
+                as={AddUserIcon}
+              />
+            </Button>
+            <Button onClick={onCreateGroupModalOpen}>
+              <Icon
+                height={"21px"}
+                width={"21px"}
+                color={theme.lightText}
+                as={CreateGroupIcon}
+              />
+            </Button>
+          </HStack>
         </HStack>
         <VStack w="100%" style={{ flex: "19" }} as={TabList}>
           {friendList.length === 0 ? (
@@ -182,7 +205,7 @@ const Sidebar = () => {
                 <AvatarBadge boxSize="1.25em" bg="green.500" />
               </Avatar>
             </Link>
-            <Text>{user.username}</Text>
+            <Text fontSize={"16px"}>{/*user.username*/}hu_kaixiang._.0000</Text>
           </HStack>
           <Button
             onClick={() => {
@@ -192,16 +215,22 @@ const Sidebar = () => {
           >
             <Icon height={"22px"} width={"22px"} as={SettingsIcon} />
           </Button>
-          <Button
+          {/* <Button
             backgroundColor={theme.primaryDark}
             color={theme.lightText}
             onClick={handleLogout}
+            _hover={{ bg: theme.primaryLight, cursor: "pointer" }}
+            _active={{ bg: "#777", cursor: "pointer" }}
           >
             Logout
-          </Button>
+          </Button> */}
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />
+      <CreateGroupModal
+        isOpen={isCreateGroupModalOpen}
+        onClose={onCreateGroupModalClose}
+      />
     </>
   );
 };

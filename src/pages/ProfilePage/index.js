@@ -86,7 +86,7 @@ const ProfilePage = () => {
             p={"12px"}
             fontSize={"14px"}
             _hover={{ bg: theme.primaryLight, cursor: "pointer" }}
-            _active={{ bg: "#999", cursor: "pointer" }}
+            _active={{ bg: "#777", cursor: "pointer" }}
           >
             Add Friend
           </Button>
