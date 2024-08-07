@@ -4,6 +4,7 @@
 
 ### Bugs
 
+- fix image sending !!!
 - fix login to be reponsive
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
