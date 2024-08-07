@@ -20,7 +20,6 @@ import { ThemeContext } from "../ThemeContext";
 import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
-import { Divider } from "rsuite";
 import { AccountContext } from "../AccountContext";
 
 const Chat = ({ userid, group_hash, tabIndex }) => {
@@ -103,22 +102,23 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
     const textParts = text.split(imageUrlRegex);
-
     return textParts.map((part, index) => {
       if (part.match(imageUrlRegex)) {
         return (
-          <a href={part} target="_blank" rel="noreferrer noopener">
+          // <Button key={index} href={part} target="_blank" rel="noreferrer noopener">
+          <button onClick={() => alert(part)}>
             <img
               style={{
                 borderRadius: "12px",
-                margin: "6px 0px 5px 0px",
-                maxHeight: "280px",
+                marginTop: "5px",
+                maxHeight: "450px",
+                overflow: "scroll",
               }}
               key={index}
               src={part}
               alt="Uploaded"
             />
-          </a>
+          </button>
         );
       } else {
         return <span key={index}>{part}</span>;
