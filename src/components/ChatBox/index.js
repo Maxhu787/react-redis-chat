@@ -1,9 +1,4 @@
-import {
-  Button,
-  HStack,
-  useColorModeValue,
-  CloseButton,
-} from "@chakra-ui/react";
+import { Button, HStack, useColorModeValue, Box } from "@chakra-ui/react";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import socket from "../../socket";
@@ -91,8 +86,10 @@ const ChatBox = ({ userid, group_hash }) => {
   const { currentTheme } = useContext(ThemeContext);
   const { user } = useContext(AccountContext);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const emojiPickerRef = useRef(null);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const inputRef = useRef(null);
   const handleImageUpload = (event) => {
     const files = Array.from(event.target.files);
     setSelectedImages((prevImages) => [...prevImages, ...files]);
@@ -101,6 +98,22 @@ const ChatBox = ({ userid, group_hash }) => {
   const handleRemoveImage = (index) => {
     setSelectedImages((prevImages) => prevImages.filter((_, i) => i !== index));
   };
+
+  const handleClickOutside = (event) => {
+    if (
+      emojiPickerRef.current &&
+      !emojiPickerRef.current.contains(event.target)
+    ) {
+      setShowEmojiPicker(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <Formik
@@ -230,21 +243,26 @@ const ChatBox = ({ userid, group_hash }) => {
                 ))}
               </div>
             )}
-          <EmojiPicker
-            style={{ position: "absolute", bottom: "75px" }}
-            // defaultSkinTone={"neutral"}
-            defaultSkinTone={"1f3fb"}
-            skinTonesDisabled={true}
-            emojiStyle={"google"}
-            theme={useColorModeValue("light", "dark")}
-            onEmojiClick={(data) => {
-              setFieldValue("message", values["message"] + data["emoji"]);
-              setShowEmojiPicker(false);
-            }}
-            autoFocusSearch={true}
-            open={showEmojiPicker}
-            // suggestedEmojisMode={"recent"}
-          />
+          <Box ref={emojiPickerRef}>
+            <EmojiPicker
+              style={{ position: "absolute", bottom: "75px" }}
+              // defaultSkinTone={"neutral"}
+              defaultSkinTone={"1f3fb"}
+              skinTonesDisabled={true}
+              emojiStyle={"google"}
+              theme={useColorModeValue("light", "dark")}
+              onEmojiClick={(data) => {
+                setFieldValue("message", values["message"] + data["emoji"]);
+                setShowEmojiPicker(false);
+                if (inputRef.current) {
+                  inputRef.current.focus();
+                }
+              }}
+              autoFocusSearch={true}
+              open={showEmojiPicker}
+              // suggestedEmojisMode={"recent"}
+            />
+          </Box>
           <label>
             <Button
               p={"0px"}
