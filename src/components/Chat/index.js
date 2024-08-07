@@ -67,7 +67,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     if (userid in data) {
       // console.log("username" in data[userid]);
       // console.log("1");
-      return JSON.stringify(data[userid]);
+      return JSON.stringify(data[userid]["username"]).slice(1, -1);
     } else {
       fetch(`http://localhost:4000/api/userid/${userid}`, {
         method: "GET",
@@ -88,17 +88,13 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
         .then((res) => {
           if (res["responce"] === false) {
             alert("err");
-            // console.log("err");
             return err;
           } else {
             setData((prevState) => ({
               ...prevState,
               [userid]: res["responce"],
             }));
-            // console.log(${data[userid]});
-            // console.log("2");
-            // console.log("username" in data[userid]);
-            return JSON.stringify(data[userid]);
+            // return JSON.stringify(data[userid]);
           }
         });
     }
@@ -290,7 +286,10 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                     maxW="30vw"
                   >
                     {message.from !== user.userid ? (
-                      <Avatar size={"sm"} name={message.from}></Avatar>
+                      <Avatar
+                        size={"sm"}
+                        name={getUserData(message.from)}
+                      ></Avatar>
                     ) : (
                       ""
                     )}
@@ -344,7 +343,8 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                           : ""
                       }
                     >
-                      {/* {getUserData(message.from)}{" "} */}
+                      {/* {JSON.stringify(group.members)} */}
+                      {getUserData(message.from)}{" "}
                       {/* {JSON.stringify(getUserData(message.from))}{" "} */}
                       {renderMessageTextWithImages(message.content)}
                     </Text>
