@@ -119,7 +119,7 @@ router.get(
       res.send(JSON.stringify({ responce: false }, null, 3));
     } else {
       res.setHeader("Content-Type", "application/json");
-      res.send(JSON.stringify({ responce: existingUser["rows"] }, null, 3));
+      res.send(JSON.stringify({ responce: existingUser["rows"][0] }, null, 3));
     }
   },
 );

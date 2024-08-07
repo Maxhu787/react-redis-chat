@@ -6,6 +6,9 @@ import {
   HStack,
   useColorModeValue,
   Container,
+  Button,
+  Box,
+  Avatar,
 } from "@chakra-ui/react";
 import { useContext, useEffect, useRef, useState } from "react";
 import {
@@ -60,30 +63,46 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     if (ele) ele.scrollIntoView();
   }, [tabIndex]);
 
-  // useEffect(() => {
-  //   fetch(`http://localhost:4000/api/userid/${userid}`, {
-  //     method: "GET",
-  //     credentials: "include",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     },
-  //   })
-  //     .catch((err) => {
-  //       return;
-  //     })
-  //     .then((res) => {
-  //       if (!res || !res.ok || res.status >= 400) {
-  //         return;
-  //       }
-  //       return res.json();
-  //     })
-  //     .then((data) => {
-  //       setData(data);
-  //       if (data["responce"] === false) {
-  //         setError(true);
-  //       }
-  //     });
-  // }, []);
+  const getUserData = (userid) => {
+    if (userid in data) {
+      // console.log("username" in data[userid]);
+      // console.log("1");
+      return JSON.stringify(data[userid]);
+    } else {
+      fetch(`http://localhost:4000/api/userid/${userid}`, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+        .catch((err) => {
+          return;
+        })
+        .then((res) => {
+          if (!res || !res.ok || res.status >= 400) {
+            return;
+          }
+          return res.json();
+        })
+        .then((res) => {
+          if (res["responce"] === false) {
+            alert("err");
+            // console.log("err");
+            return err;
+          } else {
+            setData((prevState) => ({
+              ...prevState,
+              [userid]: res["responce"],
+            }));
+            // console.log(${data[userid]});
+            // console.log("2");
+            // console.log("username" in data[userid]);
+            return JSON.stringify(data[userid]);
+          }
+        });
+    }
+  };
 
   const renderMessageTextWithImages = (text) => {
     const imageUrlRegex = /(https?:\/\/\S+\.(?:gif|png|jpe?g|webp))/gi;
@@ -261,65 +280,79 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         ? "messageSentLast"
                         : "messageSent";
                 return (
-                  <Text
+                  <HStack
                     key={`msg:${group_hash}.${index}`}
-                    maxW="30vw"
-                    // maxW={"50%"}
-                    fontSize="15px"
-                    as={motion.div}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    style={{ overflowWrap: "break-word" }}
-                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                    bg={
-                      message.from === user.userid
-                        ? messageSentBg
-                        : messageReceiveBg
-                    }
-                    color={
-                      message.from === user.userid
-                        ? messageSentColor
-                        : messageReceiveColor
-                    }
-                    borderRadius="18px"
-                    p="7px 12px"
-                    margin="0 !important"
-                    borderTopLeftRadius={
-                      messageStyle === "messageReceiveFirst" ||
-                      messageStyle === "messageReceive"
-                        ? "4px"
-                        : ""
-                    }
-                    borderBottomLeftRadius={
-                      messageStyle === "messageReceiveLast" ||
-                      messageStyle === "messageReceive"
-                        ? "4px"
-                        : ""
-                    }
-                    borderTopRightRadius={
-                      messageStyle === "messageSentFirst" ||
-                      messageStyle === "messageSent"
-                        ? "4px"
-                        : ""
-                    }
-                    borderBottomRightRadius={
-                      messageStyle === "messageSentLast" ||
-                      messageStyle === "messageSent"
-                        ? "4px"
-                        : ""
-                    }
                     m={
                       message.from === user.userid
                         ? "0 0 0px auto !important"
                         : "0 auto 0 0 !important"
                     }
+                    maxW="30vw"
                   >
-                    {message.from.substring(0, 4)}: {message.content}
-                    {/* {renderMessageTextWithImages(message.content)} */}
-                  </Text>
+                    {message.from !== user.userid ? (
+                      <Avatar size={"sm"} name={message.from}></Avatar>
+                    ) : (
+                      ""
+                    )}
+                    <Text
+                      maxW="30vw"
+                      fontSize="15px"
+                      as={motion.div}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      style={{ overflowWrap: "break-word" }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 15,
+                      }}
+                      bg={
+                        message.from === user.userid
+                          ? messageSentBg
+                          : messageReceiveBg
+                      }
+                      color={
+                        message.from === user.userid
+                          ? messageSentColor
+                          : messageReceiveColor
+                      }
+                      borderRadius="18px"
+                      p="7px 12px"
+                      margin="0 !important"
+                      borderTopLeftRadius={
+                        messageStyle === "messageReceiveFirst" ||
+                        messageStyle === "messageReceive"
+                          ? "4px"
+                          : ""
+                      }
+                      borderBottomLeftRadius={
+                        messageStyle === "messageReceiveLast" ||
+                        messageStyle === "messageReceive"
+                          ? "4px"
+                          : ""
+                      }
+                      borderTopRightRadius={
+                        messageStyle === "messageSentFirst" ||
+                        messageStyle === "messageSent"
+                          ? "4px"
+                          : ""
+                      }
+                      borderBottomRightRadius={
+                        messageStyle === "messageSentLast" ||
+                        messageStyle === "messageSent"
+                          ? "4px"
+                          : ""
+                      }
+                    >
+                      {/* {getUserData(message.from)}{" "} */}
+                      {/* {JSON.stringify(getUserData(message.from))}{" "} */}
+                      {renderMessageTextWithImages(message.content)}
+                    </Text>
+                  </HStack>
                 );
               })}
             <div id="test" ref={bottomDiv} />
+            {/* <Text>{JSON.stringify(data)}</Text> */}
           </VStack>
         ))}
       </TabPanels>
