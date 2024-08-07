@@ -197,7 +197,7 @@ const Sidebar = () => {
                           size={"sm"}
                         >
                           <AvatarBadge
-                            boxSize="1.25em"
+                            boxSize="1em"
                             bg={bg(friend.connected)}
                           />
                         </Avatar>
@@ -262,7 +262,7 @@ const Sidebar = () => {
           <HStack>
             <Link as={ReactRouterLink} to={`/${user.username}`}>
               <Avatar name={user.username} bg={theme.primaryDark} size={"sm"}>
-                <AvatarBadge boxSize="1.25em" bg="green.500" />
+                <AvatarBadge boxSize="1em" bg="green.500" />
               </Avatar>
             </Link>
             <Text fontSize={"16px"}>{user.username}</Text>
