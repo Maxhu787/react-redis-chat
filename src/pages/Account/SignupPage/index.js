@@ -80,7 +80,7 @@ const SignupPage = () => {
         >
           <VStack
             as={Form}
-            w={{ base: "90%", md: "500px" }}
+            w={{ base: "60%", md: "500px" }}
             m="auto"
             justify="center"
             h="100vh"
@@ -115,6 +115,8 @@ const SignupPage = () => {
               <Button
                 bg={theme.primaryDark}
                 color={theme.lightText}
+                _hover={{ bg: theme.primaryLight, cursor: "pointer" }}
+                _active={{ bg: "#777", cursor: "pointer" }}
                 type="submit"
               >
                 Sign up

@@ -4,10 +4,14 @@ import { Formik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import { AccountContext } from "../../../components/AccountContext";
+import { ThemeContext } from "../../../components/ThemeContext";
+import { getThemeStyles } from "../../../components/colorTheme";
 
 const LoginPage = () => {
   const { user, setUser } = useContext(AccountContext);
   const [error, setError] = useState(null);
+  const { currentTheme } = useContext(ThemeContext);
+  const theme = getThemeStyles(currentTheme);
   const navigate = useNavigate();
   useEffect(() => {
     document.title = "Login • TCSN";
@@ -20,6 +24,8 @@ const LoginPage = () => {
   return (
     <div className="login-page">
       <Formik
+        validateOnChange={false}
+        validateOnBlur={false}
         initialValues={{ username: "", password: "" }}
         validationSchema={Yup.object({
           username: Yup.string().required("username required"),
@@ -61,7 +67,8 @@ const LoginPage = () => {
           <div className="login">
             <div className="header">
               <div>
-                G4o2<span>Chat</span>
+                G4o2
+                <span>Chat</span>
               </div>
             </div>
             <br />
