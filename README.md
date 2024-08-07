@@ -103,19 +103,3 @@ async function checkIfImage(url) {
 //index.js;
 if (process.env.NODE_ENV !== "development") console.log = () => {};
 ```
-
-```js
-data use state
-set data to {
-  userid: {
-    username,
-    userid,
-    pfp
-  }
-}
-fetch data from custom api endpoint
-
-and when u need the spefic data in the frontend
-just use data[userid][pfp] for example
-if its no there then fetch it and put it in the state too [...s, s]
-```

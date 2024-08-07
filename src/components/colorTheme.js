@@ -14,6 +14,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#aaa",
     darkInput: "#333",
+    textHighlight: "#ffa500",
     // placeholderText: "#999",
   },
   red: {
@@ -31,6 +32,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#822626",
     darkInput: "#822626",
+    textHighlight: "#ffa500",
     // placeholderText: "#999",
   },
   pink: {
@@ -48,6 +50,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#895479",
     darkInput: "#895479",
+    textHighlight: "#ffa500",
     // placeholderText: "#999",
   },
   orange: {
@@ -67,6 +70,7 @@ export const themeStyles = {
     darkBorder: "rgb(34, 34, 34)",
     lightInput: "#a14038",
     darkInput: "#6e2b25",
+    textHighlight: "#ffa500",
     // placeholderText: "#999",
   },
   "light blue": {
@@ -87,6 +91,7 @@ export const themeStyles = {
     darkBorder: "#7a4d66",
     lightInput: "#81ddee",
     darkInput: "#309cb0",
+    textHighlight: "#ffa500",
     // placeholderText: "#999",
   },
 };

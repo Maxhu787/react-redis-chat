@@ -122,6 +122,29 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     });
   };
 
+  const renderMessageTextWithMention = (text) => {
+    const regex = /@(\w+)/gi;
+    const match = text.match(regex);
+
+    if (regex.test(text)) {
+      if (match.includes(`@${user.username}`)) {
+        return (
+          <span
+            style={{
+              color: theme.textHighlight,
+            }}
+          >
+            {text}
+          </span>
+        );
+      } else {
+        return <span style={{ color: "#fff" }}>{text}</span>;
+      }
+    } else {
+      return text;
+    }
+  };
+
   return friendList.length > 0 ? (
     <VStack bg={bg} spacing={0} h="100%" justify="end">
       <HStack
@@ -231,8 +254,8 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         : "0 auto 0 0 !important"
                     }
                   >
-                    {/* {message.content} */}
-                    {renderMessageTextWithImages(message.content)}
+                    {renderMessageTextWithMention(message.content)}
+                    {/* {renderMessageTextWithImages(message.content)} */}
                   </Text>
                 );
               })}
@@ -360,7 +383,8 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         {/* {JSON.stringify(group.members)} */}
                         {/* {getUserData(message.from)}{" "} */}
                         {/* {JSON.stringify(getUserData(message.from))}{" "} */}
-                        {renderMessageTextWithImages(message.content)}
+                        {renderMessageTextWithMention(message.content)}
+                        {/* {renderMessageTextWithImages(message.content)} */}
                       </Text>
                     </VStack>
                   </HStack>
