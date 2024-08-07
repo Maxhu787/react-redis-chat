@@ -25,6 +25,10 @@ const ProfilePage = () => {
   const theme = getThemeStyles(currentTheme);
   const navigate = useNavigate();
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
+  const bgSecondary = useColorModeValue(
+    theme.secondaryLightBackground,
+    theme.secondaryDarkBackground,
+  );
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   const { username } = useParams();
   const [data, setData] = useState();
@@ -54,7 +58,12 @@ const ProfilePage = () => {
       });
   }, [username]);
   return !error ? (
-    <VStack bg={bg} h={"100vh"} borderRadius={"12px"} className="profile-page">
+    <VStack
+      bg={bgSecondary}
+      h={"100vh"}
+      borderRadius={"12px"}
+      className="profile-page"
+    >
       <HStack w={"100%"} p={"40px 40px 0px 40px"}>
         <IconButton
           onClick={() => {
@@ -69,15 +78,19 @@ const ProfilePage = () => {
         <VStack
           marginLeft={"20px"}
           alignItems="start"
-          borderColor={"black"}
-          borderWidth={1}
+          // borderColor={"black"}
+          // borderWidth={1}
           p={"30px"}
         >
-          <Text fontSize={"30px"}>
-            {/* {username} */}
-            hu_kaixiang
+          <Text fontSize={"30px"}>{username}</Text>
+          {/* <Text fontSize={"20px"}>A 15-year-old from Taiwan 🇹🇼</Text> */}
+          <Text fontSize={"20px"}>
+            {data
+              ? data["responce"][0]["bio"]
+                ? data["responce"][0]["bio"]
+                : "no bio added"
+              : ""}
           </Text>
-          <Text fontSize={"20px"}>A 15-year-old from Taiwan 🇹🇼</Text>
           <Button
             borderRadius={"12px"}
             backgroundColor={theme.primaryDark}
@@ -94,7 +107,7 @@ const ProfilePage = () => {
       </HStack>
       <Divider />
       <VStack>
-        {/* <Text>{JSON.stringify(data)}</Text> */}
+        <Text>{JSON.stringify(data)}</Text>
         <Text>hi</Text>
       </VStack>
     </VStack>

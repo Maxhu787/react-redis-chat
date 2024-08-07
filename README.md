@@ -111,4 +111,8 @@ unread: g4o2 {
   friend_id msg count
   group_hash last msg unread_count
 }
+await redisClient.lpush(
+  `unread:${socket.user.username}`,
+  [id, msg, count].join("\u0007")
+);
 ```
