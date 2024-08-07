@@ -4,8 +4,8 @@
   }
   #emoji-icon-container {
     position: absolute;
-    bottom: 19px;
-    left: 32px;
+    bottom: 20px;
+    left: 27px;
     cursor: pointer;
   }
   #emoji-icon {
@@ -29,11 +29,14 @@
   #image-icon:hover {
     opacity: 0.5;
   }
+  #image-icon:active {
+    opacity: 0.3;
+  }
 
   #gif-icon-container {
     position: absolute;
     cursor: pointer;
-    top: 18px;
+    top: 16px;
     right: 110px;
   }
   #gif-icon {

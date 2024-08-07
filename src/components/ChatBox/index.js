@@ -1,4 +1,9 @@
-import { Button, HStack, useColorModeValue } from "@chakra-ui/react";
+import {
+  Button,
+  HStack,
+  useColorModeValue,
+  CloseButton,
+} from "@chakra-ui/react";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import socket from "../../socket";
@@ -56,6 +61,7 @@ const CustomInputComponent = (props) => {
 
   return (
     <input
+      autoFocus
       ref={inputRef}
       name="message"
       placeholder="Type in your message..."
@@ -82,9 +88,9 @@ const CustomInputComponent = (props) => {
 const ChatBox = ({ userid, group_hash }) => {
   const { setMessages } = useContext(MessagesContext);
   const [selectedImages, setSelectedImages] = useState([]);
-  const [inputMessage, setInputMessage] = useState("");
   const { currentTheme } = useContext(ThemeContext);
   const { user } = useContext(AccountContext);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
   const handleImageUpload = (event) => {
@@ -183,92 +189,126 @@ const ChatBox = ({ userid, group_hash }) => {
         }
       }}
     >
-      <HStack
-        position={"relative"}
-        bg={bg}
-        className="chat-box"
-        as={Form}
-        w="100%"
-        px="1.4rem"
-        display={"inline-block"}
-      >
-        {typeof selectedImages !== "undefined" && selectedImages.length > 0 && (
-          <div className="image-preview-container" style={{ background: bg }}>
-            {selectedImages.map((image, index) => (
-              <div key={index} className="image-preview">
-                <img
-                  alt="not found"
-                  src={URL.createObjectURL(image)}
-                  style={{
-                    width: "100px",
-                    height: "100px",
-                    objectFit: "cover",
-                  }}
-                />
-                <Button
-                  onClick={() => handleRemoveImage(index)}
-                  backgroundColor={theme.primaryDark}
-                  color={theme.lightText}
-                  w={"80px"}
-                  fontWeight={400}
-                  fontSize={"14px"}
-                >
-                  Remove
-                </Button>
-              </div>
-            ))}
-          </div>
-        )}
-        <EmojiPicker
-          defaultSkinTone={"neutral"}
-          onEmojiClick={(data) => {
-            setInputMessage(inputMessage + data["emoji"]);
-          }}
-        />
-        <label>
-          <button id="emoji-icon-container">
-            <Icon id="emoji-icon" color={theme.lightText} as={EmojiIcon} />
-          </button>
-        </label>
-        <Field
-          name="message"
-          // inputMessage={inputMessage}
-          as={CustomInputComponent}
-        />
-        <label htmlFor="image-upload">
-          <input
-            id="image-upload"
-            name="image"
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleImageUpload}
-          />
-          <Icon
-            id="image-icon"
-            color={theme.lightText}
-            className="image-icon"
-            as={ImageIcon}
-          />
-        </label>
-        <label>
-          <button id="gif-icon-container">
-            <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
-          </button>
-        </label>
-        <Button
-          type="submit"
-          bg={theme.primaryDark}
-          borderRadius={"180px"}
-          position={"absolute"}
-          right={"26px"}
-          top={"16px"}
-          height={"40px"}
-          color={theme.lightText}
+      {({ values, setFieldValue }) => (
+        <HStack
+          position={"relative"}
+          bg={bg}
+          className="chat-box"
+          as={Form}
+          w="100%"
+          px="1.4rem"
+          display={"inline-block"}
         >
-          Send
-        </Button>
-      </HStack>
+          {typeof selectedImages !== "undefined" &&
+            selectedImages.length > 0 && (
+              <div
+                className="image-preview-container"
+                style={{ background: bg }}
+              >
+                {selectedImages.map((image, index) => (
+                  <div key={index} className="image-preview">
+                    <img
+                      alt="not found"
+                      src={URL.createObjectURL(image)}
+                      style={{
+                        width: "100px",
+                        height: "100px",
+                        objectFit: "cover",
+                      }}
+                    />
+                    <Button
+                      onClick={() => handleRemoveImage(index)}
+                      backgroundColor={theme.primaryDark}
+                      color={theme.lightText}
+                      w={"80px"}
+                      fontWeight={400}
+                      fontSize={"14px"}
+                    >
+                      Remove
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          <EmojiPicker
+            style={{ position: "absolute", bottom: "75px" }}
+            // defaultSkinTone={"neutral"}
+            defaultSkinTone={"1f3fb"}
+            skinTonesDisabled={true}
+            emojiStyle={"google"}
+            theme={useColorModeValue("light", "dark")}
+            onEmojiClick={(data) => {
+              setFieldValue("message", values["message"] + data["emoji"]);
+              setShowEmojiPicker(false);
+            }}
+            autoFocusSearch={true}
+            open={showEmojiPicker}
+            // suggestedEmojisMode={"recent"}
+          />
+          <label>
+            <Button
+              p={"0px"}
+              bg={"transparent"}
+              onClick={() => {
+                showEmojiPicker
+                  ? setShowEmojiPicker(false)
+                  : setShowEmojiPicker(true);
+              }}
+              _hover={{ bg: "transparent" }}
+              _active={{ opacity: 0.5 }}
+              id="emoji-icon-container"
+            >
+              <Icon
+                id="emoji-icon"
+                color={showEmojiPicker ? theme.primaryDark : theme.lightText}
+                as={EmojiIcon}
+              />
+            </Button>
+          </label>
+          <Field name="message" as={CustomInputComponent} />
+          <label htmlFor="image-upload">
+            <input
+              id="image-upload"
+              name="image"
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleImageUpload}
+            />
+            <Icon
+              id="image-icon"
+              color={theme.lightText}
+              className="image-icon"
+              as={ImageIcon}
+            />
+          </label>
+          <label>
+            <Button
+              p={"0px"}
+              bg={"transparent"}
+              _hover={{ bg: "transparent" }}
+              _active={{ opacity: 0.5 }}
+              id="gif-icon-container"
+            >
+              <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
+            </Button>
+          </label>
+          <Button
+            type="submit"
+            bg={theme.primaryDark}
+            borderRadius={"180px"}
+            position={"absolute"}
+            right={"26px"}
+            top={"16px"}
+            height={"40px"}
+            color={theme.lightText}
+            _hover={{ bg: theme.primaryLight }}
+            _active={{ opacity: 0.5 }}
+          >
+            Send
+          </Button>
+        </HStack>
+      )}
     </Formik>
   );
 };
