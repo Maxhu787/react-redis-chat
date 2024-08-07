@@ -3,8 +3,15 @@ const { v4: uuidv4 } = require("uuid");
 
 const createGroup = async (socket, groupMembers, cb) => {
   const groupHash = uuidv4();
-
-  for (const member of groupMembers.split(", ")) {
+  groupMembers = groupMembers.split(" ");
+  if (groupMembers.includes(socket.user.username)) {
+    let index = groupMembers.indexOf(socket.user.username);
+    groupMembers.splice(index, 1);
+    groupMembers.unshift(socket.user.username);
+  } else {
+    groupMembers.unshift(socket.user.username);
+  }
+  for (const member of groupMembers) {
     const friend = await redisClient.hgetall(`userid:${member}`);
     if (Object.keys(friend).length === 0) {
       cb({ done: false, errorMsg: "User doesn't exist." });
@@ -12,17 +19,17 @@ const createGroup = async (socket, groupMembers, cb) => {
     }
     await redisClient.lpush(`groups:${member}`, groupHash);
   }
+
   await redisClient.hset(
     `gc:${groupHash}`,
     "members",
-    groupMembers.split(", ").join("\u0007"),
+    groupMembers.join("\u0007"),
   );
 
   const newGroupChat = {
     group_hash: groupHash,
-    members: groupMembers.split(", "),
+    members: groupMembers,
   };
-  // return memebers too
   cb({ done: true, newGroupChat });
 };
 

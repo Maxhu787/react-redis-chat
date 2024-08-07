@@ -7,14 +7,15 @@
 - fix when going back to home from settings messages not automaticly loading
 - logout (kinda not working)
 - theme color to login page
-- add gc owner as index 1
-- add gc name, pfp, username maybe store all the member data in a state
 - add logout in the settings and add a tab view to the side
 - fix sidebar overflow
-- add names in gc
+- add name for gc
+- cant and friend which is not in redis but is in psql
+- fix only can add friends to group
 
 ### Features
 
+- gc group messages together if send by same user and display username on top
 - add unread messages on tab title
 - add message preview in tabs
 - add timestamp
@@ -36,6 +37,8 @@
 
 ### Done
 
+- ~~add gc name, pfp, username maybe store all the member data in a state~~
+- ~~add gc owner as index 1~~
 - ~~add something for the user to creat gc~~
 - ~~add group chats~~
 - ~~use .join("\u0007") across the app~~

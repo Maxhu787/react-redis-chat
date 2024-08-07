@@ -293,61 +293,74 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                     ) : (
                       ""
                     )}
-                    <Text
-                      maxW="30vw"
-                      fontSize="15px"
-                      as={motion.div}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      style={{ overflowWrap: "break-word" }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 15,
-                      }}
-                      bg={
-                        message.from === user.userid
-                          ? messageSentBg
-                          : messageReceiveBg
-                      }
-                      color={
-                        message.from === user.userid
-                          ? messageSentColor
-                          : messageReceiveColor
-                      }
-                      borderRadius="18px"
-                      p="7px 12px"
-                      margin="0 !important"
-                      borderTopLeftRadius={
-                        messageStyle === "messageReceiveFirst" ||
-                        messageStyle === "messageReceive"
-                          ? "4px"
-                          : ""
-                      }
-                      borderBottomLeftRadius={
-                        messageStyle === "messageReceiveLast" ||
-                        messageStyle === "messageReceive"
-                          ? "4px"
-                          : ""
-                      }
-                      borderTopRightRadius={
-                        messageStyle === "messageSentFirst" ||
-                        messageStyle === "messageSent"
-                          ? "4px"
-                          : ""
-                      }
-                      borderBottomRightRadius={
-                        messageStyle === "messageSentLast" ||
-                        messageStyle === "messageSent"
-                          ? "4px"
-                          : ""
-                      }
-                    >
-                      {/* {JSON.stringify(group.members)} */}
-                      {getUserData(message.from)}{" "}
-                      {/* {JSON.stringify(getUserData(message.from))}{" "} */}
-                      {renderMessageTextWithImages(message.content)}
-                    </Text>
+                    <VStack position={"relative"}>
+                      <Text
+                        position={"absolute"}
+                        right={"-26px"}
+                        bottom={"0px"}
+                        fontSize={"10px"}
+                        color={theme.primaryDark}
+                      >
+                        {message.from === user.userid
+                          ? ""
+                          : getUserData(message.from)}
+                      </Text>
+                      <Text
+                        maxW="30vw"
+                        fontSize="15px"
+                        as={motion.div}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        style={{ overflowWrap: "break-word" }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 200,
+                          damping: 15,
+                        }}
+                        bg={
+                          message.from === user.userid
+                            ? messageSentBg
+                            : messageReceiveBg
+                        }
+                        color={
+                          message.from === user.userid
+                            ? messageSentColor
+                            : messageReceiveColor
+                        }
+                        borderRadius="18px"
+                        p="7px 12px"
+                        margin="0 !important"
+                        borderTopLeftRadius={
+                          messageStyle === "messageReceiveFirst" ||
+                          messageStyle === "messageReceive"
+                            ? "4px"
+                            : ""
+                        }
+                        borderBottomLeftRadius={
+                          messageStyle === "messageReceiveLast" ||
+                          messageStyle === "messageReceive"
+                            ? "4px"
+                            : ""
+                        }
+                        borderTopRightRadius={
+                          messageStyle === "messageSentFirst" ||
+                          messageStyle === "messageSent"
+                            ? "4px"
+                            : ""
+                        }
+                        borderBottomRightRadius={
+                          messageStyle === "messageSentLast" ||
+                          messageStyle === "messageSent"
+                            ? "4px"
+                            : ""
+                        }
+                      >
+                        {/* {JSON.stringify(group.members)} */}
+                        {/* {getUserData(message.from)}{" "} */}
+                        {/* {JSON.stringify(getUserData(message.from))}{" "} */}
+                        {renderMessageTextWithImages(message.content)}
+                      </Text>
+                    </VStack>
                   </HStack>
                 );
               })}

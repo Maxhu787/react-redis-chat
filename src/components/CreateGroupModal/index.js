@@ -76,7 +76,7 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
                 // maxLength={32}
                 autoComplete="off"
                 autoCapitalize="off"
-                helper="(user, user, user)"
+                helper="(user user user)"
               />
             </ModalBody>
             <ModalFooter>
