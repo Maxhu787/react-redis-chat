@@ -141,7 +141,13 @@ const Sidebar = () => {
             </Button>
           </HStack>
         </HStack>
-        <VStack w="100%" style={{ flex: "19" }} as={TabList}>
+        <VStack
+          maxH={"100vh"}
+          overflowY={"scroll"}
+          w="100%"
+          style={{ flex: "19" }}
+          as={TabList}
+        >
           {friendList.length === 0 ? (
             <>
               <Text marginTop={"30px"}>Having problems loading data?</Text>

@@ -38,6 +38,7 @@
 
 ### Done
 
+- ~~fix sidebar overflow~~
 - ~~add gc name, pfp, username maybe store all the member data in a state~~
 - ~~add gc owner as index 1~~
 - ~~add something for the user to creat gc~~
