@@ -2,15 +2,22 @@
 
 ## Things to add
 
+1. https://github.com/ealush/emoji-picker-react
+2. settings page https://v2.chakra-ui.com/docs/components/switch/usage
+3. Add friend, group section async select
+   https://github.com/csandman/chakra-react-select
+   consider using graphql
+
 ### Bugs
 
-- fix image sending !!!
+- add image view in chat
+- add mention matching with image matching
+- fix image matching by fetching url first
 - fix login to be reponsive
-- fix when going back to home from settings messages not automaticly loading
-- logout (kinda not working)
 - theme color to login page
+- fix when going back to home from settings messages not automaticly loading
 - add logout in the settings and add a tab view to the side
-- fix sidebar overflow
+- logout (kinda not working)
 - add name for gc
 - cant and friend which is not in redis but is in psql
 - fix only can add friends to group
@@ -36,6 +43,8 @@
 - add background image
 - look at chat designs and redesign chat page
 - fetch url see if returns image and then display it
+- add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
+- add credits to open source page
 
 ### Done
 

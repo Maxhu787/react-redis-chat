@@ -9,6 +9,7 @@ import {
   Button,
   Box,
   Avatar,
+  useDisclosure,
 } from "@chakra-ui/react";
 import { useContext, useEffect, useRef, useState } from "react";
 import {
@@ -21,6 +22,7 @@ import ChatBox from "../ChatBox";
 import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
 import { AccountContext } from "../AccountContext";
+import ImagePreviewModal from "../ImagePreviewModal";
 
 const Chat = ({ userid, group_hash, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
@@ -29,8 +31,14 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
   const { currentTheme } = useContext(ThemeContext);
   const { user } = useContext(AccountContext);
   const [data, setData] = useState({});
+  const [imagePreviewURL, setImagePreviewURL] = useState("");
   const theme = getThemeStyles(currentTheme);
   const bottomDiv = useRef(null);
+  const {
+    isOpen: isImagePreviewModalOpen,
+    onOpen: onImagePreviewModalOpen,
+    onClose: onImagePreviewModalClose,
+  } = useDisclosure();
   const messageSentBg = useColorModeValue(theme.primaryDark, theme.primaryDark);
   const messageSentColor = useColorModeValue(theme.lightText, theme.lightText);
   const messageReceiveBg = useColorModeValue(
@@ -105,8 +113,12 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
     return textParts.map((part, index) => {
       if (part.match(imageUrlRegex)) {
         return (
-          // <Button key={index} href={part} target="_blank" rel="noreferrer noopener">
-          <button onClick={() => alert(part)}>
+          <button
+            onClick={() => {
+              setImagePreviewURL(part);
+              onImagePreviewModalOpen();
+            }}
+          >
             <img
               style={{
                 borderRadius: "12px",
@@ -151,6 +163,11 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
 
   return friendList.length > 0 ? (
     <VStack bg={bg} spacing={0} h="100%" justify="end">
+      <ImagePreviewModal
+        isOpen={isImagePreviewModalOpen}
+        onClose={onImagePreviewModalClose}
+        url={imagePreviewURL}
+      />
       <HStack
         fontSize="lg"
         padding={"12px"}

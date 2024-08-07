@@ -13,6 +13,7 @@ import { useState, useEffect, useRef } from "react";
 import "./styles.scss";
 import { getThemeStyles } from "../colorTheme";
 import { AccountContext } from "../AccountContext";
+import EmojiPicker from "emoji-picker-react";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
@@ -81,6 +82,7 @@ const CustomInputComponent = (props) => {
 const ChatBox = ({ userid, group_hash }) => {
   const { setMessages } = useContext(MessagesContext);
   const [selectedImages, setSelectedImages] = useState([]);
+  const [inputMessage, setInputMessage] = useState("");
   const { currentTheme } = useContext(ThemeContext);
   const { user } = useContext(AccountContext);
   const theme = getThemeStyles(currentTheme);
@@ -217,12 +219,22 @@ const ChatBox = ({ userid, group_hash }) => {
             ))}
           </div>
         )}
+        <EmojiPicker
+          defaultSkinTone={"neutral"}
+          onEmojiClick={(data) => {
+            setInputMessage(inputMessage + data["emoji"]);
+          }}
+        />
         <label>
           <button id="emoji-icon-container">
             <Icon id="emoji-icon" color={theme.lightText} as={EmojiIcon} />
           </button>
         </label>
-        <Field name="message" as={CustomInputComponent} />
+        <Field
+          name="message"
+          // inputMessage={inputMessage}
+          as={CustomInputComponent}
+        />
         <label htmlFor="image-upload">
           <input
             id="image-upload"
