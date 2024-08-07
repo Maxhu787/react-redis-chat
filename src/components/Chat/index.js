@@ -334,6 +334,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                     {message.from !== user.userid ? (
                       <Avatar
                         size={"sm"}
+                        bg={theme.primaryLight}
                         name={getUserData(message.from)}
                       ></Avatar>
                     ) : (

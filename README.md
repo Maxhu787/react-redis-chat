@@ -11,6 +11,7 @@
 
 ### Bugs
 
+- fix auto focus input after slecting emoji
 - add image view in chat
 - add mention matching with image matching
 - fix image matching by fetching url first
