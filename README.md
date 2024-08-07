@@ -103,3 +103,12 @@ async function checkIfImage(url) {
 //index.js;
 if (process.env.NODE_ENV !== "development") console.log = () => {};
 ```
+
+```js
+unread: g4o2 {
+  friend_id msg count
+  friend_id msg count
+  friend_id msg count
+  group_hash last msg unread_count
+}
+```

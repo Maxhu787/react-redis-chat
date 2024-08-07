@@ -190,18 +190,15 @@ const Sidebar = () => {
                 >
                   <motion.div variants={item}>
                     <HStack>
-                      <Link as={ReactRouterLink} to={`/${friend.username}`}>
-                        <Avatar
-                          name={friend.username}
-                          bg={theme.primaryDark}
-                          size={"sm"}
-                        >
-                          <AvatarBadge
-                            boxSize="1em"
-                            bg={bg(friend.connected)}
-                          />
-                        </Avatar>
-                      </Link>
+                      {/* <Link as={ReactRouterLink} to={`/${friend.username}`}> */}
+                      <Avatar
+                        name={friend.username}
+                        bg={theme.primaryDark}
+                        size={"sm"}
+                      >
+                        <AvatarBadge boxSize="1em" bg={bg(friend.connected)} />
+                      </Avatar>
+                      {/* </Link> */}
                       <Text>{friend.username}</Text>
                     </HStack>
                   </motion.div>
@@ -241,6 +238,7 @@ const Sidebar = () => {
                           <Avatar
                             name={member}
                             // src=""
+                            // border={"none"}
                             bg={theme.primaryDark}
                           />
                         ))}
