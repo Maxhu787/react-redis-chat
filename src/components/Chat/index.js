@@ -157,7 +157,9 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
             )}
             {messages
               .filter(
-                (msg) => msg.to === friend.userid || msg.from === friend.userid,
+                (msg) =>
+                  msg.to === friend.userid ||
+                  (msg.from === friend.userid && msg.to === user.userid),
               )
               .toReversed()
               .map((message, index, arr) => {
@@ -294,7 +296,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                       ""
                     )}
                     <VStack position={"relative"}>
-                      <Text
+                      {/* <Text
                         position={"absolute"}
                         right={"-26px"}
                         bottom={"0px"}
@@ -304,7 +306,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         {message.from === user.userid
                           ? ""
                           : getUserData(message.from)}
-                      </Text>
+                      </Text> */}
                       <Text
                         maxW="30vw"
                         fontSize="15px"
