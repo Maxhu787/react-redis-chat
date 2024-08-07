@@ -15,7 +15,7 @@ const Test = () => {
 
 const Views = () => {
   const { user } = useContext(AccountContext);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (user.loggedIn !== null) {

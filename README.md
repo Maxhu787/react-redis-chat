@@ -3,6 +3,7 @@
 ## Things to add
 
 1. https://github.com/ealush/emoji-picker-react
+   maybe switch to https://github.com/missive/emoji-mart
 2. settings page https://v2.chakra-ui.com/docs/components/switch/usage
 3. Add friend, group section async select
    https://github.com/csandman/chakra-react-select

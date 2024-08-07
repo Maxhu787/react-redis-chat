@@ -89,7 +89,6 @@ const ChatBox = ({ userid, group_hash }) => {
   const emojiPickerRef = useRef(null);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightBackground, theme.darkBackground);
-  const inputRef = useRef(null);
   const handleImageUpload = (event) => {
     const files = Array.from(event.target.files);
     setSelectedImages((prevImages) => [...prevImages, ...files]);
@@ -254,9 +253,6 @@ const ChatBox = ({ userid, group_hash }) => {
               onEmojiClick={(data) => {
                 setFieldValue("message", values["message"] + data["emoji"]);
                 setShowEmojiPicker(false);
-                if (inputRef.current) {
-                  inputRef.current.focus();
-                }
               }}
               autoFocusSearch={true}
               open={showEmojiPicker}
