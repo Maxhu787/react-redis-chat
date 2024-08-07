@@ -109,7 +109,11 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
         return (
           <a href={part} target="_blank" rel="noreferrer noopener">
             <img
-              style={{ borderRadius: "12px", margin: "6px 0px 5px 0px" }}
+              style={{
+                borderRadius: "12px",
+                margin: "6px 0px 5px 0px",
+                maxHeight: "280px",
+              }}
               key={index}
               src={part}
               alt="Uploaded"
@@ -254,8 +258,8 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         : "0 auto 0 0 !important"
                     }
                   >
-                    {renderMessageTextWithMention(message.content)}
-                    {/* {renderMessageTextWithImages(message.content)} */}
+                    {/* {renderMessageTextWithMention(message.content)} */}
+                    {renderMessageTextWithImages(message.content)}
                   </Text>
                 );
               })}
@@ -383,8 +387,8 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         {/* {JSON.stringify(group.members)} */}
                         {/* {getUserData(message.from)}{" "} */}
                         {/* {JSON.stringify(getUserData(message.from))}{" "} */}
-                        {renderMessageTextWithMention(message.content)}
-                        {/* {renderMessageTextWithImages(message.content)} */}
+                        {/* {renderMessageTextWithMention(message.content)} */}
+                        {renderMessageTextWithImages(message.content)}
                       </Text>
                     </VStack>
                   </HStack>

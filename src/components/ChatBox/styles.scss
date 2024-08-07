@@ -53,7 +53,7 @@
   .image-preview-container {
     display: flex;
     position: absolute;
-    width: 50vw;
+    max-width: 50vw;
     bottom: 75px;
     overflow-x: scroll;
     gap: 4px;

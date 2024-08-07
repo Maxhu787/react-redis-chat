@@ -98,7 +98,8 @@ const ChatBox = ({ userid, group_hash }) => {
     <Formik
       initialValues={{ message: "" }}
       validationSchema={Yup.object({
-        message: Yup.string().required().min(1).max(255),
+        // message: Yup.string().required().min(1).max(255),
+        message: Yup.string().max(255),
       })}
       onSubmit={(values, actions) => {
         if (
@@ -106,8 +107,10 @@ const ChatBox = ({ userid, group_hash }) => {
           selectedImages.length > 0
         ) {
           const formData = new FormData();
-          formData.append("image", selectedImages);
-          fetch("http://localhost:4000/image", {
+          formData.append("image", selectedImages[0]);
+          formData.append("key", "fd525ba7f3ea9ce40bd821260794880e");
+          // fetch("http://localhost:4000/image", {
+          fetch("https://api.imgbb.com/1/upload", {
             method: "POST",
             body: formData,
           })
@@ -127,16 +130,24 @@ const ChatBox = ({ userid, group_hash }) => {
                 msgTo = group_hash;
                 type = "gc";
               }
-              const message = {
-                to: msgTo,
-                from: user.userid,
-                // content: values.message,
-                content: values.message.concat(" ", data["filename"]),
-                type: type,
-              };
-              socket.emit("dm", message);
-              if (message.content == null || message.content.trim() === "") {
+              const content = values.message;
+              if (content == null || content.trim() === "") {
+                const message = {
+                  to: msgTo,
+                  from: user.userid,
+                  content: data["data"]["url"],
+                  type: type,
+                };
+                socket.emit("dm", message);
+                setMessages((messages) => [message, ...messages]);
               } else {
+                const message = {
+                  to: msgTo,
+                  from: user.userid,
+                  content: content.concat(" ", data["data"]["url"]),
+                  type: type,
+                };
+                socket.emit("dm", message);
                 setMessages((messages) => [message, ...messages]);
               }
               actions.resetForm();
@@ -144,7 +155,7 @@ const ChatBox = ({ userid, group_hash }) => {
             .catch((error) => {
               console.error("Error uploading image:", error);
             });
-          setSelectedImage(null);
+          setSelectedImages([]);
         } else {
           let msgTo = "";
           let type = "";
@@ -161,9 +172,9 @@ const ChatBox = ({ userid, group_hash }) => {
             content: values.message,
             type: type,
           };
-          socket.emit("dm", message);
           if (message.content == null || message.content.trim() === "") {
           } else {
+            socket.emit("dm", message);
             setMessages((messages) => [message, ...messages]);
           }
           actions.resetForm();
