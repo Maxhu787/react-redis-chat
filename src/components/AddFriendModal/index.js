@@ -66,6 +66,9 @@ const AddFriendModal = ({ isOpen, onClose }) => {
               <Heading as="p" color="red.300" textAlign="center" fontSize="sm">
                 {error}
               </Heading>
+              <Heading size={"sm"} marginBottom={"12px"}>
+                Enter username
+              </Heading>
               <AsyncSelect
                 helper="Ask them to create one :)"
                 name="friendName"
