@@ -10,39 +10,14 @@ import {
   ModalOverlay,
   useColorModeValue,
 } from "@chakra-ui/react";
-import TextField from "../TextField";
 import { Form, Formik } from "formik";
 import socket from "../../socket";
-import { useState } from "react";
-import { useCallback } from "react";
+import { useState, useCallback, useContext } from "react";
 import { FriendContext } from "../../pages/HomePage/";
-import { useContext } from "react";
 import { getThemeStyles } from "../colorTheme";
 import { ThemeContext } from "../ThemeContext";
-import { AsyncSelect, chakraComponents } from "chakra-react-select";
-
-const Yup = require("yup");
-
-const asyncComponents = {
-  LoadingIndicator: (props) => (
-    <chakraComponents.LoadingIndicator
-      // The color of the main line which makes up the spinner
-      // This could be accomplished using `chakraStyles` but it is also available as a custom prop
-      color="currentColor" // <-- This default's to your theme's text color (Light mode: gray.700 | Dark mode: whiteAlpha.900)
-      // The color of the remaining space that makes up the spinner
-      emptyColor="transparent"
-      // The `size` prop on the Chakra spinner
-      // Defaults to one size smaller than the Select's size
-      spinnerSize="md"
-      // A CSS <time> variable (s or ms) which determines the time it takes for the spinner to make one full rotation
-      speed="0.45s"
-      // A CSS size string representing the thickness of the spinner's line
-      thickness="2px"
-      // Don't forget to forward the props!
-      {...props}
-    />
-  ),
-};
+import { AsyncSelect } from "../AsyncSelect";
+import * as Yup from "yup";
 
 const AddFriendModal = ({ isOpen, onClose }) => {
   const [error, setError] = useState("");
@@ -91,22 +66,10 @@ const AddFriendModal = ({ isOpen, onClose }) => {
               <Heading as="p" color="red.300" textAlign="center" fontSize="sm">
                 {error}
               </Heading>
-              {/* <TextField
-                // name="friendName"
-                type="text"
-                label="Friend's name"
-                placeholder="Enter friend's username"
-                // minLength={2}
-                // maxLength={32}
-                autoComplete="off"
-                autoCapitalize="off"
-                helper="Ask them to create one :)"
-              /> */}
               <AsyncSelect
-                // isMulti
+                helper="Ask them to create one :)"
                 name="friendName"
                 placeholder="Enter friend's username"
-                components={asyncComponents}
                 loadOptions={(inputValue, callback) => {
                   fetch(`http://localhost:4000/api/allusers`, {
                     method: "GET",
@@ -135,7 +98,12 @@ const AddFriendModal = ({ isOpen, onClose }) => {
                             .toLowerCase()
                             .includes(inputValue.toLowerCase()),
                         );
-                        callback(values);
+                        callback(
+                          values.map((user) => ({
+                            label: user.username,
+                            value: user.username,
+                          })),
+                        );
                       }
                     });
                 }}
