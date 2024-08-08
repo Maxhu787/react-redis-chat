@@ -18,8 +18,6 @@
 - fix login to be reponsive
 - theme color to login page
 - fix when going back to home from settings messages not automaticly loading
-- add logout in the settings and add a tab view to the side
-- logout (kinda not working)
 - add name for gc
 - cant and friend which is not in redis but is in psql
 - fix only can add friends to group
