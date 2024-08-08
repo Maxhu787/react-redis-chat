@@ -16,12 +16,13 @@ import {
   TabPanel,
   Button,
 } from "@chakra-ui/react";
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { ThemeContext } from "../../components/ThemeContext";
 import { themeStylesList, getThemeStyles } from "../../components/colorTheme";
 import { ArrowBackIcon } from "@chakra-ui/icons";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { AccountContext } from "../../components/AccountContext";
 
 const container = {
   hidden: { opacity: 1, scale: 0 },
@@ -44,6 +45,7 @@ const item = {
 };
 
 const SettingsPage = () => {
+  const { user, setUser } = useContext(AccountContext);
   const { currentTheme, setCurrentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const messageSentBg = useColorModeValue(theme.primaryDark, theme.primaryDark);
@@ -63,7 +65,13 @@ const SettingsPage = () => {
     theme.secondaryDarkBackground,
   );
   const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
+  useEffect(() => {
+    document.title = "Settings • TCSN";
 
+    if (user.loggedIn !== true) {
+      navigate("/");
+    }
+  }, []);
   const messages = [
     {
       to: "friend",
@@ -91,6 +99,26 @@ const SettingsPage = () => {
       content: "yessirrr 😉",
     },
   ];
+
+  const handleLogout = () => {
+    fetch("http://localhost:4000/auth/logout", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .catch((err) => {
+        alert(err);
+        return;
+      })
+      .then((res) => {
+        if (!res || !res.ok || res.status >= 400) {
+          return;
+        }
+        navigate(0);
+      });
+  };
 
   return (
     <>
@@ -293,6 +321,21 @@ const SettingsPage = () => {
                 borderRadius="1px"
               />
             </Tabs>
+          </TabPanel>
+          <TabPanel>
+            <HStack>
+              <Heading marginLeft={"12px"}>Account</Heading>
+            </HStack>
+            <Divider />
+            <Button
+              backgroundColor={theme.primaryDark}
+              color={theme.lightText}
+              onClick={handleLogout}
+              _hover={{ bg: theme.primaryLight, cursor: "pointer" }}
+              _active={{ bg: "#777", cursor: "pointer" }}
+            >
+              Logout
+            </Button>
           </TabPanel>
         </TabPanels>
       </Flex>

@@ -80,26 +80,6 @@ const Sidebar = () => {
   };
   const bgProfile = useColorModeValue("#fff", "#222");
 
-  const handleLogout = () => {
-    fetch("http://localhost:4000/auth/logout", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .catch((err) => {
-        alert(err);
-        return;
-      })
-      .then((res) => {
-        if (!res || !res.ok || res.status >= 400) {
-          return;
-        }
-        navigate("/");
-      });
-  };
-
   return (
     <>
       <VStack
@@ -282,15 +262,6 @@ const Sidebar = () => {
           >
             <Icon height={"22px"} width={"22px"} as={SettingsIcon} />
           </Button>
-          {/* <Button
-            backgroundColor={theme.primaryDark}
-            color={theme.lightText}
-            onClick={handleLogout}
-            _hover={{ bg: theme.primaryLight, cursor: "pointer" }}
-            _active={{ bg: "#777", cursor: "pointer" }}
-          >
-            Logout
-          </Button> */}
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />
