@@ -6,7 +6,7 @@
    maybe switch to https://github.com/missive/emoji-mart
 2. Add friend, group section async select
    https://github.com/csandman/chakra-react-select
-   consider using graphql
+   graphql
 
 ### Bugs
 
@@ -42,7 +42,7 @@
 - look at chat designs and redesign chat page
 - fetch url see if returns image and then display it
 - add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
-- add credits to open source page
+- add credits
 
 ### Done
 
@@ -122,4 +122,7 @@ await redisClient.lpush(
   `unread:${socket.user.username}`,
   [id, msg, count].join("\u0007")
 );
+dm.js
+if msg.to user.status !== "online"
+redisClient.lpush(unread:friend, msg.from, msg, count+=1)
 ```

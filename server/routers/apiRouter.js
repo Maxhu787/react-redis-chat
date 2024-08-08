@@ -124,4 +124,25 @@ router.get(
   },
 );
 
+router.get("/allusers", rateLimiter(60, 100, "fuck off"), async (req, res) => {
+  const users = await pool.query("SELECT username from users");
+
+  if (users.rowCount === 0) {
+    res.setHeader("Content-Type", "application/json");
+    res.send(JSON.stringify({ responce: false }, null, 3));
+  } else {
+    data = [];
+    users["rows"].map((user) => {
+      data.push({
+        username: user.username,
+        value: user.username,
+        label: user.username,
+        colorScheme: "blue",
+      });
+    });
+    res.setHeader("Content-Type", "application/json");
+    res.send(JSON.stringify({ responce: data }, null, 3));
+  }
+});
+
 module.exports = router;
