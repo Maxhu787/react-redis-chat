@@ -13,7 +13,6 @@
 
 - add input scales upward in height
 - fix auto focus input after slecting emoji
-- add image view in chat
 - add mention matching with image matching
 - fix image matching by fetching url first
 - fix login to be reponsive
@@ -28,8 +27,7 @@
 ### Features
 
 - gc group messages together if send by same user and display username on top
-- add unread messages on tab title
-- add message preview in tabs
+- add unread messages on tab title, message preview in tabs
 - add timestamp
 - add edit bio in settings add tabs to the left
 - add status message online status

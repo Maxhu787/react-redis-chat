@@ -78,6 +78,7 @@ const Sidebar = () => {
     }
     return color;
   };
+  const bgProfile = useColorModeValue("#fff", "#222");
 
   const handleLogout = () => {
     fetch("http://localhost:4000/auth/logout", {
@@ -257,23 +258,31 @@ const Sidebar = () => {
           w="100%"
           p={"20px"}
         >
-          <HStack>
-            <Link as={ReactRouterLink} to={`/${user.username}`}>
-              <Avatar name={user.username} bg={theme.primaryDark} size={"sm"}>
-                <AvatarBadge boxSize="1em" bg="green.500" />
-              </Avatar>
-            </Link>
-            <Text fontSize={"16px"}>{user.username}</Text>
-          </HStack>
+          <Button
+            height={"45px"}
+            p={"4px 8px 4px 8px"}
+            borderRadius={"10px"}
+            onClick={() => {
+              navigate(`/${user.username}`);
+            }}
+          >
+            <Avatar name={user.username} bg={theme.primaryDark} size={"sm"}>
+              <AvatarBadge boxSize="1em" bg="green.500" />
+            </Avatar>
+            <Text marginLeft={"8px"} fontSize={"16px"}>
+              {user.username}
+            </Text>
+          </Button>
           <Button
             onClick={() => {
               navigate("/settings");
             }}
-            p={"2px"}
+            height={"42px"}
+            p={"10px"}
           >
             <Icon height={"22px"} width={"22px"} as={SettingsIcon} />
           </Button>
-          <Button
+          {/* <Button
             backgroundColor={theme.primaryDark}
             color={theme.lightText}
             onClick={handleLogout}
@@ -281,7 +290,7 @@ const Sidebar = () => {
             _active={{ bg: "#777", cursor: "pointer" }}
           >
             Logout
-          </Button>
+          </Button> */}
         </HStack>
       </VStack>
       <AddFriendModal isOpen={isOpen} onClose={onClose} />

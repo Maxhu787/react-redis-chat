@@ -63,28 +63,32 @@ const ProfilePage = () => {
       h={"100vh"}
       borderRadius={"12px"}
       className="profile-page"
+      position={"relative"}
     >
-      <HStack w={"100%"} p={"40px 40px 0px 40px"}>
-        <IconButton
-          onClick={() => {
-            navigate("/home");
-          }}
-          bg={theme.primaryDark}
-          aria-label="Search database"
-          borderRadius={"30px"}
-          icon={<ArrowBackIcon />}
-        />
-        <Avatar marginLeft={"20px"} height={"180px"} width={"180px"} />
-        <VStack
+      <IconButton
+        onClick={() => {
+          navigate("/home");
+        }}
+        position={"absolute"}
+        top={"12px"}
+        left={"16px"}
+        bg={theme.primaryDark}
+        aria-label="Search database"
+        borderRadius={"30px"}
+        icon={<ArrowBackIcon />}
+      />
+      <HStack w={"100%"} p={"40px 40px 0px 80px"}>
+        <Avatar
+          height={"180px"}
+          width={"180px"}
+          name={username}
+          size={"2xl"}
           marginLeft={"20px"}
-          alignItems="start"
-          // borderColor={"black"}
-          // borderWidth={1}
-          p={"30px"}
-        >
+        />
+        <VStack marginLeft={"20px"} alignItems="start" p={"30px"}>
           <Text fontSize={"30px"}>{username}</Text>
-          {/* <Text fontSize={"20px"}>A 15-year-old from Taiwan 🇹🇼</Text> */}
-          <Text fontSize={"20px"}>
+          {/* <Text fontSize={"18px"}>A 15-year-old from Taiwan 🇹🇼</Text> */}
+          <Text fontSize={"18px"}>
             {data
               ? data["responce"][0]["bio"]
                 ? data["responce"][0]["bio"]
