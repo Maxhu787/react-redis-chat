@@ -2,6 +2,7 @@ const redisClient = require("../../config/redis");
 const parseFriendList = require("./parseFriendList");
 
 const initializeUser = async (socket) => {
+  console.log("init");
   socket.user = { ...socket.request.session.user };
   socket.join(socket.user.userid);
   await redisClient.hset(
@@ -23,7 +24,7 @@ const initializeUser = async (socket) => {
   if (friendRooms.length > 0) {
     socket.to(friendRooms).emit("connected", true, socket.user.username);
   }
-  console.log(`${socket.user.username} connected`, parsedFriendList);
+  // console.log(`${socket.user.username} connected`, parsedFriendList);
   socket.emit("friends", parsedFriendList);
 
   //groups
@@ -42,7 +43,7 @@ const initializeUser = async (socket) => {
         members: memebersParsed,
       });
     } else {
-      console.log("err: Group not found", group);
+      // console.log("err: Group not found", group);
     }
   }
   socket.emit("groups", parsedGroupList);

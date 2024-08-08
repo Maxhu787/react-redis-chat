@@ -15,7 +15,7 @@ import {
   Avatar,
   AvatarGroup,
 } from "@chakra-ui/react";
-import { React, useContext } from "react";
+import { React, useContext, useEffect } from "react";
 import { FriendContext } from "../../pages/HomePage";
 import { GroupsContext } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
@@ -79,6 +79,9 @@ const Sidebar = () => {
     return color;
   };
   const bgProfile = useColorModeValue("#fff", "#222");
+  useEffect(() => {
+    socket.emit("fetch_data");
+  }, []);
 
   return (
     <>
