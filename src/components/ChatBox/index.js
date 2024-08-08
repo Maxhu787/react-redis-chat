@@ -55,7 +55,7 @@ const CustomInputComponent = (props) => {
   }, []);
 
   return (
-    <input
+    <textarea
       autoFocus
       ref={inputRef}
       name="message"
@@ -68,12 +68,17 @@ const CustomInputComponent = (props) => {
         paddingBottom: "12px",
         paddingLeft: "48px",
         paddingRight: "175px",
-        borderRadius: "120px",
         fontSize: "16px",
         marginBottom: "16px",
         marginTop: "12px",
         color: theme.lightText,
+        borderRadius: "24px",
+
+        // height: "48px",
+        // height: "100px",
+        resize: "none",
       }}
+      rows={10}
       type="text"
       {...props}
     />
@@ -279,7 +284,6 @@ const ChatBox = ({ userid, group_hash }) => {
               />
             </Button>
           </label>
-          <Field name="message" as={CustomInputComponent} />
           <label htmlFor="image-upload">
             <input
               id="image-upload"
@@ -307,6 +311,7 @@ const ChatBox = ({ userid, group_hash }) => {
               <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
             </Button>
           </label>
+          <Field name="message" as={CustomInputComponent} />
           <Button
             type="submit"
             bg={theme.primaryDark}
