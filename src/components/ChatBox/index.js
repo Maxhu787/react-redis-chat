@@ -17,9 +17,27 @@ import EmojiPicker from "emoji-picker-react";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
+  const [value, setValue] = useState("test");
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightInput, theme.darkInput);
+  const useAutosizeTextArea = (textAreaRef, value) => {
+    useEffect(() => {
+      if (textAreaRef) {
+        textAreaRef.style.height = "0px";
+        const scrollHeight = textAreaRef.scrollHeight;
+
+        textAreaRef.style.height = scrollHeight + "px";
+      }
+    }, [textAreaRef, value]);
+  };
+  useAutosizeTextArea(inputRef.current, value);
+
+  const handleChange = (e) => {
+    const val = e.target?.value;
+
+    setValue(val);
+  };
 
   useEffect(() => {
     const handleKeyPress = (event) => {
@@ -73,12 +91,11 @@ const CustomInputComponent = (props) => {
         marginTop: "12px",
         color: theme.lightText,
         borderRadius: "24px",
-
-        // height: "48px",
-        // height: "100px",
         resize: "none",
       }}
-      rows={10}
+      rows={1}
+      onChange={handleChange}
+      value={value}
       type="text"
       {...props}
     />
