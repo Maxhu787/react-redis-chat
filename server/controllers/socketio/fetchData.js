@@ -2,7 +2,6 @@ const redisClient = require("../../config/redis");
 const parseFriendList = require("./parseFriendList");
 
 const fetchData = async (socket) => {
-  console.log("fetch");
   const friendList = await redisClient.lrange(
     `friends:${socket.user.username}`,
     0,
