@@ -8,6 +8,7 @@ import {
   Container,
   Button,
   Box,
+  Link,
   Avatar,
   useDisclosure,
 } from "@chakra-ui/react";
@@ -23,6 +24,7 @@ import { getThemeStyles } from "../../components/colorTheme";
 import { motion } from "framer-motion";
 import { AccountContext } from "../AccountContext";
 import ImagePreviewModal from "../ImagePreviewModal";
+import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
 
 const Chat = ({ userid, group_hash, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
@@ -332,12 +334,17 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                     maxW="30vw"
                   >
                     {message.from !== user.userid ? (
-                      <Avatar
-                        size={"sm"}
-                        bg={theme.primaryLight}
-                        name={getUserData(message.from)}
-                        // name={`${getUserData(message.from).slice(0, 1)} ${getUserData(message.from).slice(-1)}`}
-                      ></Avatar>
+                      <Link
+                        as={ReactRouterLink}
+                        to={`/${getUserData(message.from)}`}
+                      >
+                        <Avatar
+                          size={"sm"}
+                          bg={theme.primaryLight}
+                          name={getUserData(message.from)}
+                          // name={`${getUserData(message.from).slice(0, 1)} ${getUserData(message.from).slice(-1)}`}
+                        ></Avatar>
+                      </Link>
                     ) : (
                       ""
                     )}

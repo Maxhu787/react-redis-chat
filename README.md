@@ -7,6 +7,8 @@
 2. Add friend, group section async select
    https://github.com/csandman/chakra-react-select
    graphql
+   open profile as modal
+   set message on window not focus
 
 ### Bugs
 

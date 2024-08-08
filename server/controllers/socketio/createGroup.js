@@ -3,7 +3,7 @@ const { v4: uuidv4 } = require("uuid");
 
 const createGroup = async (socket, groupMembers, cb) => {
   const groupHash = uuidv4();
-  // groupMembers = groupMembers.split(" ");
+  groupMembers = groupMembers.split(" ");
   if (groupMembers.includes(socket.user.username)) {
     let index = groupMembers.indexOf(socket.user.username);
     groupMembers.splice(index, 1);
