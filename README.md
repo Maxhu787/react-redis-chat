@@ -11,6 +11,7 @@
 
 ### Bugs
 
+- add input scales upward in height
 - fix auto focus input after slecting emoji
 - add image view in chat
 - add mention matching with image matching
