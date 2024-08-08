@@ -11,13 +11,13 @@
 
 ### Bugs
 
+- init user fetches two times
 - add input scales upward in height
 - fix auto focus input after slecting emoji
 - add mention matching with image matching
 - fix image matching by fetching url first
 - fix login to be reponsive
 - theme color to login page
-- fix when going back to home from settings messages not automaticly loading
 - add name for gc
 - cant and friend which is not in redis but is in psql
 - fix only can add friends to group
