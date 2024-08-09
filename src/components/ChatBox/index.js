@@ -17,24 +17,9 @@ import EmojiPicker from "emoji-picker-react";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
-  const [value, setValue] = useState("");
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightInput, theme.darkInput);
-
-  useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.style.height = "0px";
-      const scrollHeight = inputRef.current.scrollHeight;
-
-      inputRef.current.style.height = scrollHeight + "px";
-      console.log(inputRef.current.style.height, scrollHeight);
-    }
-  }, [inputRef.current, value]);
-
-  const handleChange = (e) => {
-    setValue(e.target.value);
-  };
 
   useEffect(() => {
     const handleKeyPress = (event) => {
@@ -65,6 +50,14 @@ const CustomInputComponent = (props) => {
     };
   }, []);
 
+  const auto_grow = () => {
+    const element = inputRef.current;
+    if (element.style.height.slice(0, -2) < 144) {
+      element.style.height = "5px";
+      element.style.height = `${element.scrollHeight}px`;
+    }
+  };
+
   return (
     <textarea
       autoFocus
@@ -87,11 +80,7 @@ const CustomInputComponent = (props) => {
         resize: "none",
       }}
       rows={1}
-      // onChange={handleChange}
-      onChange={() => {
-        alert("test");
-      }}
-      value={value}
+      onInput={auto_grow}
       type="text"
       {...props}
     />
