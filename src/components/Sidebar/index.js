@@ -225,7 +225,7 @@ const Sidebar = () => {
                           />
                         ))}
                       </AvatarGroup>
-                      <Text>{group.members.join(", ")}</Text>
+                      <Text>{group.members.join(" ")}</Text>
                     </HStack>
                   </motion.div>
                 </HStack>
