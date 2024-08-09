@@ -52,9 +52,19 @@ const CustomInputComponent = (props) => {
 
   const auto_grow = () => {
     const element = inputRef.current;
-    if (element.style.height.slice(0, -2) < 144) {
-      element.style.height = "5px";
-      element.style.height = `${element.scrollHeight}px`;
+
+    element.style.height = "5px";
+
+    const newHeight = element.scrollHeight;
+
+    const maxHeight = 144;
+
+    if (newHeight <= maxHeight) {
+      element.style.height = `${newHeight}px`;
+      element.style.overflowY = "hidden";
+    } else {
+      element.style.height = `${maxHeight}px`;
+      element.style.overflowY = "scroll";
     }
   };
 
