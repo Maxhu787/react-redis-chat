@@ -14,6 +14,7 @@ const createGroup = async (socket, groupMembers, cb) => {
 
   if (groupMembers.length <= 1) {
     cb({ done: false, errorMsg: "Please enter two or more members" });
+    return;
   }
 
   for (const member of groupMembers) {

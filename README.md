@@ -4,11 +4,10 @@
 
 1. https://github.com/ealush/emoji-picker-react
    maybe switch to https://github.com/missive/emoji-mart
-2. Add friend, group section async select
-   https://github.com/csandman/chakra-react-select
+
    graphql
    open profile as modal
-   set message on window not focus
+   set title on window not focus
 
 ### Bugs
 
@@ -17,10 +16,9 @@
 - fix auto focus input after slecting emoji
 - add mention matching with image matching
 - fix image matching by fetching url first
-- fix login to be reponsive
-- theme color to login page
+- fix login to be reponsive and theme
 - add name for gc
-- cant and friend which is not in redis but is in psql
+- cant add friend which is not in redis but is in psql
 - fix only can add friends to group
 
 ### Features
