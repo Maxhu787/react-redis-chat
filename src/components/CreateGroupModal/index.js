@@ -61,11 +61,9 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
         <Formik
           validateOnChange={false}
           validateOnBlur={false}
-          initialValues={{ groupMembers: "" }}
+          initialValues={{ groupMembers: [] }}
           validationSchema={Yup.object({
-            groupMembers: Yup.string().required("required"),
-            // .min(2, "invalid username")
-            // .max(32, "invalid username"),
+            // groupMembers: Yup.string().required("required"),
           })}
           onSubmit={(values) => {
             socket.emit(
@@ -82,72 +80,76 @@ const CreateGroupModal = ({ isOpen, onClose }) => {
             );
           }}
         >
-          <Form>
-            <ModalBody>
-              <Heading as="p" color="red.300" textAlign="center" fontSize="sm">
-                {error}
-              </Heading>
-              <AsyncSelect
-                isMulti
-                name="groupMembers"
-                placeholder="Enter friend's username"
-                components={asyncComponents}
-                loadOptions={(inputValue, callback) => {
-                  fetch(`http://localhost:4000/api/allusers`, {
-                    method: "GET",
-                    credentials: "include",
-                    headers: {
-                      "Content-Type": "application/json",
-                    },
-                  })
-                    .catch((err) => {
-                      return;
+          {(formik) => (
+            <Form>
+              <ModalBody>
+                <Heading
+                  as="p"
+                  color="red.300"
+                  textAlign="center"
+                  fontSize="sm"
+                >
+                  {error}
+                </Heading>
+                <Heading size={"sm"} marginBottom={"12px"}>
+                  Enter usernames
+                </Heading>
+                <AsyncSelect
+                  isMulti
+                  onChange={(d) => {
+                    let a = d.map((item) => item.username);
+                    formik.values.groupMembers = a;
+                  }}
+                  name="groupMembers"
+                  placeholder="Enter friend's username"
+                  components={asyncComponents}
+                  loadOptions={(inputValue, callback) => {
+                    fetch(`http://localhost:4000/api/allusers`, {
+                      method: "GET",
+                      credentials: "include",
+                      headers: {
+                        "Content-Type": "application/json",
+                      },
                     })
-                    .then((res) => {
-                      if (!res || !res.ok || res.status >= 400) {
+                      .catch((err) => {
                         return;
-                      }
-                      return res.json();
-                    })
-                    .then((res) => {
-                      if (res["responce"] === false) {
-                        alert("err");
-                        return err;
-                      } else {
-                        const temp = res["responce"];
-                        const values = temp.filter((i) =>
-                          i.username
-                            .toLowerCase()
-                            .includes(inputValue.toLowerCase()),
-                        );
-                        callback(values);
-                      }
-                    });
-                }}
-              />
-              <TextField
-                name="groupMembers"
-                type="text"
-                label="Enter usernames"
-                placeholder="Enter friend's username"
-                // minLength={2}
-                // maxLength={32}
-                autoComplete="off"
-                autoCapitalize="off"
-                helper="(user user user)"
-              />
-            </ModalBody>
-            <ModalFooter>
-              <Button
-                type="submit"
-                bg={theme.primaryDark}
-                borderRadius={"180px"}
-                color={theme.lightText}
-              >
-                Submit
-              </Button>
-            </ModalFooter>
-          </Form>
+                      })
+                      .then((res) => {
+                        if (!res || !res.ok || res.status >= 400) {
+                          return;
+                        }
+                        return res.json();
+                      })
+                      .then((res) => {
+                        if (res["responce"] === false) {
+                          alert("err");
+                          return err;
+                        } else {
+                          const temp = res["responce"];
+                          const values = temp.filter((i) =>
+                            i.username
+                              .toLowerCase()
+                              .includes(inputValue.toLowerCase()),
+                          );
+                          callback(values);
+                        }
+                      });
+                  }}
+                />
+                <TextField display="none" name="groupMembers" />
+              </ModalBody>
+              <ModalFooter>
+                <Button
+                  type="submit"
+                  bg={theme.primaryDark}
+                  borderRadius={"180px"}
+                  color={theme.lightText}
+                >
+                  Submit
+                </Button>
+              </ModalFooter>
+            </Form>
+          )}
         </Formik>
       </ModalContent>
     </Modal>

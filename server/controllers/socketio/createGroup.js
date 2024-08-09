@@ -3,7 +3,6 @@ const { v4: uuidv4 } = require("uuid");
 
 const createGroup = async (socket, groupMembers, cb) => {
   const groupHash = uuidv4();
-  groupMembers = groupMembers.split(" ");
 
   if (groupMembers.includes(socket.user.username)) {
     let index = groupMembers.indexOf(socket.user.username);
@@ -12,6 +11,11 @@ const createGroup = async (socket, groupMembers, cb) => {
   } else {
     groupMembers.unshift(socket.user.username);
   }
+
+  if (groupMembers.length <= 1) {
+    cb({ done: false, errorMsg: "Please enter two or more members" });
+  }
+
   for (const member of groupMembers) {
     const friend = await redisClient.hgetall(`userid:${member}`);
     if (Object.keys(friend).length === 0) {
