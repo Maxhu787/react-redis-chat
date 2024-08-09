@@ -17,26 +17,23 @@ import EmojiPicker from "emoji-picker-react";
 
 const CustomInputComponent = (props) => {
   const inputRef = useRef(null);
-  const [value, setValue] = useState("test");
+  const [value, setValue] = useState("");
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
   const bg = useColorModeValue(theme.lightInput, theme.darkInput);
-  const useAutosizeTextArea = (textAreaRef, value) => {
-    useEffect(() => {
-      if (textAreaRef) {
-        textAreaRef.style.height = "0px";
-        const scrollHeight = textAreaRef.scrollHeight;
 
-        textAreaRef.style.height = scrollHeight + "px";
-      }
-    }, [textAreaRef, value]);
-  };
-  useAutosizeTextArea(inputRef.current, value);
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.style.height = "0px";
+      const scrollHeight = inputRef.current.scrollHeight;
+
+      inputRef.current.style.height = scrollHeight + "px";
+      console.log(inputRef.current.style.height, scrollHeight);
+    }
+  }, [inputRef.current, value]);
 
   const handleChange = (e) => {
-    const val = e.target?.value;
-
-    setValue(val);
+    setValue(e.target.value);
   };
 
   useEffect(() => {
@@ -48,18 +45,14 @@ const CustomInputComponent = (props) => {
           return;
         } else {
           event.preventDefault();
-          if (inputRef.current) {
-            input.focus();
-            input.select();
-          }
+          input?.focus();
+          input?.select();
         }
       }
       if (event.keyCode === 27) {
         if (input === document.activeElement) {
           event.preventDefault();
-          if (inputRef.current) {
-            input.blur();
-          }
+          input?.blur();
           window.focus();
         }
       }
@@ -94,7 +87,10 @@ const CustomInputComponent = (props) => {
         resize: "none",
       }}
       rows={1}
-      onChange={handleChange}
+      // onChange={handleChange}
+      onChange={() => {
+        alert("test");
+      }}
       value={value}
       type="text"
       {...props}
