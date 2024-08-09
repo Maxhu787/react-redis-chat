@@ -266,6 +266,7 @@ const ChatBox = ({ userid, group_hash }) => {
               defaultSkinTone={"1f3fb"}
               skinTonesDisabled={true}
               emojiStyle={"google"}
+              // emojiStyle={"native"}
               theme={useColorModeValue("light", "dark")}
               onEmojiClick={(data) => {
                 setFieldValue("message", values["message"] + data["emoji"]);

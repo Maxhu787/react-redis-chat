@@ -8,6 +8,7 @@
    graphql
    open profile as modal
    set title on window not focus
+   add api endpoint fetch only friends from user
 
 ### Bugs
 
@@ -43,6 +44,7 @@
 - fetch url see if returns image and then display it
 - add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
 - add credits
+- add reactions to messages
 
 ### Done
 

@@ -83,6 +83,7 @@ const ProfilePage = () => {
           width={"180px"}
           name={username}
           size={"2xl"}
+          bg={theme.primaryDark}
           marginLeft={"20px"}
         />
         <VStack marginLeft={"20px"} alignItems="start" p={"30px"}>
