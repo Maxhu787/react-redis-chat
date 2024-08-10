@@ -24,7 +24,6 @@ const CustomInputComponent = (props) => {
   useEffect(() => {
     const handleKeyPress = (event) => {
       const input = inputRef.current;
-
       if (event.keyCode === 191) {
         if (input === document.activeElement) {
           return;
@@ -42,9 +41,7 @@ const CustomInputComponent = (props) => {
         }
       }
     };
-
     window.addEventListener("keydown", handleKeyPress);
-
     return () => {
       window.removeEventListener("keydown", handleKeyPress);
     };
@@ -65,8 +62,9 @@ const CustomInputComponent = (props) => {
         auto_grow();
       } else {
         event.preventDefault();
-        alert("submit");
-        inputRef.current.style.height = "50px";
+        // alert("submit");
+        props.handleSubmit();
+        inputRef.current.style.height = "48px";
         inputRef.current.style.overflowY = "hidden";
       }
     }
@@ -74,13 +72,9 @@ const CustomInputComponent = (props) => {
 
   const auto_grow = () => {
     const element = inputRef.current;
-
     element.style.height = "5px";
-
     const newHeight = element.scrollHeight;
-
     const maxHeight = 144;
-
     if (newHeight <= maxHeight) {
       element.style.height = `${newHeight}px`;
       element.style.overflowY = "hidden";
@@ -242,7 +236,7 @@ const ChatBox = ({ userid, group_hash }) => {
         }
       }}
     >
-      {({ values, setFieldValue }) => (
+      {({ values, setFieldValue, handleSubmit }) => (
         <HStack
           position={"relative"}
           bg={bg}
@@ -348,7 +342,11 @@ const ChatBox = ({ userid, group_hash }) => {
               <Icon id="gif-icon" color={theme.lightText} as={GifIcon} />
             </Button>
           </label>
-          <Field name="message" as={CustomInputComponent} />
+          <Field
+            name="message"
+            handleSubmit={() => handleSubmit()}
+            as={CustomInputComponent}
+          />
           <Button
             type="submit"
             bg={theme.primaryDark}
