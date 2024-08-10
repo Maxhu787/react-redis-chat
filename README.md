@@ -10,6 +10,9 @@
    set title on window not focus
    add api endpoint fetch only friends from user
 
+   textarea submit when enter and change line when shift enter
+   render new lines in chat
+
 ### Bugs
 
 - init user fetches two times
