@@ -50,6 +50,28 @@ const CustomInputComponent = (props) => {
     };
   }, []);
 
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      if (event.shiftKey) {
+        event.preventDefault();
+        const { selectionStart, selectionEnd } = event.target;
+        const value = event.target.value;
+        event.target.value =
+          value.substring(0, selectionStart) +
+          "\n" +
+          value.substring(selectionEnd);
+        inputRef.current.selectionStart = inputRef.current.selectionEnd =
+          selectionStart + 1;
+        auto_grow();
+      } else {
+        event.preventDefault();
+        alert("submit");
+        inputRef.current.style.height = "50px";
+        inputRef.current.style.overflowY = "hidden";
+      }
+    }
+  };
+
   const auto_grow = () => {
     const element = inputRef.current;
 
@@ -66,6 +88,7 @@ const CustomInputComponent = (props) => {
       element.style.height = `${maxHeight}px`;
       element.style.overflowY = "scroll";
     }
+    element.scrollTop = element.scrollHeight;
   };
 
   return (
@@ -92,6 +115,7 @@ const CustomInputComponent = (props) => {
       rows={1}
       onInput={auto_grow}
       type="text"
+      onKeyDown={handleKeyDown}
       {...props}
     />
   );
