@@ -10,13 +10,11 @@
    set title on window not focus
    add api endpoint fetch only friends from user
 
-   textarea submit when enter and change line when shift enter
-   render new lines in chat
+store new lines in redis and render properly
 
 ### Bugs
 
 - init user fetches two times
-- add input scales upward in height
 - fix auto focus input after slecting emoji
 - add mention matching with image matching
 - fix image matching by fetching url first
@@ -38,13 +36,10 @@
 - add scroll to bottom btn
 - add a main general chat
 - add typing status
-- hide nav button
 - add message editing
-- image storage do yourself
 - more animations
 - add background image
 - look at chat designs and redesign chat page
-- fetch url see if returns image and then display it
 - add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
 - add credits
 - add reactions to messages
@@ -92,12 +87,6 @@ it makes every chat app better
 ```
 
 ## Colors
-
-```js
-rgb(55, 151, 240);
-#258AEA
-const borderColor = useColorModeValue("rgb(214, 214, 214)", "rgb(34, 34, 34)");
-```
 
 ```js
 const urlRegex =
