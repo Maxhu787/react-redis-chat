@@ -1,6 +1,6 @@
 const session = require("express-session");
-const redisClient = require('../config/redis');
-const RedisStore = require("connect-redis").default
+const redisClient = require("../config/redis");
+const RedisStore = require("connect-redis").default;
 require("dotenv").config();
 
 const sessionMiddleware = session({
@@ -19,7 +19,7 @@ const sessionMiddleware = session({
   },
 });
 
-const wrap = expressMiddleware => (socket, next) => 
+const wrap = (expressMiddleware) => (socket, next) =>
   expressMiddleware(socket.request, {}, next);
 
 module.exports = { sessionMiddleware, wrap };
