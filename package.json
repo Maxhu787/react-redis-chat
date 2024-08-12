@@ -46,7 +46,7 @@
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
     "eject": "react-app-rewired eject",
-    "server": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon index.js",
+    "server": "NODE_TLS_REJECT_UNAUTHORIZED='0' nodemon ./server/index.js",
     "pretty": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json}\""
   },
   "browserslist": {
