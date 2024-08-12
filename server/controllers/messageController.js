@@ -1,4 +1,4 @@
-const Message = require("../models/messages")
+const Message = require("../models/messages");
 
 exports.createMessage = async (req, res) => {
   try {
@@ -9,4 +9,4 @@ exports.createMessage = async (req, res) => {
   } catch (error) {
     res.status(400).send(error);
   }
-}
+};

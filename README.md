@@ -5,12 +5,13 @@
 1. https://github.com/ealush/emoji-picker-react
    maybe switch to https://github.com/missive/emoji-mart
 
-   graphql
+   graphql profile page
    open profile as modal
    set title on window not focus
    add api endpoint fetch only friends from user
 
 store new lines in redis and render properly
+new landing page
 
 ### Bugs
 
@@ -112,11 +113,16 @@ unread: g4o2 {
   friend_id msg count
   group_hash last msg unread_count
 }
+await redisClient.lpush(`chat:${message.from}`, messageString);
 await redisClient.lpush(
   `unread:${socket.user.username}`,
-  [id, msg, count].join("\u0007")
+  [message.from, msg, count].join("\u0007")
 );
 dm.js
 if msg.to user.status !== "online"
 redisClient.lpush(unread:friend, msg.from, msg, count+=1)
+
+in frontend on tab click clear unread:sessonid:id_of_friend
+
+use state to store too and fetch on init too
 ```

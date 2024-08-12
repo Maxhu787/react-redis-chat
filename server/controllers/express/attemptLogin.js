@@ -24,11 +24,9 @@ const attemptLogin = async (req, res) => {
         userid: potentialLogin.rows[0].userid,
       });
     } else {
-      //wrong password
       res.json({ loggedIn: false, status: "Wrong username or password" });
     }
   } else {
-    //wrong username
     res.json({ loggedIn: false, status: "Wrong username or password" });
   }
 };
