@@ -15,7 +15,8 @@ new landing page
 
 ### Bugs
 
-- add name for gc
+- fix message preview sidebar for gc
+- add name for gc:gc_hash
 - make chatbox position absolute expand backgrund image to chatbox
 - init user is fetches two times
 - fix auto focus input after slecting emoji
@@ -27,9 +28,8 @@ new landing page
 
 ### Features
 
-- gc group messages together if send by same user and display username on top
-- add unread messages on tab title, message preview in tabs
-- add timestamp
+- add unread messages on tab title
+- add timestamp msgs
 - add edit bio in settings add tabs to the left
 - add status message online status
 - add last online timestamp if not found then show offline
@@ -43,6 +43,7 @@ new landing page
 - add background image
 - look at chat designs and redesign chat page
 - add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
+- gc group messages together if send by same user and display username on top
 - add credits
 - add reactions to messages
 
