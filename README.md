@@ -15,6 +15,7 @@ new landing page
 
 ### Bugs
 
+- make chatbox position absolute expand backgrund image to chatbox
 - init user fetches two times
 - fix auto focus input after slecting emoji
 - add mention matching with image matching

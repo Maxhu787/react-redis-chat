@@ -187,12 +187,12 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
       <TabPanels h={"100%"} overflowY="scroll">
         {friendList.map((friend) => (
           <VStack
-            // bg={bg}
-            style={{
-              backgroundImage: `url(${testImageSrc})`,
-              backgroundSize: "cover",
-              backgroundAttachment: "fixed",
-            }}
+            bg={bg}
+            // style={{
+            // backgroundImage: `url(${testImageSrc})`,
+            // backgroundSize: "cover",
+            // backgroundAttachment: "fixed",
+            // }}
             flexDir="column"
             as={TabPanel}
             key={`chat:${friend.username}`}
