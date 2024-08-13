@@ -16,7 +16,7 @@ new landing page
 ### Bugs
 
 - make chatbox position absolute expand backgrund image to chatbox
-- init user fetches two times
+- init user is fetches two times
 - fix auto focus input after slecting emoji
 - add mention matching with image matching
 - fix image matching by fetching url first
@@ -105,25 +105,4 @@ async function checkIfImage(url) {
 }
 //index.js;
 if (process.env.NODE_ENV !== "development") console.log = () => {};
-```
-
-```js
-unread: g4o2 {
-  friend_id msg count
-  friend_id msg count
-  friend_id msg count
-  group_hash last msg unread_count
-}
-await redisClient.lpush(`chat:${message.from}`, messageString);
-await redisClient.lpush(
-  `unread:${socket.user.username}`,
-  [message.from, msg, count].join("\u0007")
-);
-dm.js
-if msg.to user.status !== "online"
-redisClient.lpush(unread:friend, msg.from, msg, count+=1)
-
-in frontend on tab click clear unread:sessonid:id_of_friend
-
-use state to store too and fetch on init too
 ```
