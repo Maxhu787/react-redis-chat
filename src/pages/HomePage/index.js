@@ -42,11 +42,11 @@ const HomePage = () => {
           onChange={(index) => setFriendIndex(index)}
         >
           <Box
-            w="390px"
+            w="380px"
             colSpan={3}
             bg={bgSecondary}
             as={motion.div}
-            // animate={{ width: 180 }}
+            // animate={{ width: "0px", opacity: 0 }}
           >
             <MessagesContext.Provider value={{ messages, setMessages }}>
               <Sidebar />

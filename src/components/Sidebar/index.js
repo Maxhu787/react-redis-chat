@@ -114,7 +114,7 @@ const Sidebar = () => {
         height={"100%"}
       >
         <HStack
-          px={"10px"}
+          px={"0px"}
           style={{ flex: "1" }}
           paddingBottom={"20px"}
           justify="space-evenly"

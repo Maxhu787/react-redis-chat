@@ -154,7 +154,6 @@ const SettingsPage = () => {
               onClick={() => {
                 navigate("/home");
               }}
-              bg={theme.primaryDark}
               aria-label="Search database"
               borderRadius={"30px"}
               icon={<ArrowBackIcon />}
