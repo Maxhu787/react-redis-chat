@@ -25,7 +25,8 @@ import { motion } from "framer-motion";
 import { AccountContext } from "../AccountContext";
 import ImagePreviewModal from "../ImagePreviewModal";
 import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
-import testImageSrc from "../../assets/images/menu-bg.jpg";
+// import testImageSrc from "../../assets/images/menu-bg.jpg";
+import "./styles.scss";
 
 const Chat = ({ userid, group_hash, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
@@ -165,7 +166,13 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
   };
 
   return friendList.length > 0 ? (
-    <VStack bg={bg} spacing={0} h="100%" justify="end">
+    <VStack
+      className="chat-component"
+      bg={bg}
+      spacing={0}
+      h="100%"
+      justify="end"
+    >
       <ImagePreviewModal
         isOpen={isImagePreviewModalOpen}
         onClose={onImagePreviewModalClose}
@@ -231,6 +238,7 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
                         : "messageSent";
                 return (
                   <Text
+                    className="message"
                     key={`msg:${friend.username}.${index}`}
                     maxW="30vw"
                     // maxW={"50%"}
