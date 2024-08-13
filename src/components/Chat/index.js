@@ -25,6 +25,7 @@ import { motion } from "framer-motion";
 import { AccountContext } from "../AccountContext";
 import ImagePreviewModal from "../ImagePreviewModal";
 import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
+import testImageSrc from "../../assets/images/menu-bg.jpg";
 
 const Chat = ({ userid, group_hash, tabIndex }) => {
   const { friendList } = useContext(FriendContext);
@@ -186,7 +187,12 @@ const Chat = ({ userid, group_hash, tabIndex }) => {
       <TabPanels h={"100%"} overflowY="scroll">
         {friendList.map((friend) => (
           <VStack
-            bg={bg}
+            // bg={bg}
+            style={{
+              backgroundImage: `url(${testImageSrc})`,
+              backgroundSize: "cover",
+              backgroundAttachment: "fixed",
+            }}
             flexDir="column"
             as={TabPanel}
             key={`chat:${friend.username}`}
