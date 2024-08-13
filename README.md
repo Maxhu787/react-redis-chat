@@ -15,13 +15,13 @@ new landing page
 
 ### Bugs
 
+- add name for gc
 - make chatbox position absolute expand backgrund image to chatbox
 - init user is fetches two times
 - fix auto focus input after slecting emoji
 - add mention matching with image matching
 - fix image matching by fetching url first
 - fix login to be reponsive and theme
-- add name for gc
 - cant add friend which is not in redis but is in psql
 - fix only can add friends to group
 
