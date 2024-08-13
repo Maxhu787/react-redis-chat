@@ -287,7 +287,45 @@ const Sidebar = () => {
                           />
                         ))}
                       </AvatarGroup>
-                      <Text>{group.members.join(" ")}</Text>
+                      <VStack gap={"0px"} alignItems="start">
+                        <Text>{group.members.join(" ")}</Text>
+                        {/* <Text>{JSON.stringify(group)}</Text> */}
+                        <Text
+                          marginTop={"-4px"}
+                          color={"#888"}
+                          fontSize={"14px"}
+                        >
+                          1 unread message
+                        </Text>
+                        {/* {messages.length !== 0 ? (
+                          <Text
+                            style={{
+                              textOverflow: "ellipsis",
+                            }}
+                            marginTop={"-4px"}
+                            color={"#888"}
+                            fontSize={"15px"}
+                          >
+                            {messages.filter(
+                              (msg) => msg.to === group.group_hash,
+                            )[0]["from"] === user.userid
+                              ? user.username
+                              : "false"}
+                            {": "}
+                            {messages
+                              .filter((msg) => msg.to === group.group_hash)[0]
+                              ["content"].slice(0, 30)}
+                            {messages
+                              .filter((msg) => msg.to === group.group_hash)
+                              .map((msg) => msg.content)
+                              .find((content) => content.length >= 24)
+                              ? "true"
+                              : "false"}
+                          </Text>
+                        ) : (
+                          ""
+                        )} */}
+                      </VStack>
                     </HStack>
                   </motion.div>
                 </HStack>
