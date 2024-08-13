@@ -134,7 +134,9 @@ const SettingsPage = () => {
           bg={bgSecondary}
           height={"100vh"}
           overflowY={"scroll"}
-          w="230px"
+          w={"230px"}
+          minW={"230px"}
+          maxW={"230px"}
           as={TabList}
         >
           <HStack
