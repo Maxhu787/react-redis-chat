@@ -16,8 +16,11 @@ import {
   AvatarGroup,
 } from "@chakra-ui/react";
 import { React, useContext, useEffect } from "react";
-import { FriendContext } from "../../pages/HomePage";
-import { GroupsContext } from "../../pages/HomePage";
+import {
+  FriendContext,
+  GroupsContext,
+  MessagesContext,
+} from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
@@ -53,6 +56,7 @@ const item = {
 const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { groups } = useContext(GroupsContext);
+  const { messages } = useContext(MessagesContext);
 
   const { user } = useContext(AccountContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -82,6 +86,21 @@ const Sidebar = () => {
   useEffect(() => {
     socket.emit("fetch_data");
   }, []);
+
+  // useEffect(() => {
+  //   // console.log(messages);
+  //   // console.log(friendList);
+  //   if (messages.length !== 0) {
+  //     friendList.map((friend) => {
+  //       let temp = messages.filter(
+  //         (msg) =>
+  //           msg.to === friend.userid ||
+  //           (msg.from === friend.userid && msg.to === user.userid),
+  //       );
+  //       console.log(friend.username, temp[0]["content"], "temp");
+  //     });
+  //   }
+  // }, [messages, friendList]);
 
   return (
     <>
@@ -177,11 +196,54 @@ const Sidebar = () => {
                       <Avatar
                         name={friend.username}
                         bg={theme.primaryDark}
-                        size={"sm"}
+                        size={"md"}
                       >
                         <AvatarBadge boxSize="1em" bg={bg(friend.connected)} />
                       </Avatar>
-                      <Text>{friend.username}</Text>
+                      <VStack gap={"0px"} alignItems="start">
+                        <Text fontSize={"20px"}>{friend.username}</Text>
+                        {messages.length !== 0 ? (
+                          <Text
+                            style={{
+                              textOverflow: "ellipsis",
+                            }}
+                            marginTop={"-4px"}
+                            color={"#888"}
+                            fontSize={"15px"}
+                          >
+                            {messages.filter(
+                              (msg) =>
+                                msg.to === friend.userid ||
+                                (msg.from === friend.userid &&
+                                  msg.to === user.userid),
+                            )[0]["from"] === friend.userid
+                              ? friend.username
+                              : "You"}
+                            {": "}
+                            {messages
+                              .filter(
+                                (msg) =>
+                                  msg.to === friend.userid ||
+                                  (msg.from === friend.userid &&
+                                    msg.to === user.userid),
+                              )[0]
+                              ["content"].slice(0, 30)}
+                            {messages
+                              .filter(
+                                (msg) =>
+                                  (msg.to === friend.userid ||
+                                    msg.from === friend.userid) &&
+                                  msg.to === user.userid,
+                              )
+                              .map((msg) => msg.content)
+                              .find((content) => content.length >= 24)
+                              ? "..."
+                              : ""}
+                          </Text>
+                        ) : (
+                          ""
+                        )}
+                      </VStack>
                     </HStack>
                   </motion.div>
                 </HStack>
@@ -215,7 +277,7 @@ const Sidebar = () => {
                 >
                   <motion.div variants={item}>
                     <HStack>
-                      <AvatarGroup size={"sm"} max={2}>
+                      <AvatarGroup spacing={"-12px"} size={"sm"} max={2}>
                         {group.members.map((member) => (
                           <Avatar
                             name={member}
