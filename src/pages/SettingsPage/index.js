@@ -156,6 +156,7 @@ const SettingsPage = () => {
               aria-label="Search database"
               borderRadius={"30px"}
               icon={<ArrowBackIcon />}
+              paddingBottom={"2px"}
               position={"absolute"}
               top={"18px"}
               left={"18px"}
