@@ -28,7 +28,6 @@ new landing page
 
 ### Features
 
-- add unread messages on tab title
 - add timestamp msgs
 - add edit bio in settings add tabs to the left
 - add status message online status
@@ -49,6 +48,7 @@ new landing page
 
 ### Done
 
+- ~~add unread messages on tab title~~
 - ~~fix sidebar overflow~~
 - ~~add gc name, pfp, username maybe store all the member data in a state~~
 - ~~add gc owner as index 1~~
