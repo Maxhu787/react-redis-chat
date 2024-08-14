@@ -7,6 +7,7 @@ const useSocketSetup = async (
   setMessages,
   setGroups,
   setUnread,
+  unread,
 ) => {
   const { setUser } = useContext(AccountContext);
   useEffect(() => {
@@ -23,8 +24,9 @@ const useSocketSetup = async (
     socket.on("unread", (unreadList) => {
       setUnread(unreadList);
     });
-    socket.on("dm", (message) => {
+    socket.on("dm", ({ message, test }) => {
       setMessages((prevMsgs) => [message, ...prevMsgs]);
+      console.log(unread[test]);
     });
     socket.on("connected", (status, username) => {
       setFriendList((prevFriends) => {

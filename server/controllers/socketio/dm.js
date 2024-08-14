@@ -25,7 +25,9 @@ const dm = async (socket, message) => {
       await redisClient.lpush(`chat:${message.to}`, messageString);
       await redisClient.lpush(`chat:${message.from}`, messageString);
       await redisClient.incr(`chat:${message.to}:unread_count:${message.from}`);
-      socket.to(message.to).emit("dm", message);
+      socket
+        .to(message.to)
+        .emit("dm", { message: message, test: message.from });
     } else {
       // console.log(message);
       const members = await redisClient.hget(`gc:${message.to}`, "members");
