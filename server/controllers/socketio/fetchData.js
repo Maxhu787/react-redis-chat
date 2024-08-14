@@ -15,20 +15,6 @@ const fetchData = async (socket) => {
   }
   console.log(`${socket.user.username} connected`, parsedFriendList);
   socket.emit("friends", friends);
-  //unread
-  const parseUnreadList = async () => {
-    const newUnreadList = {};
-    for (let friend of friendList) {
-      friend = friend.split("\u0007");
-      const unreadCount = await redisClient.get(
-        `chat:${socket.user.userid}:unread_count:${friend[1]}`,
-      );
-      newUnreadList[friend[1]] = unreadCount;
-    }
-    return newUnreadList;
-  };
-  const parsedUnreadList = await parseUnreadList();
-  socket.emit("unread", parsedUnreadList);
   //groups
   const groupList = await redisClient.lrange(
     `groups:${socket.user.username}`,
@@ -50,6 +36,27 @@ const fetchData = async (socket) => {
   }
   socket.emit("groups", parsedGroupList);
   //
+  //unread
+  const parseUnreadList = async () => {
+    const newUnreadList = {};
+    for (let friend of friendList) {
+      friend = friend.split("\u0007");
+      const unreadCount = await redisClient.get(
+        `chat:${socket.user.userid}:unread_count:${friend[1]}`,
+      );
+      newUnreadList[friend[1]] = unreadCount;
+    }
+    for (let group of groupList) {
+      const unreadCount = await redisClient.get(
+        `chat:${socket.user.userid}:unread_count:${group}`,
+      );
+      newUnreadList[group] = unreadCount;
+    }
+
+    return newUnreadList;
+  };
+  const parsedUnreadList = await parseUnreadList();
+  socket.emit("unread", parsedUnreadList);
 
   const msgQuery = await redisClient.lrange(
     `chat:${socket.user.userid}`,

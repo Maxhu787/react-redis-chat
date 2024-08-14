@@ -218,7 +218,7 @@ const Sidebar = () => {
                             }}
                             marginTop={"-4px"}
                             color={"#888"}
-                            fontSize={"15px"}
+                            fontSize={"14px"}
                           >
                             {messages.filter(
                               (msg) =>
@@ -301,41 +301,44 @@ const Sidebar = () => {
                       <VStack gap={"0px"} alignItems="start">
                         <Text>{group.members.join(" ")}</Text>
                         {/* <Text>{JSON.stringify(group)}</Text> */}
-                        <Text
-                          marginTop={"-4px"}
-                          color={"#888"}
-                          fontSize={"14px"}
-                        >
-                          1 unread message
-                        </Text>
-                        {/* {messages.length !== 0 ? (
+                        {!messages || messages.length === 0 ? (
+                          ""
+                        ) : (
                           <Text
                             style={{
                               textOverflow: "ellipsis",
                             }}
                             marginTop={"-4px"}
                             color={"#888"}
-                            fontSize={"15px"}
+                            fontSize={"14px"}
                           >
                             {messages.filter(
                               (msg) => msg.to === group.group_hash,
                             )[0]["from"] === user.userid
-                              ? user.username
-                              : "false"}
-                            {": "}
-                            {messages
-                              .filter((msg) => msg.to === group.group_hash)[0]
-                              ["content"].slice(0, 30)}
-                            {messages
-                              .filter((msg) => msg.to === group.group_hash)
+                              ? "You: "
+                              : ""}
+                            {
+                              messages.filter(
+                                (msg) => msg.to === group.group_hash,
+                              )[0]["content"]
+                              // .slice(0, 30)
+                            }
+                            {/* {messages
+                              .filter(
+                                (msg) =>
+                                  (msg.to === friend.userid ||
+                                    msg.from === friend.userid) &&
+                                  msg.to === user.userid,
+                              )
                               .map((msg) => msg.content)
                               .find((content) => content.length >= 24)
-                              ? "true"
-                              : "false"}
+                              ? "..."
+                              : ""} */}
+                            {!unread[group.group_hash]
+                              ? ""
+                              : ` (${unread[group.group_hash]})`}
                           </Text>
-                        ) : (
-                          ""
-                        )} */}
+                        )}
                       </VStack>
                     </HStack>
                   </motion.div>
