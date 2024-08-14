@@ -30,10 +30,10 @@ const HomePage = () => {
   useSocketSetup(setFriendList, setMessages, setGroups, setUnread, unread);
   useEffect(() => {
     const totalUnread = Object.values(unread).reduce(
-      (acc, value) => acc + parseInt(value),
+      (acc, value) => acc + (value !== null ? parseInt(value) : 0),
       0,
     );
-    document.title = `(${totalUnread}) TCSN`;
+    document.title = `${!totalUnread ? "" : `(${totalUnread})`} TCSN`;
   }, [unread]);
 
   return (

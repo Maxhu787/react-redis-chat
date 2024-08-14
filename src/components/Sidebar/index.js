@@ -83,7 +83,6 @@ const Sidebar = () => {
     }
     return color;
   };
-  const bgProfile = useColorModeValue("#fff", "#222");
   useEffect(() => {
     socket.emit("fetch_data");
   }, []);
@@ -191,7 +190,13 @@ const Sidebar = () => {
                   }}
                   px={"30px"}
                   key={`friend:${friend}`}
-                  onClick={() => alert(friend.userid)}
+                  onClick={() => {
+                    socket.emit("clear_unread", friend.userid);
+                    setUnread((prev) => ({
+                      ...prev,
+                      [friend.userid]: 0,
+                    }));
+                  }}
                 >
                   <motion.div variants={item}>
                     <HStack>
@@ -244,7 +249,9 @@ const Sidebar = () => {
                               ? "..."
                               : ""}
                             {" ("}
-                            {unread[friend.userid]}
+                            {!unread[friend.userid]
+                              ? "test"
+                              : unread[friend.userid]}
                             {")"}
                           </Text>
                         )}

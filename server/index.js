@@ -19,6 +19,7 @@ const {
   addFriend,
   onDisconnect,
   createGroup,
+  clearUnread,
 } = require("./controllers/socketController");
 
 mongoose = require("mongoose");
@@ -66,6 +67,8 @@ io.on("connect", (socket) => {
   });
 
   socket.on("dm", (message) => dm(socket, message));
+
+  socket.on("clear_unread", (id) => clearUnread(socket, id));
 
   socket.on("fetch_data", () => {
     initializeUser(socket);

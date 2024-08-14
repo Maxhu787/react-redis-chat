@@ -5,7 +5,7 @@ const onDisconnect = require("./socketio/onDisconnect");
 const fetchData = require("./socketio/fetchData");
 const dm = require("./socketio/dm");
 const createGroup = require("./socketio/createGroup");
-
+const clearUnread = require("./socketio/clearUnread");
 module.exports = {
   addFriend,
   authorizeUser,
@@ -14,4 +14,5 @@ module.exports = {
   fetchData,
   dm,
   createGroup,
+  clearUnread,
 };

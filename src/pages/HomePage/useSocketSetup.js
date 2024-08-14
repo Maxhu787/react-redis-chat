@@ -7,7 +7,6 @@ const useSocketSetup = async (
   setMessages,
   setGroups,
   setUnread,
-  unread,
 ) => {
   const { setUser } = useContext(AccountContext);
   useEffect(() => {
