@@ -12,7 +12,10 @@
 
 store new lines in redis and render properly
 new landing page
+
 add read indicator that maybe uses the last read message index
+change favicon with indicator at bottom
+clear unread on the active tab too
 
 ### Bugs
 
