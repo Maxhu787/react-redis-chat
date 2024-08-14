@@ -57,7 +57,7 @@ new landing page
 - ~~use .join("\u0007") across the app~~
 - ~~profile page~~
 - ~~settings page theme preview~~
-- ~~fix scrollling to bottom!!! try get switch tab event fixed by setting tab islazy to true~~
+- ~~fix scrollling to bottom!!!~~
 - ~~fix periods in message~~
 - ~~add logout~~
 - ~~send images~~
@@ -88,8 +88,6 @@ pleaseeee
 it makes every chat app better
 --1mp
 ```
-
-## Colors
 
 ```js
 const urlRegex =
