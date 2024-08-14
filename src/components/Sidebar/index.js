@@ -10,7 +10,6 @@ import {
   useDisclosure,
   useColorModeValue,
   Icon,
-  Link,
   AvatarBadge,
   Avatar,
   AvatarGroup,
@@ -28,11 +27,10 @@ import { ThemeContext } from "../ThemeContext";
 import AddFriendModal from "../AddFriendModal";
 import CreateGroupModal from "../CreateGroupModal";
 import socket from "../../socket";
-import { Link as ReactRouterLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getThemeStyles } from "../colorTheme";
 import { SettingsIcon } from "@chakra-ui/icons";
 import { motion } from "framer-motion";
-// import { ChatIcon } from "@chakra-ui/icons";
 import CreateGroupIcon from "../../assets/svg/CreateGroupIcon";
 import AddUserIcon from "../../assets/svg/AddUserIcon";
 
