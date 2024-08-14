@@ -202,7 +202,9 @@ const Sidebar = () => {
                       </Avatar>
                       <VStack gap={"0px"} alignItems="start">
                         <Text fontSize={"20px"}>{friend.username}</Text>
-                        {messages.length !== 0 ? (
+                        {/* {!messages || messages.length === 0 ? (
+                          ""
+                        ) : (
                           <Text
                             style={{
                               textOverflow: "ellipsis",
@@ -240,9 +242,7 @@ const Sidebar = () => {
                               ? "..."
                               : ""}
                           </Text>
-                        ) : (
-                          ""
-                        )}
+                        )} */}
                       </VStack>
                     </HStack>
                   </motion.div>

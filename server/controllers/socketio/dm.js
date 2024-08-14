@@ -24,6 +24,7 @@ const dm = async (socket, message) => {
     if (message.type === "dm") {
       await redisClient.lpush(`chat:${message.to}`, messageString);
       await redisClient.lpush(`chat:${message.from}`, messageString);
+      await redisClient.incr(`chat:${message.to}:unread_count:${message.from}`);
       socket.to(message.to).emit("dm", message);
     } else {
       // console.log(message);
@@ -32,6 +33,7 @@ const dm = async (socket, message) => {
       for (const member of membersList) {
         const member_id = await redisClient.hget(`userid:${member}`, "userid");
         await redisClient.lpush(`chat:${member_id}`, messageString);
+        await redisClient.incr(`chat:${member_id}:unread_count:${message.to}`);
         socket.to(member_id).emit("dm", message);
       }
     }
