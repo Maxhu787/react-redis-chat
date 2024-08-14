@@ -285,6 +285,13 @@ const Sidebar = () => {
                     color: theme.primaryDark,
                   }}
                   key={`group:${group}`}
+                  onClick={() => {
+                    socket.emit("clear_unread", group.group_hash);
+                    setUnread((prev) => ({
+                      ...prev,
+                      [group.group_hash]: 0,
+                    }));
+                  }}
                 >
                   <motion.div variants={item}>
                     <HStack>
