@@ -14,6 +14,7 @@ import {
   AvatarBadge,
   Avatar,
   AvatarGroup,
+  Box,
 } from "@chakra-ui/react";
 import { React, useContext, useEffect } from "react";
 import {
@@ -212,47 +213,56 @@ const Sidebar = () => {
                         {!messages || messages.length === 0 ? (
                           ""
                         ) : (
-                          <Text
-                            style={{
-                              textOverflow: "ellipsis",
-                            }}
-                            marginTop={"-4px"}
-                            color={"#888"}
-                            fontSize={"14px"}
-                          >
-                            {messages.filter(
-                              (msg) =>
-                                msg.to === friend.userid ||
-                                (msg.from === friend.userid &&
-                                  msg.to === user.userid),
-                            )[0]["from"] === friend.userid
-                              ? friend.username
-                              : "You"}
-                            {": "}
-                            {
-                              messages.filter(
+                          <HStack>
+                            <Text
+                              style={{
+                                textOverflow: "ellipsis",
+                              }}
+                              marginTop={"-4px"}
+                              color={"#888"}
+                              fontSize={"14px"}
+                            >
+                              {messages.filter(
                                 (msg) =>
                                   msg.to === friend.userid ||
                                   (msg.from === friend.userid &&
                                     msg.to === user.userid),
-                              )[0]["content"]
-                              // .slice(0, 30)
-                            }
-                            {/* {messages
-                              .filter(
-                                (msg) =>
-                                  (msg.to === friend.userid ||
-                                    msg.from === friend.userid) &&
-                                  msg.to === user.userid,
-                              )
-                              .map((msg) => msg.content)
-                              .find((content) => content.length >= 24)
-                              ? "..."
-                              : ""} */}
-                            {!unread[friend.userid]
-                              ? ""
-                              : ` (${unread[friend.userid]})`}
-                          </Text>
+                              )[0]["from"] === friend.userid
+                                ? friend.username
+                                : "You"}
+                              {": "}
+                              {messages
+                                .filter(
+                                  (msg) =>
+                                    msg.to === friend.userid ||
+                                    (msg.from === friend.userid &&
+                                      msg.to === user.userid),
+                                )[0]
+                                ["content"].slice(0, 25)}
+                            </Text>
+                            {!unread[friend.userid] ? (
+                              ""
+                            ) : (
+                              <Box
+                                bg={"red.500"}
+                                height={"16px"}
+                                width={"26px"}
+                                marginTop={"-2px"}
+                                borderRadius={"20px"}
+                              >
+                                <Text
+                                  textAlign={"center"}
+                                  lineHeight={"16px"}
+                                  color={"#fff"}
+                                  fontSize={"10px"}
+                                >
+                                  {unread[friend.userid] >= 100
+                                    ? "99+"
+                                    : unread[friend.userid]}
+                                </Text>
+                              </Box>
+                            )}
+                          </HStack>
                         )}
                       </VStack>
                     </HStack>
@@ -311,26 +321,27 @@ const Sidebar = () => {
                         {!messages || messages.length === 0 ? (
                           ""
                         ) : (
-                          <Text
-                            style={{
-                              textOverflow: "ellipsis",
-                            }}
-                            marginTop={"-4px"}
-                            color={"#888"}
-                            fontSize={"14px"}
-                          >
-                            {messages.filter(
-                              (msg) => msg.to === group.group_hash,
-                            )[0]["from"] === user.userid
-                              ? "You: "
-                              : ""}
-                            {
-                              messages.filter(
+                          <HStack>
+                            <Text
+                              style={{
+                                textOverflow: "ellipsis",
+                              }}
+                              marginTop={"-4px"}
+                              color={"#888"}
+                              fontSize={"15px"}
+                            >
+                              {messages.filter(
                                 (msg) => msg.to === group.group_hash,
-                              )[0]["content"]
-                              // .slice(0, 30)
-                            }
-                            {/* {messages
+                              )[0]["from"] === user.userid
+                                ? "You: "
+                                : ""}
+                              {
+                                messages.filter(
+                                  (msg) => msg.to === group.group_hash,
+                                )[0]["content"]
+                                // .slice(0, 30)
+                              }
+                              {/* {messages
                               .filter(
                                 (msg) =>
                                   (msg.to === friend.userid ||
@@ -341,10 +352,29 @@ const Sidebar = () => {
                               .find((content) => content.length >= 24)
                               ? "..."
                               : ""} */}
-                            {!unread[group.group_hash]
-                              ? ""
-                              : ` (${unread[group.group_hash]})`}
-                          </Text>
+                            </Text>
+                            {!unread[group.group_hash] ? (
+                              ""
+                            ) : (
+                              <Box
+                                bg={"red.500"}
+                                height={"16px"}
+                                width={"26px"}
+                                borderRadius={"20px"}
+                              >
+                                <Text
+                                  textAlign={"center"}
+                                  lineHeight={"16px"}
+                                  color={"#fff"}
+                                  fontSize={"10px"}
+                                >
+                                  {unread[group.group_hash] >= 100
+                                    ? "99+"
+                                    : unread[group.group_hash]}
+                                </Text>
+                              </Box>
+                            )}
+                          </HStack>
                         )}
                       </VStack>
                     </HStack>
