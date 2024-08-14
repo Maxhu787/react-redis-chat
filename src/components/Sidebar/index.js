@@ -229,15 +229,16 @@ const Sidebar = () => {
                               ? friend.username
                               : "You"}
                             {": "}
-                            {messages
-                              .filter(
+                            {
+                              messages.filter(
                                 (msg) =>
                                   msg.to === friend.userid ||
                                   (msg.from === friend.userid &&
                                     msg.to === user.userid),
-                              )[0]
-                              ["content"].slice(0, 30)}
-                            {messages
+                              )[0]["content"]
+                              // .slice(0, 30)
+                            }
+                            {/* {messages
                               .filter(
                                 (msg) =>
                                   (msg.to === friend.userid ||
@@ -247,12 +248,10 @@ const Sidebar = () => {
                               .map((msg) => msg.content)
                               .find((content) => content.length >= 24)
                               ? "..."
-                              : ""}
-                            {" ("}
+                              : ""} */}
                             {!unread[friend.userid]
-                              ? "test"
-                              : unread[friend.userid]}
-                            {")"}
+                              ? ""
+                              : ` (${unread[friend.userid]})`}
                           </Text>
                         )}
                       </VStack>
