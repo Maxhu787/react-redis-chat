@@ -29,8 +29,12 @@ const HomePage = () => {
   // const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
   useSocketSetup(setFriendList, setMessages, setGroups, setUnread, unread);
   useEffect(() => {
-    document.title = "(1) TCSN";
-  }, []);
+    const totalUnread = Object.values(unread).reduce(
+      (acc, value) => acc + parseInt(value),
+      0,
+    );
+    document.title = `(${totalUnread}) TCSN`;
+  }, [unread]);
 
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>

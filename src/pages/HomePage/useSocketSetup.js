@@ -24,9 +24,12 @@ const useSocketSetup = async (
     socket.on("unread", (unreadList) => {
       setUnread(unreadList);
     });
-    socket.on("dm", ({ message, test }) => {
+    socket.on("dm", ({ message, from }) => {
       setMessages((prevMsgs) => [message, ...prevMsgs]);
-      console.log(unread[test]);
+      setUnread((prev) => ({
+        ...prev,
+        [from]: (parseInt(prev[from]) || 0) + 1,
+      }));
     });
     socket.on("connected", (status, username) => {
       setFriendList((prevFriends) => {

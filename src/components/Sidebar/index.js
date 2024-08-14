@@ -191,6 +191,7 @@ const Sidebar = () => {
                   }}
                   px={"30px"}
                   key={`friend:${friend}`}
+                  onClick={() => alert(friend.userid)}
                 >
                   <motion.div variants={item}>
                     <HStack>

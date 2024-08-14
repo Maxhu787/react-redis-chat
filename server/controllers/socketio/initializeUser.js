@@ -33,7 +33,7 @@ const initializeUser = async (socket) => {
       const unreadCount = await redisClient.get(
         `chat:${socket.user.userid}:unread_count:${friend[1]}`,
       );
-      newUnreadList[friend[1]] = parseInt(unreadCount);
+      newUnreadList[friend[1]] = unreadCount;
     }
     return newUnreadList;
   };
