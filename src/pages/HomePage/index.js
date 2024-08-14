@@ -11,11 +11,13 @@ import { motion } from "framer-motion";
 export const FriendContext = createContext();
 export const MessagesContext = createContext();
 export const GroupsContext = createContext();
+export const UnreadContext = createContext();
 
 const HomePage = () => {
   const [friendList, setFriendList] = useState([]);
   const [messages, setMessages] = useState([]);
   const [groups, setGroups] = useState([]);
+  const [unread, setUnread] = useState({});
   const [friendIndex, setFriendIndex] = useState(0);
   const { currentTheme } = useContext(ThemeContext);
   const theme = getThemeStyles(currentTheme);
@@ -25,7 +27,7 @@ const HomePage = () => {
     theme.secondaryDarkBackground,
   );
   // const borderColor = useColorModeValue(theme.lightBorder, theme.darkBorder);
-  useSocketSetup(setFriendList, setMessages, setGroups);
+  useSocketSetup(setFriendList, setMessages, setGroups, setUnread);
   useEffect(() => {
     document.title = "(1) TCSN";
   }, []);
@@ -33,43 +35,45 @@ const HomePage = () => {
   return (
     <FriendContext.Provider value={{ friendList, setFriendList }}>
       <GroupsContext.Provider value={{ groups, setGroups }}>
-        <Flex
-          h="100vh"
-          as={Tabs}
-          // variant="unstyled"
-          isLazy={true}
-          bg={theme.primaryLight}
-          onChange={(index) => setFriendIndex(index)}
-        >
-          <Box
-            w="380px"
-            colSpan={3}
-            bg={bgSecondary}
-            as={motion.div}
-            // animate={{ width: "0px", opacity: 0 }}
+        <UnreadContext.Provider value={{ unread, setUnread }}>
+          <Flex
+            h="100vh"
+            as={Tabs}
+            // variant="unstyled"
+            isLazy={true}
+            bg={theme.primaryLight}
+            onChange={(index) => setFriendIndex(index)}
           >
-            <MessagesContext.Provider value={{ messages, setMessages }}>
-              <Sidebar />
-            </MessagesContext.Provider>
-          </Box>
-          <Box flex="1">
-            <MessagesContext.Provider value={{ messages, setMessages }}>
-              <Chat
-                tabIndex={friendIndex}
-                userid={
-                  friendIndex <= friendList.length - 1
-                    ? friendList[friendIndex]?.userid
-                    : null
-                }
-                group_hash={
-                  friendIndex <= friendList.length - 1
-                    ? null
-                    : groups[friendIndex - friendList.length]?.group_hash
-                }
-              />
-            </MessagesContext.Provider>{" "}
-          </Box>
-        </Flex>
+            <Box
+              w="380px"
+              colSpan={3}
+              bg={bgSecondary}
+              as={motion.div}
+              // animate={{ width: "0px", opacity: 0 }}
+            >
+              <MessagesContext.Provider value={{ messages, setMessages }}>
+                <Sidebar />
+              </MessagesContext.Provider>
+            </Box>
+            <Box flex="1">
+              <MessagesContext.Provider value={{ messages, setMessages }}>
+                <Chat
+                  tabIndex={friendIndex}
+                  userid={
+                    friendIndex <= friendList.length - 1
+                      ? friendList[friendIndex]?.userid
+                      : null
+                  }
+                  group_hash={
+                    friendIndex <= friendList.length - 1
+                      ? null
+                      : groups[friendIndex - friendList.length]?.group_hash
+                  }
+                />
+              </MessagesContext.Provider>{" "}
+            </Box>
+          </Flex>
+        </UnreadContext.Provider>
       </GroupsContext.Provider>
     </FriendContext.Provider>
   );

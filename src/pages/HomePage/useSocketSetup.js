@@ -2,7 +2,12 @@ import { useContext, useEffect } from "react";
 import socket from "../../socket";
 import { AccountContext } from "../../components/AccountContext";
 
-const useSocketSetup = (setFriendList, setMessages, setGroups) => {
+const useSocketSetup = async (
+  setFriendList,
+  setMessages,
+  setGroups,
+  setUnread,
+) => {
   const { setUser } = useContext(AccountContext);
   useEffect(() => {
     socket.connect();
@@ -14,6 +19,9 @@ const useSocketSetup = (setFriendList, setMessages, setGroups) => {
     });
     socket.on("messages", (messages) => {
       setMessages(messages);
+    });
+    socket.on("unread", (unreadList) => {
+      setUnread(unreadList);
     });
     socket.on("dm", (message) => {
       setMessages((prevMsgs) => [message, ...prevMsgs]);

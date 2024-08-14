@@ -20,6 +20,7 @@ import {
   FriendContext,
   GroupsContext,
   MessagesContext,
+  UnreadContext,
 } from "../../pages/HomePage";
 import { AccountContext } from "../../components/AccountContext";
 import { ThemeContext } from "../ThemeContext";
@@ -57,7 +58,7 @@ const Sidebar = () => {
   const { friendList } = useContext(FriendContext);
   const { groups } = useContext(GroupsContext);
   const { messages } = useContext(MessagesContext);
-
+  const { unread, setUnread } = useContext(UnreadContext);
   const { user } = useContext(AccountContext);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const {
@@ -202,7 +203,7 @@ const Sidebar = () => {
                       </Avatar>
                       <VStack gap={"0px"} alignItems="start">
                         <Text fontSize={"20px"}>{friend.username}</Text>
-                        {/* {!messages || messages.length === 0 ? (
+                        {!messages || messages.length === 0 ? (
                           ""
                         ) : (
                           <Text
@@ -241,8 +242,11 @@ const Sidebar = () => {
                               .find((content) => content.length >= 24)
                               ? "..."
                               : ""}
+                            {" ("}
+                            {unread[friend.userid]}
+                            {")"}
                           </Text>
-                        )} */}
+                        )}
                       </VStack>
                     </HStack>
                   </motion.div>
