@@ -2,6 +2,21 @@
 
 ## Things to add
 
+get location on a button press
+users set nicknames and profile pictures of others therselves custom
+add this to the location app too
+
+on get location button click if the other user turned off the get location feature then display where they were last seen
+something like <h1>Oops...</h1>username was last seen 1hr ago at ""
+
+- https://reactnative.dev/docs/environment-setup
+- https://www.npmjs.com/package/react-native-get-location
+- https://stackoverflow.com/questions/74022402/how-to-use-multiple-latitude-and-longitude-in-markerreact-native-mapview
+- https://medium.com/@darlingtonkimbi/integrating-google-map-and-direction-in-react-native-576e9722e449
+- https://github.com/react-native-maps/react-native-maps/tree/master
+
+exam countdown app
+
 1. https://github.com/ealush/emoji-picker-react
    maybe switch to https://github.com/missive/emoji-mart
 
@@ -20,7 +35,7 @@ change userid:g4o2 to userid:id instead
 
 ### Bugs
 
-- fix message preview sidebar for gc
+- fix message preview length
 - add name for gc:gc_hash
 - make chatbox position absolute expand backgrund image to chatbox
 - init user is fetches two times
@@ -33,9 +48,9 @@ change userid:g4o2 to userid:id instead
 
 ### Features
 
+- add color select
 - add timestamp msgs
 - add edit bio in settings add tabs to the left
-- add status message online status
 - add last online timestamp if not found then show offline
 - add idle status https://idletimer.dev/docs/features/activity-detection
 - add options to disable animations
@@ -43,13 +58,12 @@ change userid:g4o2 to userid:id instead
 - add a main general chat
 - add typing status
 - add message editing
-- more animations
 - add background image
 - look at chat designs and redesign chat page
 - add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
-- gc group messages together if send by same user and display username on top
+- gc chat bubble style independent by user
 - add credits
-- add reactions to messages
+- add reactions
 
 ### Done
 
