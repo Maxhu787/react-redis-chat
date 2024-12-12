@@ -136,8 +136,8 @@ app.post("/image", limiter, upload.single("image"), (req, res) => {
 
 app.use(express.static(path.join(__dirname, "build")));
 app.get("/", (req, res) => {
-  // res.json("hi");
-  res.sendFile(path.join(__dirname, "build", "index.html"));
+  res.json("hi");
+  // res.sendFile(path.join(__dirname, "build", "index.html"));
 });
 
 http.listen(PORT, () => {
