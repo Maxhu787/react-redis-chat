@@ -6,6 +6,8 @@ get location on a button press
 users set nicknames and profile pictures of others therselves custom
 add this to the location app too
 
+make font and emoji bigger
+
 on get location button click if the other user turned off the get location feature then display where they were last seen
 something like <h1>Oops...</h1>username was last seen 1hr ago at ""
 
