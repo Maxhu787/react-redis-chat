@@ -1,5 +1,21 @@
 # react-chat-redis
 
+
+
+
+redis-server
+npm run start
+cd server
+npm run start
+
+login
+maxmax, hukaixiang
+password
+
+
+
+
+
 ## Things to add
 
 get location on a button press
