@@ -1,144 +1,90 @@
-# react-chat-redis
+<div align=center>
 
+<picture>
+  <img alt="Logo" src="./public/readme-logo.png" width="280" style=margin-bottom:1rem />
+</picture>
 
+聊天網站實作 react-redis-chat
 
+</div>
 
-redis-server
+---
+
+- 前端：ReactJS + Sass
+- 後端：Node.js, ExpressJS, Socket.io, Redis, PostgreSQL
+- 其它：Chakra UI (ui 套件), Framer Motion (動畫), Formik (表單驗證)
+
+一個用 ReactJS 打造的聊天室網站，並且使用 socket.io 以及 redis 快取讀取訊息。
+
+## 功能
+
+- 創建帳號、個人檔案 (頭像、自介等)
+- 加好友、創建群組
+- 即時訊息、上線狀態
+- Login session (可避免每次重新登入)
+- 傳送圖片、表情符號、圖片嵌入
+- 聊天室個人化選擇 (顏色)
+
+## 快速開始
+
+### 1) 安裝依賴 & 啟動前端開發環境
+
+```
+npm install
 npm run start
+```
+
+### 2) 安裝依賴 & 啟動後端開發環境
+
+```
 cd server
+npm install
 npm run start
-
-login
-maxmax, hukaixiang
-password
-
-
-
-
-
-## Things to add
-
-get location on a button press
-users set nicknames and profile pictures of others therselves custom
-add this to the location app too
-
-make font and emoji bigger
-
-on get location button click if the other user turned off the get location feature then display where they were last seen
-something like <h1>Oops...</h1>username was last seen 1hr ago at ""
-
-- https://reactnative.dev/docs/environment-setup
-- https://www.npmjs.com/package/react-native-get-location
-- https://stackoverflow.com/questions/74022402/how-to-use-multiple-latitude-and-longitude-in-markerreact-native-mapview
-- https://medium.com/@darlingtonkimbi/integrating-google-map-and-direction-in-react-native-576e9722e449
-- https://github.com/react-native-maps/react-native-maps/tree/master
-
-exam countdown app
-
-1. https://github.com/ealush/emoji-picker-react
-   maybe switch to https://github.com/missive/emoji-mart
-
-   graphql profile page
-   open profile as modal
-   set title on window not focus
-   add api endpoint fetch only friends from user
-
-store new lines in redis and render properly
-new landing page
-
-add read indicator that maybe uses the last read message index
-change favicon with indicator at bottom
-clear unread on the active tab too
-change userid:g4o2 to userid:id instead
-
-### Bugs
-
-- fix message preview length
-- add name for gc:gc_hash
-- make chatbox position absolute expand backgrund image to chatbox
-- init user is fetches two times
-- fix auto focus input after slecting emoji
-- add mention matching with image matching
-- fix image matching by fetching url first
-- fix login to be reponsive and theme
-- cant add friend which is not in redis but is in psql
-- fix only can add friends to group
-
-### Features
-
-- add color select
-- add timestamp msgs
-- add edit bio in settings add tabs to the left
-- add last online timestamp if not found then show offline
-- add idle status https://idletimer.dev/docs/features/activity-detection
-- add options to disable animations
-- add scroll to bottom btn
-- add a main general chat
-- add typing status
-- add message editing
-- add background image
-- look at chat designs and redesign chat page
-- add temp lock screen https://v2.chakra-ui.com/docs/components/pin-input/usage
-- gc chat bubble style independent by user
-- add credits
-- add reactions
-
-### Done
-
-- ~~add unread messages on tab title~~
-- ~~fix sidebar overflow~~
-- ~~add gc name, pfp, username maybe store all the member data in a state~~
-- ~~add gc owner as index 1~~
-- ~~add something for the user to creat gc~~
-- ~~add group chats~~
-- ~~use .join("\u0007") across the app~~
-- ~~profile page~~
-- ~~settings page theme preview~~
-- ~~fix scrollling to bottom!!!~~
-- ~~fix periods in message~~
-- ~~add logout~~
-- ~~send images~~
-- ~~add message animations~~
-- ~~add custom colors fix color in code~~
-- ~~add back arrow settings page~~
-
-## Requests
-
-```
-@Hu Kaixiang things I'm begging for:
-http api (like example.com/api/send/username/password/message)
-profile pics
-images (URL or upload to external site like ibb.co)
-custom colours
-
-These are just suggestions and you don't have to do anything
-
-@Hu Kaixiang i have sugestion, can you add @ing people in g4o2 chat and also show unread messages in webpage title like discord does
---pys
 ```
 
-```
-send messages annimations 😒
-making it slide up and appear isnt that hard
-pleaseeee
-🥺
-it makes every chat app better
---1mp
-```
+## 實作細節
 
-```js
-const urlRegex =
-  /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]\*)/gi;
+### 帳號管理
 
-async function checkIfImage(url) {
-  try {
-    const response = await fetch(url, { method: "HEAD" });
-    const contentType = response.headers.get("Content-Type");
-    return contentType && contentType.startsWith("image/");
-  } catch (error) {
-    return false;
-  }
-}
-//index.js;
-if (process.env.NODE_ENV !== "development") console.log = () => {};
-```
+- 用戶帳號資料存儲於 PostgreSQL，包括：
+  - 用戶 ID
+  - 名稱
+  - 密碼 hash
+  - 頭像
+  - 個人簡介
+- 登錄時，使用 `express-session` + Redis 儲存 session，使用戶可在一週內免重新登入。
+
+### 訊息傳輸
+
+- 訊息透過 `socket.io` 即時廣播給其他用戶。
+- 高讀取率資料存入 Redis，像是訊息、登入 session 等。
+
+### 群組與好友
+
+- 群組及好友關係數據存儲於 Redis，提高存取效能。
+- PostgreSQL 主要用於存儲帳號資料。
+
+### 前端開發
+
+- 使用 Chakra UI 套件。
+- 使用 Framer Motion 動畫套件，例如：
+  - 載入畫面的 Logo 動畫
+  - 新訊息彈跳動畫
+
+### 其他
+
+- 使用 Docker 容器化。
+
+## 截圖區
+
+<img src="./screenshots/1.png" width="400">
+<table>
+  <tr>
+    <td><img src="./screenshots/5.png" width="400"></td>
+    <td><img src="./screenshots/2.png" width="400"></td>
+  </tr>
+  <tr>
+    <td><img src="./screenshots/3.png" width="400"></td>
+    <td><img src="./screenshots/4.png" width="400"></td>
+  </tr>
+</table>
