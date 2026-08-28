@@ -4,7 +4,7 @@
   <img alt="Logo" src="./public/readme-logo.png" width="280" style=margin-bottom:1rem />
 </picture>
 
-聊天網站實作 react-redis-chat
+聊天網站
 
 </div>
 
@@ -14,32 +14,24 @@
 - 後端：Node.js, ExpressJS, Socket.io, Redis, PostgreSQL
 - 其它：Chakra UI (ui 套件), Framer Motion (動畫), Formik (表單驗證)
 
-一個用 ReactJS 打造的聊天室網站，並且使用 socket.io 以及 redis 快取讀取訊息。
+一個用 ReactJS 打造的聊天室網站，並且使用 Socket.IO 以及 Redis。
 
 ## 功能
 
-- 創建帳號、個人檔案 (頭像、自介等)
-- 加好友、創建群組
-- 即時訊息、上線狀態
-- Login session (可避免每次重新登入)
-- 傳送圖片、表情符號、圖片嵌入
-- 聊天室個人化選擇 (顏色)
+- 使用者註冊／登入
+- 個人檔案 (頭像、自介等)
+- 加好友、創建群主
+- 即時訊息、好友上線狀態
+- 傳送圖片、表情符號、圖片嵌入 (image embed)
+- 自訂主題顏色、黑暗糢式
+- login session (維持登入狀態)
 
 ## 快速開始
 
-### 1) 安裝依賴 & 啟動前端開發環境
+須先安裝Docker
 
 ```
-npm install
-npm run start
-```
-
-### 2) 安裝依賴 & 啟動後端開發環境
-
-```
-cd server
-npm install
-npm run start
+docker compose up --build
 ```
 
 ## 實作細節
@@ -71,20 +63,12 @@ npm run start
   - 載入畫面的 Logo 動畫
   - 新訊息彈跳動畫
 
-### 其他
-
-- 使用 Docker 容器化。
-
 ## 截圖區
 
-<img src="./screenshots/1.png" width="400">
-<table>
-  <tr>
-    <td><img src="./screenshots/5.png" width="400"></td>
-    <td><img src="./screenshots/2.png" width="400"></td>
-  </tr>
-  <tr>
-    <td><img src="./screenshots/3.png" width="400"></td>
-    <td><img src="./screenshots/4.png" width="400"></td>
-  </tr>
-</table>
+## <img src="./screenshots/1.png" width="400">
+
+## <img src="./screenshots/2.png" width="400">
+
+## <img src="./screenshots/3.png" width="400">
+
+<img src="./screenshots/4.png" width="400">

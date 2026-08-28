@@ -122,7 +122,7 @@ const Sidebar = () => {
           borderColor={borderColor}
         >
           <Heading marginLeft={"8px"} size="sm">
-            TCSN • test
+            Messages
           </Heading>
           <HStack>
             <Button onClick={onOpen}>

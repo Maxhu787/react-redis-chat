@@ -4,8 +4,7 @@ const RedisStore = require("connect-redis").default;
 require("dotenv").config();
 
 const sessionMiddleware = session({
-  // secret: process.env.COOKIE_SECRET,
-  secret: "awidubawodisuhdjkhjahfwkjh",
+  secret: process.env.COOKIE_SECRET || "awidubawodisuhdjkhjahfwkj",
   credentials: true,
   name: "sid",
   store: new RedisStore({ client: redisClient }),

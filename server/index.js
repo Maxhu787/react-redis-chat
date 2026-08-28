@@ -3,6 +3,7 @@ const app = express();
 const { Server } = require("socket.io");
 const http = require("http").createServer(app);
 const PORT = process.env.PORT || 4000;
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 const multer = require("multer");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
@@ -35,7 +36,7 @@ const {
 
 const io = new Server(http, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: FRONTEND_URL,
     credentials: true,
   },
 });
@@ -47,7 +48,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: FRONTEND_URL,
     credentials: true,
   }),
 );
@@ -93,7 +94,7 @@ const limiter = rateLimit({
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "./server/image-upload");
+    cb(null, path.join(__dirname, "image-upload"));
   },
   filename: (req, file, cb) => {
     // const fileName = file.fieldname + '-' + Date.now() + path.extname(file.originalname);
@@ -110,7 +111,7 @@ const upload = multer({
 
 app.get("/image/:filename", (req, res) => {
   const filename = req.params.filename;
-  res.sendFile(filename, { root: "./server/image-upload" }, (err) => {
+  res.sendFile(filename, { root: path.join(__dirname, "image-upload") }, (err) => {
     if (err) {
       console.error(err);
       res.status(404).send("File not found");
@@ -124,7 +125,7 @@ app.post("/image", limiter, upload.single("image"), (req, res) => {
     return res.status(400).send("No image uploaded");
   }
   let filename = req.file.filename;
-  const url = `http://localhost:${PORT}/image/`;
+  const url = `${process.env.PUBLIC_SERVER_URL || `http://localhost:${PORT}`}/image/`;
   filename = url.concat(filename);
 
   data = {
