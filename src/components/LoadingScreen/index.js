@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { Center, Icon, Square } from "@chakra-ui/react";
 import "./styles.scss";
-import CircleFlagsTw from "../../assets/svg/CircleFlagsTw";
+import UserIcon from "../../assets/svg/UserIcon";
 import { getThemeStyles } from "../colorTheme";
 import { ThemeContext } from "../ThemeContext";
 
@@ -11,7 +11,7 @@ const LoadingScreen = () => {
   return (
     <Center bg={theme.primaryLight} h="100vh" className="loading-screen">
       <Square>
-        <Icon className="logo" as={CircleFlagsTw} />
+        <Icon className="logo" as={UserIcon} />
       </Square>
     </Center>
   );
